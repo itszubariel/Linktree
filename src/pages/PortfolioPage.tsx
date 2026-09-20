@@ -59,9 +59,9 @@ const ABOUT: {
     title: "Qualifications",
     type: "qual",
     items: [
-      "Currently studying Computer Science at Western Sydney University",
-      "Founder and Developer at ZBRLang",
-      "Wiki Contributor, Translator & Staff Member at BDFD",
+      "Studying Computer Science at Western Sydney University",
+      "Founder and developer of ZBR, a scripting language for Discord bots",
+      "Wiki contributor, translator and staff member at BDFD",
       "Open to freelance work",
       "5 years of coding experience",
     ],
@@ -139,8 +139,8 @@ const STATS = [
 const SKILLS = [
   { label: "Web Development", value: 94 },
   { label: "Bot Development", value: 86 },
-  { label: "Database Management", value: 47 },
-  { label: "App Development", value: 25 },
+  { label: "Database Management", value: 74 },
+  { label: "App Development", value: 68 },
 ];
 
 const TECH_ICONS: Record<string, string> = {
@@ -683,7 +683,7 @@ export function PortfolioPage() {
               <li>
                 <span className="pf-qual-num">04</span>
                 <span>
-                  <b>On repeat:</b> The 1975, Olivia Rodrigo, Noah Kahan
+                  <b>On repeat:</b> The 1975, James Arthur
                 </span>
               </li>
             </ul>
@@ -747,8 +747,8 @@ export function PortfolioPage() {
               </li>
               <li>
                 <span>
-                  <span className="pf-shout-name">Kyll</span>: Pushed me to
-                  keep learning and trying new things
+                  <span className="pf-shout-name">Kyll</span>: Pushed me to keep
+                  learning and trying new things
                 </span>
               </li>
               <li>
