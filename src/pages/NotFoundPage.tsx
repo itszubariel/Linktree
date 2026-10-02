@@ -212,28 +212,28 @@ const QUICK_LINKS = [
     desc: "the whole point of this site",
   },
   {
-    to: "/projects",
-    icon: "fa-solid fa-code",
-    label: "Projects",
-    desc: "things i've actually built",
-  },
-  {
     to: "/portfolio",
     icon: "fa-solid fa-briefcase",
     label: "Portfolio",
     desc: "the fancy extended resume",
   },
   {
+    to: "/projects",
+    icon: "fa-solid fa-code",
+    label: "Projects",
+    desc: "things i've actually built",
+  },
+  {
+    to: "/wiki",
+    icon: "fa-solid fa-scroll",
+    label: "Wiki",
+    desc: "my collection of wikis",
+  },
+  {
     to: "/snippet",
     icon: "fa-solid fa-scissors",
     label: "Snippets",
     desc: "useful code scraps",
-  },
-  {
-    to: "/now",
-    icon: "fa-solid fa-bolt",
-    label: "Now",
-    desc: "what i'm focused on right now",
   },
   {
     to: "/contact",
