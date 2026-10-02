@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 :root {
   --bg: #050505;
   --bg-2: #0b0b0b;
@@ -12,11 +11,9 @@
   --glow: rgba(255, 255, 255, 0.05);
   --ring: rgba(255, 255, 255, 0.12);
 }
-
 * {
   box-sizing: border-box;
 }
-
 img,
 iframe,
 canvas,
@@ -25,13 +22,11 @@ svg,
 video {
   max-width: 100%;
 }
-
 html {
   background: var(--bg);
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
-
 body {
   margin: 0;
   background: var(--bg);
@@ -39,14 +34,12 @@ body {
   font-family: "Inter", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
-
 ::selection {
   background: rgba(255, 255, 255, 0.9);
   color: #000;
 }
-
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -57,12 +50,9 @@ body {
   background: var(--line-2);
   border-radius: 3px;
 }
-
 .mono {
   font-family: "JetBrains Mono", monospace;
 }
-
-/* Ambient background glow */
 .app-bg {
   position: fixed;
   inset: 0;
@@ -85,8 +75,6 @@ body {
       transparent 60%
     );
 }
-
-/* ---------- Header / glass nav ---------- */
 .header {
   position: fixed;
   top: 0;
@@ -94,6 +82,9 @@ body {
   right: 0;
   z-index: 50;
   padding: 1.25rem 1.5rem;
+}
+body:has(.wiki-layout) .header {
+  position: static;
 }
 .nav-wrap {
   max-width: 72rem;
@@ -166,6 +157,11 @@ body {
   transition:
     transform 0.05s ease,
     background 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --shine-hi: rgba(0, 0, 0, 0.28);
+  --shine-lo: rgba(0, 0, 0, 0.12);
 }
 .nav-cta:hover {
   background: #e4e4e7 !important;
@@ -201,8 +197,6 @@ body {
   background: var(--bg-3);
   color: var(--txt);
 }
-
-/* ---------- Hero ---------- */
 .hero {
   position: relative;
   display: flex;
@@ -250,7 +244,6 @@ body {
   background-clip: text;
   color: transparent;
 }
-
 .notfound-hero .gradient-word {
   display: inline-block;
   width: 0.15em;
@@ -263,7 +256,6 @@ body {
   vertical-align: middle;
   margin-left: 0.1em;
 }
-
 .hero-sub {
   max-width: 34rem;
   margin: 0 auto 2.25rem;
@@ -285,8 +277,6 @@ body {
   justify-content: center;
   gap: 0.5rem;
 }
-
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -304,11 +294,64 @@ body {
     background 0.15s ease,
     box-shadow 0.15s ease;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --shine-hi: rgba(255, 255, 255, 0.45);
+  --shine-lo: rgba(255, 255, 255, 0.15);
+}
+.btn i,
+.nav-cta i {
+  transition: transform 0.15s ease;
+}
+.btn::after,
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    var(--shine-hi) 50%,
+    var(--shine-lo) 70%,
+    transparent 90%
+  );
+  transform: translateX(-220%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn:hover,
+.nav-cta:hover {
+  box-shadow: 0 0 18px -4px rgba(255, 255, 255, 0.35);
+}
+.btn:hover::after,
+.nav-cta:hover::after {
+  animation: btn-shine 1.2s linear infinite;
+}
+.btn:hover > i:last-child,
+.nav-cta:hover > i:last-child {
+  transform: translateX(3px);
+}
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-220%) skewX(-20deg);
+  }
+  60% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
 }
 .btn:active {
   transform: scale(0.98);
 }
 .btn-primary {
+  --shine-hi: rgba(0, 0, 0, 0.28);
+  --shine-lo: rgba(0, 0, 0, 0.12);
   background: var(--txt);
   color: var(--bg);
   border-color: var(--txt);
@@ -329,8 +372,6 @@ body {
   border-color: var(--txt);
   background: var(--bg-3);
 }
-
-/* ---------- Chips / tags ---------- */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -349,8 +390,6 @@ body {
   border-radius: 50%;
   background: var(--txt-2);
 }
-
-/* ---------- Sections ---------- */
 .section {
   max-width: 72rem;
   margin: 0 auto;
@@ -384,8 +423,6 @@ body {
   font-size: 0.75rem;
   color: var(--txt-3);
 }
-
-/* ---------- Feature / link cards ---------- */
 .grid-links {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
@@ -501,8 +538,6 @@ body {
   padding: 0.15rem 0.45rem;
   border-radius: 999px;
 }
-
-/* ---------- Social row ---------- */
 .social-grid {
   display: flex;
   flex-wrap: wrap;
@@ -533,8 +568,6 @@ body {
   background: var(--bg-3);
   transform: translateY(-2px);
 }
-
-/* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--line);
   margin-top: 3rem;
@@ -569,7 +602,6 @@ body {
   transform: scaleY(1.35);
   transform-origin: center;
 }
-
 @media (max-width: 640px) {
   .footer-giant-text .footer-giant-full {
     display: none;
@@ -579,7 +611,6 @@ body {
     letter-spacing: -0.02em;
   }
 }
-
 .footer-giant-main {
   position: absolute;
   inset: 0;
@@ -600,8 +631,6 @@ body {
   font-size: 0.72rem;
   color: var(--txt);
 }
-
-/* Animation */
 @keyframes rise {
   from {
     opacity: 0;
@@ -616,8 +645,6 @@ body {
   opacity: 0;
   animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-
-/* ---------- Page hero (subpages) ---------- */
 .page-hero {
   max-width: 72rem;
   margin: 0 auto;
@@ -648,14 +675,13 @@ body {
   font-size: 1.02rem;
   line-height: 1.6;
 }
-
-/* ---------- Projects grid ---------- */
 .grid-projects {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
 }
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
@@ -667,6 +693,30 @@ body {
     transform 0.12s ease,
     box-shadow 0.18s ease;
 }
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 90%
+  );
+  opacity: 0.8;
+}
+.project-card:has(.project-cover)::before {
+  inset: 0 auto 0 0;
+  width: 2px;
+  height: auto;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 90%
+  );
+}
 .project-card:hover {
   border-color: var(--line-2);
   transform: translateY(-2px);
@@ -675,6 +725,7 @@ body {
 .project-cover {
   position: relative;
   aspect-ratio: 16 / 9;
+  margin-left: 2px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--bg-3);
@@ -755,14 +806,20 @@ body {
   padding: 0;
   flex-shrink: 0;
 }
-
+.project-github::after {
+  display: none;
+}
+.project-github:hover {
+  box-shadow: none;
+}
+.project-github:hover > i:last-child {
+  transform: none;
+}
 @media (max-width: 640px) {
   .grid-projects {
     grid-template-columns: 1fr;
   }
 }
-
-/* ---------- Snippets page ---------- */
 .snippet-body {
   display: flex;
   flex-direction: column;
@@ -806,8 +863,6 @@ body {
 .snippet-body .project-desc {
   margin-bottom: 1rem;
 }
-
-/* ---------- Snippet doc page ---------- */
 .snippet-doc {
   max-width: 760px;
   margin: 0 auto;
@@ -912,7 +967,6 @@ body {
 .info-card a:hover {
   text-decoration-color: var(--txt);
 }
-
 .code-block {
   border: 1px solid var(--line);
   border-radius: 0.875rem;
@@ -1042,7 +1096,6 @@ body {
 .tok-var {
   color: #8ab4f8;
 }
-
 .snippet-nav {
   display: flex;
   justify-content: space-between;
@@ -1069,96 +1122,6 @@ body {
 .snav-btn i {
   font-size: 0.6rem;
 }
-
-/* ---------- Now page ---------- */
-.now-section {
-  max-width: 52rem;
-}
-.now-focus {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.now-item {
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: linear-gradient(180deg, var(--bg-2), var(--bg));
-  padding: 1.25rem 1.5rem;
-  transition:
-    border-color 0.18s ease,
-    transform 0.12s ease;
-}
-.now-item:hover {
-  border-color: var(--line-2);
-  transform: translateY(-2px);
-}
-.now-item-head {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.6rem;
-}
-.now-name {
-  font-family: "Unbounded", "Inter", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--txt);
-}
-.now-tag {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--txt-2);
-  border: 1px solid var(--line);
-  background: var(--bg-3);
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-}
-.now-desc {
-  margin: 0;
-  color: var(--txt-2);
-  font-size: 0.95rem;
-  line-height: 1.65;
-}
-.now-footer {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.now-footer p {
-  margin: 0;
-  color: var(--txt-2);
-  font-size: 0.95rem;
-}
-.now-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  color: var(--txt-3);
-  text-decoration: none;
-  letter-spacing: 0.04em;
-  transition: color 0.2s ease;
-}
-.now-link:hover {
-  color: var(--txt);
-}
-.now-link i {
-  font-size: 0.7rem;
-}
-.now-footnote {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  color: var(--txt-3);
-}
-
-/* ---------- Contact page ---------- */
 .contact-section {
   max-width: 46rem;
 }
@@ -1224,13 +1187,11 @@ body {
 .contact-submit i {
   font-size: 0.8rem;
 }
-
 @media (max-width: 640px) {
   .contact-grid {
     grid-template-columns: 1fr;
   }
 }
-
 @media (max-width: 768px) {
   .nav-desktop,
   .nav-cta-desktop {
@@ -1245,8 +1206,6 @@ body {
     padding-top: 8rem;
   }
 }
-
-/* ---------- Anime list page ---------- */
 .anime-hero {
   max-width: 1300px;
   margin: 0 auto;
@@ -1311,7 +1270,6 @@ body {
   text-transform: uppercase;
   color: var(--txt-3);
 }
-
 .anime-controls {
   z-index: 40;
   background: rgba(5, 5, 5, 0.95);
@@ -1423,7 +1381,6 @@ select.anime-pill option {
   white-space: nowrap;
   flex-shrink: 0;
 }
-
 .anime-gsection {
   max-width: 1300px;
   margin: 0 auto;
@@ -1518,7 +1475,6 @@ select.anime-pill option {
 .anime-cep i {
   font-size: 0.55rem;
 }
-
 .anime-pag {
   max-width: 1300px;
   margin: 0 auto;
@@ -1560,7 +1516,6 @@ select.anime-pill option {
   padding: 0 3px;
   font-size: 0.8rem;
 }
-
 .anime-empty {
   grid-column: 1 / -1;
   padding: 80px 20px;
@@ -1569,7 +1524,6 @@ select.anime-pill option {
   font-size: 0.82rem;
   line-height: 2;
 }
-
 .anime-ovl {
   position: fixed;
   inset: 0;
@@ -1759,7 +1713,6 @@ select.anime-pill option {
   background: rgba(255, 255, 255, 0.1);
   border-color: var(--line-2);
 }
-
 .anime-info-panel {
   background: linear-gradient(135deg, var(--bg-2) 0%, var(--bg) 100%);
   border: 1px solid var(--line-2);
@@ -1948,7 +1901,6 @@ select.anime-pill option {
   border-color: var(--line-2);
   transform: translateY(-1px);
 }
-
 @media (max-width: 900px) {
   .anime-hero {
     padding-top: 7rem;
@@ -1986,8 +1938,6 @@ select.anime-pill option {
     gap: 8px;
   }
 }
-
-/* ---------- Portfolio page ---------- */
 .pf-hero {
   max-width: 72rem;
   margin: 0 auto;
@@ -2101,7 +2051,6 @@ select.anime-pill option {
     0 0 0 1.55rem var(--line),
     0 40px 80px rgba(0, 0, 0, 0.6);
 }
-
 @media (max-width: 820px) {
   .pf-hero-grid {
     grid-template-columns: 1fr;
@@ -2120,7 +2069,6 @@ select.anime-pill option {
     margin-right: auto;
   }
 }
-
 .pf-about {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2135,6 +2083,55 @@ select.anime-pill option {
     border-color 0.18s ease,
     transform 0.12s ease,
     box-shadow 0.18s ease;
+}
+.pf-about .glass-card {
+  position: relative;
+  overflow: hidden;
+}
+.pf-about .glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 90%
+  );
+  opacity: 0.8;
+}
+.pf-testimonial::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 90%
+  );
+  opacity: 0.8;
+}
+.pf-interest-grid .glass-card,
+.pf-thanks-grid .glass-card {
+  position: relative;
+  overflow: hidden;
+}
+.pf-interest-grid .glass-card::before,
+.pf-thanks-grid .glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 90%
+  );
+  opacity: 0.8;
 }
 .glass-card:hover {
   border-color: var(--line-2);
@@ -2244,7 +2241,6 @@ select.anime-pill option {
   flex-shrink: 0;
   user-select: none;
 }
-
 .pf-stats {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
@@ -2364,13 +2360,11 @@ select.anime-pill option {
 .pf-bar-fill[data-on="true"] {
   width: var(--fill);
 }
-
 .pf-techs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
 }
-
 .pf-project-view {
   padding: 0.55rem 1.1rem;
   font-size: 0.82rem;
@@ -2383,7 +2377,6 @@ select.anime-pill option {
   justify-content: center;
   margin-top: 2.25rem;
 }
-
 .pf-test-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2463,7 +2456,6 @@ a.pf-cap-name:hover {
   color: var(--txt-3);
   margin: 0.1rem 0 0;
 }
-
 .pf-interest-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2523,13 +2515,11 @@ a.pf-cap-name:hover {
   display: grid;
   gap: 0.6rem;
 }
-
 .pf-thanks-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
-
 .pf-shout {
   list-style: none;
   margin: 0;
@@ -2537,7 +2527,6 @@ a.pf-cap-name:hover {
   display: grid;
   gap: 0.5rem;
 }
-
 .pf-shout li {
   color: var(--txt-2);
   line-height: 1.55;
@@ -2545,7 +2534,6 @@ a.pf-cap-name:hover {
   gap: 0.55rem;
   font-size: 0.9rem;
 }
-
 .pf-shout li::before {
   content: ">";
   color: var(--txt-3);
@@ -2553,24 +2541,20 @@ a.pf-cap-name:hover {
   user-select: none;
   font-family: "JetBrains Mono", monospace;
 }
-
 .pf-shout-name {
   color: var(--txt);
   font-weight: 600;
   flex-shrink: 0;
 }
-
 .pf-shout-content {
   color: var(--txt-2);
 }
-
 .pf-shout-avatar {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
   margin-right: 0.5rem;
 }
-
 @media (max-width: 900px) {
   .pf-about {
     grid-template-columns: repeat(2, 1fr);
@@ -2584,12 +2568,9 @@ a.pf-cap-name:hover {
     grid-template-columns: 1fr;
   }
 }
-
 section[id] {
   scroll-margin-top: 5.5rem;
 }
-
-/* ---------- 404 ---------- */
 .notfound-hero h1 {
   font-size: clamp(6rem, 18vw, 14rem);
   line-height: 1;
@@ -2602,7 +2583,6 @@ section[id] {
   justify-content: center;
   margin: 2rem 0 0;
 }
-
 .notfound-code {
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -2670,4 +2650,595 @@ section[id] {
   font-size: 0.92rem;
   line-height: 1.5;
   margin: 0;
+}
+.wiki-layout {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.wiki-body {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.wiki-sidebar {
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  padding: 1rem;
+}
+.wiki-sidebar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.wiki-sidebar-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+.wiki-sidebar-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--txt-3);
+}
+.wiki-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--bg-3);
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.wiki-sidebar-search i {
+  font-size: 0.7rem;
+  color: var(--txt-3);
+}
+.wiki-sidebar-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--txt);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+.wiki-sidebar-search input::placeholder {
+  color: var(--txt-3);
+}
+.wiki-sidebar-clear {
+  background: none;
+  border: none;
+  color: var(--txt-3);
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0.2rem;
+}
+.wiki-sidebar-clear:hover {
+  color: var(--txt);
+}
+.wiki-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.wiki-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  color: var(--txt-2);
+  font-size: 0.86rem;
+  text-decoration: none;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+.wiki-nav-link i {
+  font-size: 0.7rem;
+}
+.wiki-nav-link:hover {
+  background: var(--bg-3);
+  color: var(--txt);
+}
+.wiki-nav-link.active {
+  background: var(--bg-3);
+  color: var(--txt);
+  font-weight: 600;
+}
+.wiki-nav-empty {
+  padding: 0.45rem 0.6rem;
+  color: var(--txt-3);
+  font-size: 0.8rem;
+}
+.wiki-nav-caret {
+  width: 0.7rem;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.wiki-nav-link.open .wiki-nav-caret {
+  transform: rotate(90deg);
+}
+.wiki-nav-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  margin: 0.1rem 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+.wiki-nav-sub {
+  display: block;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.5rem;
+  color: var(--txt-3);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+.wiki-nav-sub:hover {
+  background: var(--bg-3);
+  color: var(--txt);
+}
+.wiki-scrim {
+  display: none;
+}
+.wiki-content {
+  min-width: 0;
+}
+.wiki-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  margin-bottom: 1.75rem;
+  color: var(--txt-3);
+}
+.wiki-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--txt-2);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.wiki-crumb {
+  color: var(--txt-3);
+  text-decoration: none;
+}
+a.wiki-crumb:hover {
+  color: var(--txt);
+}
+.wiki-crumb-sep {
+  color: var(--line-2);
+}
+.wiki-article-head {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.wiki-article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.wiki-article-wiki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+}
+.wiki-article-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--txt-2);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+.wiki-article-head h1 {
+  font-family: "Unbounded", "Inter", sans-serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--txt);
+}
+.wiki-article-foot {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.wiki-page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.wiki-page-link {
+  min-width: 0;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: var(--txt-3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.wiki-page-link:hover {
+  color: var(--txt);
+}
+.wiki-page-link.next {
+  align-items: flex-end;
+  text-align: right;
+}
+.wiki-page-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.wiki-page-link:hover .wiki-page-kicker {
+  color: var(--txt-2);
+}
+.wiki-page-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.wiki-page-link:hover .wiki-page-title {
+  color: var(--txt);
+}
+.wikimd {
+  color: var(--txt-2);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.wikimd h1,
+.wikimd h2,
+.wikimd h3,
+.wikimd h4 {
+  font-family: "Unbounded", "Inter", sans-serif;
+  color: var(--txt);
+  letter-spacing: -0.02em;
+  margin: 2.25em 0 0.75em;
+  line-height: 1.2;
+  scroll-margin-top: 1.5rem;
+}
+.wikimd h1 {
+  font-size: 1.75rem;
+}
+.wikimd h2 {
+  font-size: 1.4rem;
+}
+.wikimd h3 {
+  font-size: 1.15rem;
+}
+.wikimd h4 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wikimd h1:first-child,
+.wikimd h2:first-child {
+  margin-top: 0;
+}
+.wikimd p {
+  margin: 0 0 1.1em;
+}
+.wikimd a {
+  color: var(--txt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-2);
+  transition: text-decoration-color 0.15s ease;
+}
+.wikimd a:hover {
+  text-decoration-color: var(--wiki-accent, var(--txt));
+}
+.wikimd .wiki-redlink {
+  color: #f87171;
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+  cursor: not-allowed;
+}
+.wikimd ul {
+  list-style: disc;
+}
+.wikimd ol {
+  list-style: decimal;
+}
+.wikimd ul,
+.wikimd ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.4em;
+}
+.wikimd li {
+  margin: 0.25em 0;
+}
+.wikimd li::marker {
+  color: var(--txt-2);
+}
+.wikimd blockquote {
+  margin: 1.5em 0;
+  padding: 0.6em 1.1em;
+  border-left: 2px solid var(--wiki-accent, var(--line-2));
+  color: var(--txt-3);
+  font-style: italic;
+}
+.wikimd code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.86em;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.15em 0.4em;
+  color: var(--txt);
+}
+.wikimd pre {
+  margin: 1.5em 0;
+  padding: 1.1em 1.25em;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--bg-2);
+  overflow-x: auto;
+}
+.wikimd pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.wikimd table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.9rem;
+}
+.wikimd th,
+.wikimd td {
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+}
+.wikimd th {
+  background: var(--bg-2);
+  color: var(--txt);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wikimd td {
+  color: var(--txt-2);
+}
+.wikimd tr:nth-child(even) td {
+  background: var(--bg-2);
+}
+.wikimd img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  margin: 1.25em 0;
+}
+.wikimd figure {
+  margin: 1.75em 0;
+}
+.wikimd figure img {
+  width: 100%;
+  margin: 0;
+}
+.wikimd figcaption {
+  margin-top: 0.55rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--txt-3);
+  text-align: center;
+  line-height: 1.5;
+}
+.wikimd figure.wiki-lead {
+  float: right;
+  width: min(300px, 100%);
+  margin: 0.4em 0 1.1em 1.75em;
+}
+@media (max-width: 620px) {
+  .wikimd figure.wiki-lead {
+    float: none;
+    margin: 1.75em auto;
+    width: min(260px, 100%);
+  }
+}
+.wikimd .wiki-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.75em 0;
+}
+.wikimd .wiki-gallery figure {
+  margin: 0;
+}
+.wikimd .wiki-gallery figure img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.wikimd .wiki-gallery figcaption {
+  margin-top: 0.5rem;
+}
+.wikimd hr {
+  border: none;
+  border-top: 1px solid var(--line-2);
+  margin: 2.25em 0;
+}
+.grid-wikis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1rem;
+}
+.wiki-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  text-decoration: none;
+  color: var(--txt);
+  overflow: hidden;
+  transition:
+    border-color 0.18s ease,
+    transform 0.12s ease,
+    box-shadow 0.18s ease;
+}
+.wiki-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 90%
+  );
+  opacity: 0.8;
+}
+.wiki-card:hover {
+  border-color: var(--line-2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.9);
+}
+.wiki-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.8rem;
+  font-size: 1.25rem;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+}
+.wiki-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.wiki-card-title {
+  font-family: "Unbounded", "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.15rem;
+}
+.wiki-card-tagline {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--txt-3);
+  margin-bottom: 0.55rem;
+}
+.wiki-card-desc {
+  font-size: 0.84rem;
+  color: var(--txt-2);
+  line-height: 1.55;
+}
+.wiki-card-actions {
+  display: flex;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.wiki-card-actions .project-view {
+  flex: 1;
+  justify-content: center;
+}
+.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wiki-inline-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.86em;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.15em 0.4em;
+  color: var(--txt);
+}
+@media (max-width: 768px) {
+  .wiki-body {
+    grid-template-columns: 1fr;
+  }
+  .wiki-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 80%;
+    z-index: 80;
+    max-height: none;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--line);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    background: var(--bg);
+  }
+  .wiki-sidebar.open {
+    transform: translateX(0);
+  }
+  .wiki-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.7);
+    z-index: 70;
+  }
+  .wiki-toggle {
+    display: inline-flex;
+  }
+  .wiki-topbar {
+    flex-wrap: wrap;
+  }
+  .wiki-page-nav {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
 }
