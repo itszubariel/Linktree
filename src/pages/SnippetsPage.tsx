@@ -14,7 +14,10 @@ interface SnippetCardProps {
 
 function SnippetCard({ snippet, style }: SnippetCardProps) {
   return (
-    <article className="project-card rise" style={style}>
+    <article
+      className="project-card rise"
+      style={style}
+    >
       <div className="project-body snippet-body">
         <div className="snippet-head">
           <h3>{snippet.title}</h3>
