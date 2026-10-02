@@ -129,7 +129,7 @@ $var[ena;yes]
 $else
 $async[1]
 $replyIn[2s]
-$editMessage[$channelID;$json[msg];;🎉 You guessed it!;The word was **$toUppercase[$json[word]]** — and you cracked it.
+$editMessage[$channelID;$json[msg];;🎉 You guessed it!;The word was **$toUppercase[$json[word]]**. And you cracked it.
 You're a Wordle wizard 🧠✨;ffffff;A game played by $username]
 $var[ena;no]
 $endasync
