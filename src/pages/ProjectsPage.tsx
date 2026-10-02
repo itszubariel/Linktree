@@ -16,7 +16,10 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, className, style }: ProjectCardProps) {
   return (
-    <article className={`project-card ${className || ""}`} style={style}>
+    <article
+      className={`project-card ${className || ""}`}
+      style={style}
+    >
       <div className="project-cover">
         <img src={project.image} alt={project.name} loading="lazy" />
       </div>
