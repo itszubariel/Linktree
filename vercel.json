@@ -26,6 +26,12 @@
       "has": [{ "type": "host", "value": "youtube.zubs.me" }],
       "destination": "https://youtube.zubs.me",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "insta.zubs.me" }],
+      "destination": "https://insta.zubs.me",
+      "permanent": true
     }
   ]
 }
