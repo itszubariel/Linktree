@@ -1,0 +1,10 @@
+{
+  "title": "what's going on now",
+  "navTitle": "now",
+  "tagline": "a living snapshot of my focus",
+  "description": "A living snapshot of what I'm focused on right now. Updated whenever things change.",
+  "icon": "fa-solid fa-bolt",
+  "accent": "#a8a8b3",
+  "category": "journal",
+  "order": 1
+}
