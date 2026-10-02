@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { WIKI_HOME } from "../pages/wikis";
 
 const EXPLORE = [
   {
@@ -9,6 +10,12 @@ const EXPLORE = [
     internal: true,
   },
   {
+    icon: "fa-solid fa-briefcase",
+    title: "Portfolio",
+    desc: "the fancy extended resume",
+    href: "/portfolio",
+  },
+  {
     icon: "fa-solid fa-code",
     title: "Projects",
     desc: "things i've actually built",
@@ -16,23 +23,17 @@ const EXPLORE = [
     internal: true,
   },
   {
-    icon: "fa-solid fa-briefcase",
-    title: "Portfolio",
-    desc: "the fancy extended resume",
-    href: "/portfolio",
+    icon: "fa-solid fa-scroll",
+    title: "Wikis",
+    desc: "random wikis i keep writing",
+    href: WIKI_HOME,
+    internal: true,
   },
   {
     icon: "fa-solid fa-scissors",
     title: "Snippets",
     desc: "useful code scraps",
     href: "/snippet",
-    internal: true,
-  },
-  {
-    icon: "fa-solid fa-bolt",
-    title: "Now",
-    desc: "what i'm focused on right now",
-    href: "/now",
     internal: true,
   },
   {
