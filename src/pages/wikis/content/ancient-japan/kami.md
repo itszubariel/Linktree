@@ -9,7 +9,9 @@ The spiritual heart of ancient Japan lies in **Shinto**, a native belief system 
 Shinto does not divide the world into good vs evil but rather emphasizes **purity**, **harmony**, and **reverence** for all life and natural phenomena.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/kami-shinto.webp" alt="Kami, Shinto" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/kami-shinto.webp" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/kami-shinto.webp" alt="Kami, Shinto" loading="lazy" />
+  </a>
   <figcaption>Kami, Shinto</figcaption>
 </figure>
 
@@ -79,23 +81,33 @@ Even inanimate objects, like swords, mirrors, or tools, can possess divine energ
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/yama-no-kami.jpg" alt="Kami (Type: Nature)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yama-no-kami.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yama-no-kami.jpg" alt="Kami (Type: Nature)" loading="lazy" />
+    </a>
     <figcaption>Kami (Type: Nature)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/hachiman.jpg" alt="Kami (Type: Ancestral)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/hachiman.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/hachiman.jpg" alt="Kami (Type: Ancestral)" loading="lazy" />
+    </a>
     <figcaption>Kami (Type: Ancestral)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/amaterasu-cave.jpg" alt="Kami (Type: Mythological)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/amaterasu-cave.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/amaterasu-cave.jpg" alt="Kami (Type: Mythological)" loading="lazy" />
+    </a>
     <figcaption>Kami (Type: Mythological)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/inari-okami.jpg" alt="Kami (Type: Animal-Associated)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/inari-okami.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/inari-okami.jpg" alt="Kami (Type: Animal-Associated)" loading="lazy" />
+    </a>
     <figcaption>Kami (Type: Animal-Associated)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/tsukumogami-type.png" alt="Kami (Type: Object)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/tsukumogami-type.png" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/tsukumogami-type.png" alt="Kami (Type: Object)" loading="lazy" />
+    </a>
     <figcaption>Kami (Type: Object)</figcaption>
   </figure>
 </div>
@@ -118,7 +130,9 @@ These are joyful, communal events often involving music, dance (*kagura*), tradi
 Kami are worshipped at **Shinto shrines (jinja)**. These shrines:
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/ueno-tosho-gu.jpg" alt="Golden Gate of Ueno Tōshō-gū Shinto Shrine" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/ueno-tosho-gu.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/ueno-tosho-gu.jpg" alt="Golden Gate of Ueno Tōshō-gū Shinto Shrine" loading="lazy" />
+  </a>
   <figcaption>Golden Gate of Ueno Tōshō-gū Shinto Shrine</figcaption>
 </figure>
 
