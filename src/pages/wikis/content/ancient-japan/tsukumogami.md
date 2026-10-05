@@ -7,7 +7,9 @@ order: 5
 In Japanese folklore, even the mundane can awaken. *Tsukumogami (付喪神)* are ordinary objects given life after a hundred years, turning into playful, vengeful, or wise spirits that blur the line between the manmade and the mystical.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/tsukumogami-emaki.jpg" alt="Tsukumogami" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/tsukumogami-emaki.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/tsukumogami-emaki.jpg" alt="Tsukumogami" loading="lazy" />
+  </a>
   <figcaption>Tsukumogami</figcaption>
 </figure>
 
@@ -62,27 +64,39 @@ Tsukumogami are categorized by the kinds of objects they once were and the perso
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/kasa-obake.jpg" alt="Karakasa-obake" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/kasa-obake.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/kasa-obake.jpg" alt="Karakasa-obake" loading="lazy" />
+    </a>
     <figcaption>Karakasa-obake</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/morinji-no-okama.jpg" alt="Morinji-no-okama" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/morinji-no-okama.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/morinji-no-okama.jpg" alt="Morinji-no-okama" loading="lazy" />
+    </a>
     <figcaption>Morinji-no-okama</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/biwa-bokuboku.jpg" alt="Biwa-bokuboku" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/biwa-bokuboku.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/biwa-bokuboku.jpg" alt="Biwa-bokuboku" loading="lazy" />
+    </a>
     <figcaption>Biwa-bokuboku</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/bakezori.jpg" alt="Bakezōri" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/bakezori.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/bakezori.jpg" alt="Bakezōri" loading="lazy" />
+    </a>
     <figcaption>Bakezōri</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/chochin-obake.jpg" alt="Chōchin-obake" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/chochin-obake.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/chochin-obake.jpg" alt="Chōchin-obake" loading="lazy" />
+    </a>
     <figcaption>Chōchin-obake</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/kameosa.jpg" alt="Kameosa" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/kameosa.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/kameosa.jpg" alt="Kameosa" loading="lazy" />
+    </a>
     <figcaption>Kameosa</figcaption>
   </figure>
 </div>
@@ -93,7 +107,9 @@ Tsukumogami are categorized by the kinds of objects they once were and the perso
 Tsukumogami embody a core principle in Japanese culture: *mottainai*, a sense of regret over waste. These spirits reflect traditional values of care, respect, and sustainability, reminding people that even everyday objects have a kind of life or memory if they're used long enough. Their stories act as moral lessons warning against excessive consumption, neglect, and ingratitude.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/spirited-away.jpg" alt="Spirited Away" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/spirited-away.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/spirited-away.jpg" alt="Spirited Away" loading="lazy" />
+  </a>
   <figcaption>Spirited Away</figcaption>
 </figure>
 
