@@ -1,0 +1,10 @@
+{
+  "title": "zubs lore",
+  "navTitle": "lore",
+  "tagline": "the tldr of me",
+  "description": "The short version of who zub is: self-taught dev, anime and manga since 2015, and a japan folklore rabbit hole.",
+  "icon": "fa-solid fa-feather-pointed",
+  "accent": "#a8a8b3",
+  "category": "journal",
+  "order": 3
+}
