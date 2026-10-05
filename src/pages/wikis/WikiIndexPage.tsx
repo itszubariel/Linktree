@@ -3,8 +3,8 @@ import { Seo } from "../../components/Seo";
 import { getWikis, wikiHref } from "./wikiContent";
 
 const CATEGORIES: { key: string; label: string }[] = [
-  { key: "journal", label: "Journal" },
   { key: "interests", label: "Interests" },
+  { key: "journal", label: "Journal" },
 ];
 
 export function WikiIndexPage() {
