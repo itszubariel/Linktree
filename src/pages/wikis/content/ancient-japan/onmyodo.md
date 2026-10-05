@@ -7,7 +7,9 @@ order: 6
 A fusion of natural philosophy, astronomy, and occult practices, *Onmyōdō (陰陽道, "The Way of Yin and Yang")* was ancient Japan’s official form of divination and spiritual regulation. Blending yin-yang cosmology with native beliefs to shape everything from rituals to politics.
 
 <figure class="wiki-figure wiki-lead">
-  <img src="/images/ancient-japan/abe-seimei.jpg" alt="Abe no Seimei" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/abe-seimei.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/abe-seimei.jpg" alt="Abe no Seimei" loading="lazy" />
+  </a>
   <figcaption>Abe no Seimei</figcaption>
 </figure>
 
@@ -49,23 +51,33 @@ They were in charge of **astrology**, **dream interpretation**, **fortune-tellin
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/yinyang.jpg" alt="Yin-Yang Cosmology" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yinyang.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yinyang.jpg" alt="Yin-Yang Cosmology" loading="lazy" />
+    </a>
     <figcaption>Yin-Yang Cosmology</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/wu-xing.jpg" alt="Five Elements (Wu Xing)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/wu-xing.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/wu-xing.jpg" alt="Five Elements (Wu Xing)" loading="lazy" />
+    </a>
     <figcaption>Five Elements (Wu Xing)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/kamon.jpg" alt="Directional Taboos (Kimon)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/kamon.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/kamon.jpg" alt="Directional Taboos (Kimon)" loading="lazy" />
+    </a>
     <figcaption>Directional Taboos (Kimon)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/harae.jpg" alt="Exorcism and Purification (Harae)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/harae.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/harae.jpg" alt="Exorcism and Purification (Harae)" loading="lazy" />
+    </a>
     <figcaption>Exorcism and Purification (Harae)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/divination.jpg" alt="Divination and Calendar Management" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/divination.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/divination.jpg" alt="Divination and Calendar Management" loading="lazy" />
+    </a>
     <figcaption>Divination and Calendar Management</figcaption>
   </figure>
 </div>
@@ -76,7 +88,9 @@ They were in charge of **astrology**, **dream interpretation**, **fortune-tellin
 One of Onmyōdō's more mysterious aspects was the use of **shikigami**, invisible spirits or familiars summoned to do the Onmyōji's bidding. They could:
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/shikigami.webp" alt="Shikigami" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/shikigami.webp" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/shikigami.webp" alt="Shikigami" loading="lazy" />
+  </a>
   <figcaption>Shikigami</figcaption>
 </figure>
 
@@ -99,7 +113,9 @@ A court Onmyōji who helped formalize the astrology and cosmology that Seimei an
 Onmyōdō’s cultural influence stretches across Japan’s political, religious, and artistic landscapes. It helped shape early Japanese conceptions of time, nature, illness, and fate. Even after the imperial court's decline, its spiritual framework was retained through local rituals and folk beliefs.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/shaman-king.jpg" alt="Shaman King" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/shaman-king.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/shaman-king.jpg" alt="Shaman King" loading="lazy" />
+  </a>
   <figcaption>Shaman King</figcaption>
 </figure>
 
