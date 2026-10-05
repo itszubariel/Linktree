@@ -7,7 +7,9 @@ order: 2
 Yōkai (妖怪) are a broad class of supernatural beings in Japanese folklore. The term combines the kanji for "bewitching" (妖) and "mystery/strangeness" (怪), and can be translated as "strange apparition" or "mysterious phenomena."
 
 <figure class="wiki-figure wiki-lead">
-  <img src="/images/ancient-japan/yokai-intro.jpg" alt="Yōkai" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/yokai-intro.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/yokai-intro.jpg" alt="Yōkai" loading="lazy" />
+  </a>
   <figcaption>Yōkai</figcaption>
 </figure>
 
@@ -122,43 +124,63 @@ Gashadokuro are giant skeletons created from the bones of those who died from st
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/yokai-kappa.jpg" alt="Yōkai (Type: Kappa)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-kappa.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-kappa.jpg" alt="Yōkai (Type: Kappa)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Kappa)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-tengu.jpg" alt="Yōkai (Type: Tengu)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-tengu.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-tengu.jpg" alt="Yōkai (Type: Tengu)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Tengu)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-kitsune.jpg" alt="Yōkai (Type: Kitsune)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-kitsune.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-kitsune.jpg" alt="Yōkai (Type: Kitsune)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Kitsune)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-oni.jpg" alt="Yōkai (Type: Oni)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-oni.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-oni.jpg" alt="Yōkai (Type: Oni)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Oni)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-yukionna.jpg" alt="Yōkai (Type: Yuki-Onna)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-yukionna.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-yukionna.jpg" alt="Yōkai (Type: Yuki-Onna)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Yuki-Onna)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-rokurokubi.jpg" alt="Yōkai (Type: Rokurokubi)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-rokurokubi.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-rokurokubi.jpg" alt="Yōkai (Type: Rokurokubi)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Rokurokubi)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-nurarihyon.jpg" alt="Yōkai (Type: Nurarihyon)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-nurarihyon.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-nurarihyon.jpg" alt="Yōkai (Type: Nurarihyon)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Nurarihyon)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-nopperabo.jpg" alt="Yōkai (Type: Noppera-bō)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-nopperabo.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-nopperabo.jpg" alt="Yōkai (Type: Noppera-bō)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Noppera-bō)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-jorogumo.jpg" alt="Yōkai (Type: Jorōgumo)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-jorogumo.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-jorogumo.jpg" alt="Yōkai (Type: Jorōgumo)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Jorōgumo)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yokai-gashadokuro.jpg" alt="Yōkai (Type: Gashadokuro)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yokai-gashadokuro.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yokai-gashadokuro.jpg" alt="Yōkai (Type: Gashadokuro)" loading="lazy" />
+    </a>
     <figcaption>Yōkai (Type: Gashadokuro)</figcaption>
   </figure>
 </div>
@@ -169,7 +191,9 @@ Gashadokuro are giant skeletons created from the bones of those who died from st
 Yōkai have left an enduring imprint on both traditional and contemporary Japanese culture. Originally seen as cautionary figures or manifestations of unexplainable phenomena, their evolution mirrors shifts in Japanese beliefs, fears, and societal norms.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/hyakki-yagyo.jpg" alt="Hyakki Yagyō" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/hyakki-yagyo.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/hyakki-yagyo.jpg" alt="Hyakki Yagyō" loading="lazy" />
+  </a>
   <figcaption>Hyakki Yagyō</figcaption>
 </figure>
 
