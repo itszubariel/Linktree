@@ -7,7 +7,9 @@ order: 1
 The first human inhabitants of Japan date back to the *Paleolithic period*, around *38,000 years ago*. This era was followed by the *Jōmon* *period*, known for its distinctive cord-marked pottery. The *Yayoi period* began in the first millennium BC, marked by the introduction of new technologies and rice agriculture from continental Asia. The first written mention of Japan appears in Chinese historical records from the *1st century AD*.
 
 <figure class="wiki-figure wiki-lead">
-  <img src="/images/ancient-japan/ancient-japan-map.jpg" alt="Ancient Map of Japan" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/ancient-japan-map.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/ancient-japan-map.jpg" alt="Ancient Map of Japan" loading="lazy" />
+  </a>
   <figcaption>Ancient Map of Japan</figcaption>
 </figure>
 
@@ -20,7 +22,9 @@ The *Heian period* (*794–1185*) is considered a golden age of Japanese culture
 The *Kamakura shogunate* (*1185–1333*) marked the establishment of the shogunate system. Japan successfully resisted *Mongol invasions*, but internal strife led to civil war and decentralization of power.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/history.jpg" alt="Ancient Japanese Civilization" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/history.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/history.jpg" alt="Ancient Japanese Civilization" loading="lazy" />
+  </a>
   <figcaption>Ancient Japanese Civilization</figcaption>
 </figure>
 
