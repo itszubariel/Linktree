@@ -7,7 +7,9 @@ order: 7
 Timeless and powerful, Japanese heroes and folktales blend myth, moral lessons, and national identity. From legendary warriors to mischievous children born from peaches. These stories shape the soul of Japan's narrative tradition.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/mukashibanashi.webp" alt="Mukashibanashi" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/mukashibanashi.webp" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/mukashibanashi.webp" alt="Mukashibanashi" loading="lazy" />
+  </a>
   <figcaption>Mukashibanashi</figcaption>
 </figure>
 
@@ -66,23 +68,33 @@ Folktales also function as:
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/momotaro.jpg" alt="Momotarō (Peach Boy)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/momotaro.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/momotaro.jpg" alt="Momotarō (Peach Boy)" loading="lazy" />
+    </a>
     <figcaption>Momotarō (Peach Boy)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/urashima-taro.jpg" alt="Urashima Tarō" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/urashima-taro.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/urashima-taro.jpg" alt="Urashima Tarō" loading="lazy" />
+    </a>
     <figcaption>Urashima Tarō</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/kintaro.jpg" alt="Kintarō (Golden Boy)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/kintaro.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/kintaro.jpg" alt="Kintarō (Golden Boy)" loading="lazy" />
+    </a>
     <figcaption>Kintarō (Golden Boy)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/tawara-toda.jpg" alt="Tawara Tōda (Fujiwara no Hidesato)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/tawara-toda.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/tawara-toda.jpg" alt="Tawara Tōda (Fujiwara no Hidesato)" loading="lazy" />
+    </a>
     <figcaption>Tawara Tōda (Fujiwara no Hidesato)</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/issun-boshi.jpg" alt="Issun-bōshi (One-Inch Boy)" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/issun-boshi.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/issun-boshi.jpg" alt="Issun-bōshi (One-Inch Boy)" loading="lazy" />
+    </a>
     <figcaption>Issun-bōshi (One-Inch Boy)</figcaption>
   </figure>
 </div>
@@ -111,19 +123,27 @@ Blend myth with actual historical figures, such as Minamoto no Yoshitsune, blend
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/grateful-crane.jpg" alt="The Grateful Crane" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/grateful-crane.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/grateful-crane.jpg" alt="The Grateful Crane" loading="lazy" />
+    </a>
     <figcaption>The Grateful Crane</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/supernatural-tales.jpg" alt="Supernatural Tales" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/supernatural-tales.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/supernatural-tales.jpg" alt="Supernatural Tales" loading="lazy" />
+    </a>
     <figcaption>Supernatural Tales</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/kasa-jizo.jpg" alt="Kasa Jizō Story" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/kasa-jizo.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/kasa-jizo.jpg" alt="Kasa Jizō Story" loading="lazy" />
+    </a>
     <figcaption>Kasa Jizō Story</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/yoshitsune.jpg" alt="Minamoto no Yoshitsune" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/yoshitsune.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/yoshitsune.jpg" alt="Minamoto no Yoshitsune" loading="lazy" />
+    </a>
     <figcaption>Minamoto no Yoshitsune</figcaption>
   </figure>
 </div>
@@ -134,7 +154,9 @@ Blend myth with actual historical figures, such as Minamoto no Yoshitsune, blend
 Japanese hero folktales play a central role in **education, national identity**, and **popular culture**:
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/naruto-logo.svg" alt="Naruto" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/naruto-logo.svg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/naruto-logo.svg" alt="Naruto" loading="lazy" />
+  </a>
   <figcaption>Naruto</figcaption>
 </figure>
 
