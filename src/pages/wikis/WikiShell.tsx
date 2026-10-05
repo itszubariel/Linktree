@@ -32,12 +32,11 @@ export function WikiShell({ wiki, activePage, children }: WikiShellProps) {
       )
     : [];
 
-  const detailed = filterable;
   const toggleSection = (slug: string) =>
     setOpenSection((prev) => (prev === slug ? null : slug));
   const openSectionFor = (slug: string) => setOpenSection(slug);
   const hasTree = (slug: string) =>
-    detailed && pageSections(wiki.meta.slug, slug).length > 0;
+    pageSections(wiki.meta.slug, slug).length > 0;
   const treeOpen = (slug: string) => q.length > 0 || openSection === slug;
   const shownSections = (slug: string) => {
     const all = pageSections(wiki.meta.slug, slug);
