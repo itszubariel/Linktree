@@ -4,8 +4,6 @@ tags: [sources, further-reading]
 order: 9
 ---
 
----
-
 ### **Primary Oral Sources:**
 * Personal interviews with my grandfather, a local storyteller in rural Japan.
 * Conversations with village elders near [Namba Yasaka Jinja](https://nambayasaka.jp/), [Sumiyoshi Taisha](https://www.sumiyoshitaisha.net/) and [Osaka Tenmangu Shrine](https://osakatemmangu.or.jp/).
@@ -26,7 +24,3 @@ order: 9
 * Encyclopedia of Shinto – [https://d-museum.kokugakuin.ac.jp/eos/](https://d-museum.kokugakuin.ac.jp/eos/)
 * Japanese Mythology on World History Encyclopedia – [https://www.worldhistory.org/Japanese_Mythology/](https://www.worldhistory.org/Japanese_Mythology/)
 
-> *Compiled and designed by Zubariel (Zub).*
-> Explore more about the admin at [zubariel.is-a.dev](https://zubariel.is-a.dev/)
->
-> *Where myth meets meaning.*
