@@ -7,7 +7,9 @@ order: 4
 Discover the foundational myths of Japan, where gods shaped the land, life emerged from divine ritual, and the origins of emperors were written in the stars. These ancient stories form the spiritual and cultural bedrock of Japanese identity.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/kojiki.jpg" alt="Kojiki and Nihon Shoki" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/kojiki.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/kojiki.jpg" alt="Kojiki and Nihon Shoki" loading="lazy" />
+  </a>
   <figcaption>Kojiki and Nihon Shoki</figcaption>
 </figure>
 
@@ -36,7 +38,9 @@ These two deities were tasked with creating the first land. Standing on the **Fl
 Izanagi and Izanami descended and married, giving birth to the **islands of Japan** and numerous kami associated with natural elements and human activities.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/onogoro-shima.webp" alt="Onogoro-shima" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/onogoro-shima.webp" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/onogoro-shima.webp" alt="Onogoro-shima" loading="lazy" />
+  </a>
   <figcaption>Onogoro-shima</figcaption>
 </figure>
 
@@ -89,19 +93,27 @@ The Moon deity, less prominent, representing the night. His conflict with Amater
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/izanami-izanagi.jpg" alt="Izanagi and Izanami" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/izanami-izanagi.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/izanami-izanagi.jpg" alt="Izanagi and Izanami" loading="lazy" />
+    </a>
     <figcaption>Izanagi and Izanami</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/amaterasu-cave.jpg" alt="Amaterasu" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/amaterasu-cave.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/amaterasu-cave.jpg" alt="Amaterasu" loading="lazy" />
+    </a>
     <figcaption>Amaterasu</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/susanoo.jpg" alt="Susanoo" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/susanoo.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/susanoo.jpg" alt="Susanoo" loading="lazy" />
+    </a>
     <figcaption>Susanoo</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/tsukuyomi.jpg" alt="Tsukuyomi" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/tsukuyomi.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/tsukuyomi.jpg" alt="Tsukuyomi" loading="lazy" />
+    </a>
     <figcaption>Tsukuyomi</figcaption>
   </figure>
 </div>
@@ -112,7 +124,9 @@ The Moon deity, less prominent, representing the night. His conflict with Amater
 These myths have had long-standing cultural consequences:
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/ise-grand-shrine.jpg" alt="Ise Grand Shrine" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/ise-grand-shrine.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/ise-grand-shrine.jpg" alt="Ise Grand Shrine" loading="lazy" />
+  </a>
   <figcaption>Ise Grand Shrine</figcaption>
 </figure>
 
