@@ -7,7 +7,9 @@ order: 8
 Before temples and torii gates, early Japanese people honored the unseen through communal rites, seasonal festivals, and spirit rituals rooted in Shinto and folk animism. These ceremonies bridged the human and divine.
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/kami-gods.webp" alt="Kami, Gods and Goddesses" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/kami-gods.webp" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/kami-gods.webp" alt="Kami, Gods and Goddesses" loading="lazy" />
+  </a>
   <figcaption>Kami, Gods and Goddesses</figcaption>
 </figure>
 
@@ -71,23 +73,33 @@ Rituals and festivals served several core purposes:
 
 <div class="wiki-gallery">
   <figure>
-    <img src="/images/ancient-japan/niiname-sai.jpg" alt="Niiname-sai" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/niiname-sai.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/niiname-sai.jpg" alt="Niiname-sai" loading="lazy" />
+    </a>
     <figcaption>Niiname-sai</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/toshigami.jpg" alt="Toshigami" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/toshigami.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/toshigami.jpg" alt="Toshigami" loading="lazy" />
+    </a>
     <figcaption>Toshigami</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/obon.jpg" alt="Obon Ancestor Festival" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/obon.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/obon.jpg" alt="Obon Ancestor Festival" loading="lazy" />
+    </a>
     <figcaption>Obon Ancestor Festival</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/hi-matsuri.jpg" alt="Hi-matsuri" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/hi-matsuri.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/hi-matsuri.jpg" alt="Hi-matsuri" loading="lazy" />
+    </a>
     <figcaption>Hi-matsuri</figcaption>
   </figure>
   <figure>
-    <img src="/images/ancient-japan/goryo-e.jpg" alt="Goryō-e" loading="lazy" />
+    <a href="https://cdn.zubs.me/images/ancient-japan/goryo-e.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/images/ancient-japan/goryo-e.jpg" alt="Goryō-e" loading="lazy" />
+    </a>
     <figcaption>Goryō-e</figcaption>
   </figure>
 </div>
@@ -106,7 +118,9 @@ Rituals and festivals served several core purposes:
 Early festivals and rituals shaped Japan's spiritual DNA and continue to echo in:
 
 <figure class="wiki-figure">
-  <img src="/images/ancient-japan/gion-matsuri.jpg" alt="Gion Matsuri" loading="lazy" />
+  <a href="https://cdn.zubs.me/images/ancient-japan/gion-matsuri.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="/images/ancient-japan/gion-matsuri.jpg" alt="Gion Matsuri" loading="lazy" />
+  </a>
   <figcaption>Gion Matsuri</figcaption>
 </figure>
 
