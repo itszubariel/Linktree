@@ -3062,6 +3062,13 @@ a.wiki-crumb:hover {
   width: 100%;
   margin: 0;
 }
+.wikimd figure a {
+  display: block;
+  cursor: zoom-in;
+}
+.wikimd .wiki-gallery figure a {
+  cursor: zoom-in;
+}
 .wikimd figcaption {
   margin-top: 0.55rem;
   font-family: "JetBrains Mono", monospace;
@@ -3076,6 +3083,7 @@ a.wiki-crumb:hover {
   width: min(300px, 100%);
   margin: 0.4em 0 1.1em 1.75em;
 }
+
 @media (max-width: 620px) {
   .wikimd figure.wiki-lead {
     float: none;
@@ -3093,7 +3101,7 @@ a.wiki-crumb:hover {
   margin: 0;
 }
 .wikimd .wiki-gallery figure img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 .wikimd .wiki-gallery figcaption {
