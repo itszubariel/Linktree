@@ -3,9 +3,9 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 const doc: SnippetDoc = {
   slug: `recipe`,
   head: `Custom`,
-  word: `Recipe`,
-  tail: `Snippet.`,
-  badge: `Data Pack`,
+  word: `Recipe.`,
+  tail: ``,
+  badge: `data-pack`,
   tags: [
     { icon: `fa-solid fa-file-code`, label: `JSON` },
     { icon: ``, label: `Minecraft 1.20+` },
