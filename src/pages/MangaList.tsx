@@ -185,7 +185,7 @@ export function MangaList() {
       <Seo
         title="Zubariel | Manga List"
         ogTitle="Manga List"
-        description="Every manga read, dropped, or queued tracked since 2015."
+        description="Every manga I've read, dropped, or queued since 2015."
         keywords="manga, list, myanimelist, zubariel"
       />
 
