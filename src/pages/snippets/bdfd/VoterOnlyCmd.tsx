@@ -2,8 +2,8 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 
 const doc: SnippetDoc = {
   slug: `voter-only`,
-  head: `Voter Only`,
-  word: `Commands.`,
+  head: `Voter-Only`,
+  word: `Command.`,
   tail: ``,
   badge: `utility`,
   tags: [
@@ -88,7 +88,7 @@ $setVar[voter-timestamp;;$authorID]
 $endif` },
   ],
   prev: { label: `pokémon game`, to: `/snippet/bdfd/pokemon` },
-  next: { label: `bloxfruits stock`, to: `/snippet/bdfd/bf-stock` },
+  next: { label: `blox fruits stock`, to: `/snippet/bdfd/bf-stock` },
 };
 
 export function VoterOnlyCmd() {
