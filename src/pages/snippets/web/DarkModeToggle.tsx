@@ -2,7 +2,7 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 
 const doc: SnippetDoc = {
   slug: `darkmode-toggle`,
-  head: `Dark/Light`,
+  head: `Dark & Light`,
   word: `Mode Toggle.`,
   tail: ``,
   badge: `web`,
@@ -11,7 +11,7 @@ const doc: SnippetDoc = {
     { icon: `fa-brands fa-css3-alt`, label: `CSS` },
     { icon: `fa-brands fa-html5`, label: `HTML` },
   ],
-  subtitle: `A smooth dark/light mode toggle that persists via \`localStorage\`. Animates between ☀️ and 🌙 icons with a CSS transition on the body.`,
+  subtitle: `A smooth dark & light mode toggle that persists via \`localStorage\`. Animates between ☀️ and 🌙 icons with a CSS transition on the body.`,
   info: [
     { head: `// how to use`, body: `Add \`data-theme\` CSS variables to your \`:root\` and \`[data-theme="dark"]\` selectors. The script handles the rest automatically on load.` },
     { head: `// credits`, body: `A standard pattern for theme toggling built with only CSS variables and localStorage. No dependencies.` },
@@ -45,7 +45,7 @@ const doc: SnippetDoc = {
   });
 </script>` },
   ],
-  prev: { label: `frosted profile`, to: `/snippet/web/frosted-profile` },
+  prev: { label: `frosted-glass profile card`, to: `/snippet/web/frosted-profile` },
   next: { label: `toast notifications`, to: `/snippet/web/toast-notification` },
 };
 
