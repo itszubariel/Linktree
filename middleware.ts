@@ -13,6 +13,16 @@ const BOT_PATTERNS = [
   'bingbot',
   'applebot',
   'whatsapp',
+  'redditbot',
+  'embedly',
+  'pinterestbot',
+  'skypeuripreview',
+  'iframely',
+  'mastodon',
+  'cardyb',
+  'duckduckbot',
+  'yandexbot',
+  'vkshare',
 ];
 
 export default function middleware(request: Request) {
