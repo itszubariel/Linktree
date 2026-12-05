@@ -3,9 +3,9 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 const doc: SnippetDoc = {
   slug: `advancement`,
   head: `Custom`,
-  word: `Advancement`,
-  tail: `Snippet.`,
-  badge: `Fabric API`,
+  word: `Advancement.`,
+  tail: ``,
+  badge: `fabric-api`,
   tags: [
     { icon: `fa-brands fa-java`, label: `Java` },
     { icon: `fa-solid fa-file-code`, label: `JSON` },
