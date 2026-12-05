@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export function Hero() {
   return (
     <section id="home" className="hero" style={{ paddingBottom: "2rem" }}>
@@ -14,20 +16,20 @@ export function Hero() {
       </h1>
 
       <p className="hero-sub rise" style={{ animationDelay: "0.1s" }}>
-        A self-taught developer who builds whatever catches my interest: apps,
-        scripts, bots, and more. Always open to cool collaborations.
+        Currently studying CS at uni. I make bots, web apps, tools, and pretty
+        much whatever else I get into.
       </p>
 
       <div
         className="hero-actions rise"
         style={{ animationDelay: "0.15s", marginBottom: "0" }}
       >
-        <a href="/portfolio" className="btn btn-primary">
+        <Link to="/portfolio" className="btn btn-primary">
           View my portfolio <i className="fa-solid fa-arrow-right" />
-        </a>
-        <a href="/projects" className="btn btn-ghost">
+        </Link>
+        <Link to="/projects" className="btn btn-ghost">
           Browse projects
-        </a>
+        </Link>
       </div>
     </section>
   );
