@@ -12,7 +12,7 @@ Begin your journey below. And let the past whisper its secrets.
 
 ---
 
-Step into the mystical roots of **Ancient Japan**. A land shaped not only by emperors and warriors but by gods, spirits, and supernatural forces. This section delves into the earliest beliefs and stories that defined Japanese identity: the birth of the islands from divine beings, the emergence of yōkai and *tsukumogami*, ancient festivals honoring the dead, and the magical practices of *onmyōji*. More than just history, these legends reflect a worldview where the natural and spiritual realms were inseparable.
+Step into the mystical roots of **Ancient Japan**. A land shaped not only by emperors and warriors but by gods, spirits, and supernatural forces. This section delves into the earliest beliefs and stories that defined Japanese identity: the birth of the islands from divine beings, the emergence of yōkai and *tsukumogami*, ancient festivals honoring the dead, and the magical practices of *Onmyōji*. More than just history, these legends reflect a worldview where the natural and spiritual realms were inseparable.
 
 * **[[yokai|Yōkai: Spirits and Strange Beings]]** Mysterious creatures that haunt Japan’s folklore.
 * **[[kami|Kami and the Birth of Shinto]]** Nature gods and the divine foundation of the Japanese islands.
