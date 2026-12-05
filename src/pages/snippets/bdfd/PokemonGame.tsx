@@ -63,7 +63,7 @@ $color[#36393e]
 $footer[A game played by $username]
 $addTimestamp` },
   ],
-  prev: { label: `giveaway`, to: `/snippet/bdfd/giveaway` },
+  prev: { label: `simple giveaway`, to: `/snippet/bdfd/giveaway` },
   next: { label: `voter-only command`, to: `/snippet/bdfd/voter-only` },
 };
 
