@@ -2,11 +2,10 @@ import { useEffect } from "react";
 
 const SITE_NAME = "Zubariel";
 const OG_IMAGE = "https://zubs.me/images/1pfp.jpg";
-const OG_URL = "https://zubs.me";
 const THEME_COLOR = "#fff";
 const AUTHOR = "Zubariel";
 const DEFAULT_DESCRIPTION =
-  "This is a linktree for Zubariel. A self-taught developer building apps, scripts, bots, and more.";
+  "Hi, I'm Zubariel. My portfolio, projects, wikis, and everywhere else you can find me.";
 
 export const META_KEYS = {
   description: "description",
@@ -25,6 +24,18 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
     document.head.appendChild(el);
   }
   el.setAttribute("content", content);
+}
+
+function setCanonical(href: string) {
+  let el = document.head.querySelector(
+    'link[rel="canonical"]',
+  ) as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement("link");
+    el.rel = "canonical";
+    document.head.appendChild(el);
+  }
+  el.href = href;
 }
 
 interface SeoProps {
@@ -49,7 +60,13 @@ export function Seo({
     setMeta("property", META_KEYS.ogTitle, og);
     setMeta("property", "og:type", "website");
     setMeta("property", "og:image", OG_IMAGE);
-    setMeta("property", "og:url", OG_URL);
+    const url = `${window.location.origin}${window.location.pathname}`;
+    setMeta("property", "og:url", url);
+    setCanonical(url);
+    setMeta("name", "twitter:card", "summary");
+    setMeta("name", "twitter:title", og);
+    setMeta("name", "twitter:description", ogDescription || description);
+    setMeta("name", "twitter:image", OG_IMAGE);
     setMeta("property", "og:site_name", SITE_NAME);
     setMeta("name", META_KEYS.description, description);
     setMeta("property", META_KEYS.ogDescription, ogDescription || description);
