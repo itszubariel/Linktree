@@ -2,7 +2,7 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 
 const doc: SnippetDoc = {
   slug: `bf-stock`,
-  head: `BloxFruits`,
+  head: `Blox Fruits`,
   word: `Stock.`,
   tail: ``,
   badge: `utility`,
