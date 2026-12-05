@@ -295,7 +295,7 @@ $addSeparator[true;;tour5]
 $addTextDisplay[-# Page 5 of 5;tour5]
 $endif` },
   ],
-  prev: { label: `function/callback`, to: `/snippet/bdfd/functions` },
+  prev: { label: `function & callback browser`, to: `/snippet/bdfd/functions` },
   next: { label: `wordle game`, to: `/snippet/bdfd/wordle` },
 };
 
