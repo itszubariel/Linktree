@@ -30,7 +30,7 @@ export function ContactPage() {
       <Seo
         title="Zubariel | Contact"
         ogTitle="Contact"
-        description="Get in touch with Zubariel for projects, questions, or collaborations."
+        description="Got a project, a question, or just want to say hi? Send me a message."
       />
       <section className="page-hero contact-hero">
         <p className="kicker">// reach out</p>
