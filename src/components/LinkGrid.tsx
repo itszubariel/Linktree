@@ -3,29 +3,23 @@ import { WIKI_HOME } from "../pages/wikis";
 
 const EXPLORE = [
   {
-    icon: "fa-solid fa-house",
-    title: "Linktree",
-    desc: "the whole point of this site",
-    href: "/",
-    internal: true,
-  },
-  {
     icon: "fa-solid fa-briefcase",
     title: "Portfolio",
-    desc: "the fancy extended resume",
+    desc: "experience, skills & work",
     href: "/portfolio",
+    internal: true,
   },
   {
     icon: "fa-solid fa-code",
     title: "Projects",
-    desc: "things i've actually built",
+    desc: "everything i've built",
     href: "/projects",
     internal: true,
   },
   {
     icon: "fa-solid fa-scroll",
     title: "Wikis",
-    desc: "random wikis i keep writing",
+    desc: "mythology, folklore & notes",
     href: WIKI_HOME,
     internal: true,
   },
@@ -39,7 +33,7 @@ const EXPLORE = [
   {
     icon: "fa-solid fa-envelope",
     title: "Contact",
-    desc: "shout at me about this page",
+    desc: "get in touch",
     href: "/contact",
     internal: true,
   },
@@ -48,12 +42,14 @@ const EXPLORE = [
     title: "Anime List",
     desc: "everything i've watched",
     href: "/anime-list",
+    internal: true,
   },
   {
     icon: "fa-solid fa-book",
     title: "Manga List",
     desc: "everything i've read",
     href: "/manga-list",
+    internal: true,
   },
 ];
 
@@ -64,15 +60,9 @@ const ELSEWHERE = [
     href: "https://github.zubs.me",
   },
   {
-    icon: "fa-brands fa-spotify",
-    label: "Spotify",
-    href: "https://spotify.zubs.me",
-  },
-  {
-    icon: "fa-solid fa-envelope",
-    label: "Contact",
-    href: "/contact",
-    internal: true,
+    icon: "fa-brands fa-linkedin-in",
+    label: "LinkedIn",
+    href: "https://linkedin.zubs.me",
   },
   {
     icon: "fa-brands fa-discord",
@@ -80,14 +70,19 @@ const ELSEWHERE = [
     href: "https://discord.zubs.me",
   },
   {
+    icon: "fa-brands fa-youtube",
+    label: "YouTube",
+    href: "https://youtube.zubs.me",
+  },
+  {
     icon: "fa-brands fa-instagram",
     label: "Instagram",
     href: "https://insta.zubs.me",
   },
   {
-    icon: "fa-brands fa-youtube",
-    label: "YouTube",
-    href: "https://youtube.zubs.me",
+    icon: "fa-brands fa-spotify",
+    label: "Spotify",
+    href: "https://spotify.zubs.me",
   },
 ];
 
@@ -142,31 +137,19 @@ export function LinkGrid() {
         </div>
 
         <div className="social-grid">
-          {ELSEWHERE.map((s, i) =>
-            s.internal ? (
-              <Link
-                key={s.href}
-                to={s.href}
-                className="social-tile rise"
-                style={{ animationDelay: `${0.05 * i}s` }}
-                aria-label={s.label}
-              >
-                <i className={s.icon} />
-              </Link>
-            ) : (
-              <a
-                key={s.href}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="social-tile rise"
-                style={{ animationDelay: `${0.05 * i}s` }}
-                aria-label={s.label}
-              >
-                <i className={s.icon} />
-              </a>
-            ),
-          )}
+          {ELSEWHERE.map((s, i) => (
+            <a
+              key={s.href}
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              className="social-tile rise"
+              style={{ animationDelay: `${0.05 * i}s` }}
+              aria-label={s.label}
+            >
+              <i className={s.icon} />
+            </a>
+          ))}
         </div>
       </section>
     </>
