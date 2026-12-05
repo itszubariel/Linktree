@@ -30,6 +30,19 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/zbrlang",
   },
   {
+    image: img("zOS.png"),
+    name: "zOS",
+    category: "Operating System Kernel",
+    desc: "A hobby x86_64 kernel in Rust featuring VGA text mode, keyboard input, and a simple command shell.",
+    tech: [
+      { icon: "fa-brands fa-rust", label: "Rust" },
+      { icon: "fa-solid fa-microchip", label: "Assembly" },
+      { icon: "fa-solid fa-link", label: "Linker Script" },
+    ],
+    href: "https://github.com/itszubariel/zOS",
+    github: "https://github.com/itszubariel/zOS",
+  },
+  {
     image: img("trackbirthdays.png"),
     name: "Track Birthdays",
     category: "PWA & Android App",
@@ -69,19 +82,6 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/itszubariel/scrobbler",
   },
   {
-    image: img("hol.png"),
-    name: "Heart of Life (HoL)",
-    category: "Minecraft Mod",
-    desc: "Adds a single-player heart progression system inspired by Lifesteal.",
-    tech: [
-      { icon: "fa-brands fa-java", label: "Java" },
-      { icon: "fa-solid fa-cubes", label: "Fabric API" },
-      { icon: "fa-solid fa-mountain", label: "Modrinth" },
-    ],
-    href: "https://modrinth.com/mod/hol",
-    github: "https://github.com/itszubariel/Heart-of-Life",
-  },
-  {
     image: img("statify.png"),
     name: "Statify",
     category: "VS Code Extension",
@@ -98,17 +98,17 @@ export const featuredProjects: Project[] = [
 
 export const moreProjects: Project[] = [
   {
-    image: img("zOS.png"),
-    name: "zOS",
-    category: "Operating System Kernel",
-    desc: "A hobby x86_64 kernel in Rust featuring VGA text mode, keyboard input, and a simple command shell.",
+    image: img("hol.png"),
+    name: "Heart of Life (HoL)",
+    category: "Minecraft Mod",
+    desc: "Adds a single-player heart progression system inspired by Lifesteal.",
     tech: [
-      { icon: "fa-brands fa-rust", label: "Rust" },
-      { icon: "fa-solid fa-microchip", label: "Assembly" },
-      { icon: "fa-solid fa-link", label: "Linker Script" },
+      { icon: "fa-brands fa-java", label: "Java" },
+      { icon: "fa-solid fa-cubes", label: "Fabric API" },
+      { icon: "fa-solid fa-mountain", label: "Modrinth" },
     ],
-    href: "https://github.com/itszubariel/zOS",
-    github: "https://github.com/itszubariel/zOS",
+    href: "https://modrinth.com/mod/hol",
+    github: "https://github.com/itszubariel/Heart-of-Life",
   },
   {
     image: img("znet.png"),
@@ -279,7 +279,7 @@ export const moreProjects: Project[] = [
     ],
     href: "/anime-list",
     github:
-      "https://github.com/itszubariel/Linktree/tree/main/navigation/lists/anime",
+      "https://github.com/itszubariel/Linktree/blob/main/src/pages/AnimeList.tsx",
   },
   {
     image: img("mangalist.png"),
@@ -293,7 +293,7 @@ export const moreProjects: Project[] = [
     ],
     href: "/manga-list",
     github:
-      "https://github.com/itszubariel/Linktree/tree/main/navigation/lists/manga",
+      "https://github.com/itszubariel/Linktree/blob/main/src/pages/MangaList.tsx",
   },
 ];
 
@@ -474,5 +474,109 @@ export const oldProjects: Project[] = [
       { icon: "fa-brands fa-css3-alt", label: "CSS" },
     ],
     href: "https://calqulator.vercel.app/",
+  },
+];
+
+export interface ProjectGroup {
+  id: string;
+  kicker: string;
+  title: string;
+  items: Project[];
+}
+
+const ALL = [...featuredProjects, ...moreProjects, ...oldProjects];
+
+function pick(...names: string[]): Project[] {
+  return names.map((name) => {
+    const project = ALL.find((p) => p.name === name);
+    if (!project) throw new Error(`Unknown project: ${name}`);
+    return project;
+  });
+}
+
+export const projectGroups: ProjectGroup[] = [
+  {
+    id: "featured",
+    kicker: "// pinned",
+    title: "Featured",
+    items: featuredProjects,
+  },
+  {
+    id: "zbr",
+    kicker: "// the zbr ecosystem",
+    title: "ZBR",
+    items: pick(
+      "ZBR",
+      "ZBR Website",
+      "ZBR Extensions",
+      "ZBR Dashboard",
+      "ZBR Support Bot",
+    ),
+  },
+  {
+    id: "discord",
+    kicker: "// bots, apis & dashboards",
+    title: "Discord & Bots",
+    items: pick(
+      "scrobbler",
+      "scrobbler's website",
+      "scrobbler's dashboard",
+      "BDTools",
+      "BDTools API",
+      "BDFD",
+      "Auora Bot",
+      "Auora's Website",
+    ),
+  },
+  {
+    id: "tools",
+    kicker: "// clis, apps & mods",
+    title: "Tools, Apps & Mods",
+    items: pick(
+      "zOS",
+      "znet",
+      "zhron",
+      "Track Birthdays",
+      "ZapQR",
+      "Statify",
+      "Heart of Life (HoL)",
+      "Heart of Life Additions (HoLad)",
+    ),
+  },
+  {
+    id: "games",
+    kicker: "// just for fun",
+    title: "Games & Fun",
+    items: pick(
+      "Stickman",
+      "Toasty Game",
+      "Cookie Clicking Game",
+      "Games",
+      "Countries of the World",
+      "Generators",
+    ),
+  },
+  {
+    id: "guides",
+    kicker: "// writing & teaching",
+    title: "Guides & Wikis",
+    items: pick(
+      "Ancient Japan: Myths, Yōkai, and Mysteries",
+      "Discord Moderation Guide",
+      "Beginner's Guide to Coding",
+      "Marvel Watch Guide",
+    ),
+  },
+  {
+    id: "web",
+    kicker: "// web apps & small builds",
+    title: "Web Apps",
+    items: pick(
+      "My Anime List",
+      "My Manga List",
+      "Hexsite",
+      "Weather Dashboard",
+      "Scientific Calculator",
+    ),
   },
 ];
