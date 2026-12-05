@@ -32,6 +32,12 @@
       "has": [{ "type": "host", "value": "insta.zubs.me" }],
       "destination": "https://www.instagram.com/itszubariel/",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "linkedin.zubs.me" }],
+      "destination": "https://www.linkedin.com/in/zubariel-no-8b4ab4366/",
+      "permanent": true
     }
   ]
 }
