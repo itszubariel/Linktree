@@ -2,9 +2,9 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 
 const doc: SnippetDoc = {
   slug: `dog`,
-  head: `Dog/Cat`,
-  word: `API`,
-  tail: `Snippet.`,
+  head: `Dog & Cat`,
+  word: `API.`,
+  tail: ``,
   badge: `web`,
   tags: [
     { icon: `fa-brands fa-js`, label: `JavaScript` },
@@ -40,7 +40,7 @@ const doc: SnippetDoc = {
 </script>` },
   ],
   prev: { label: `all snippets`, to: `/snippet` },
-  next: { label: `login/signup form`, to: `/snippet/web/signup` },
+  next: { label: `login & signup form`, to: `/snippet/web/signup` },
 };
 
 export function DogApi() {
