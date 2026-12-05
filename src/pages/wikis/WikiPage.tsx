@@ -52,7 +52,7 @@ export function WikiPage() {
     };
   } else {
     prevLink = { to: WIKI_HOME, title: "wikis" };
-    const metas = getWikis();
+    const metas = getWikis().filter((m) => m.category === wiki.meta.category);
     const i = metas.findIndex((m) => m.slug === wiki.meta.slug);
     const nextMeta = metas.length > 1 ? metas[(i + 1) % metas.length] : null;
     nextLink = nextMeta
