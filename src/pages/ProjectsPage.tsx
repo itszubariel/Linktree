@@ -1,11 +1,5 @@
-import { useState } from "react";
 import type { CSSProperties } from "react";
-import {
-  featuredProjects,
-  moreProjects,
-  oldProjects,
-  type Project,
-} from "../data/projects";
+import { projectGroups, type Project } from "../data/projects";
 import { Seo } from "../components/Seo";
 
 interface ProjectCardProps {
@@ -110,15 +104,17 @@ function Section({
 }
 
 export function ProjectsPage() {
-  const [showOld, setShowOld] = useState(false);
+  const total = new Set(
+    projectGroups.flatMap((g) => g.items.map((p) => p.name)),
+  ).size;
 
   return (
     <main>
       <Seo
         title="Zubariel | Projects"
         ogTitle="Projects"
-        description="A collection of projects and contributions by Zubariel."
-        keywords="HTML, CSS, JS, Code, Snippet, Portfolio, Developer, Zubariel"
+        description="Everything I've built or contributed to, from bots and web apps to tools, mods, and games."
+        keywords="Zubariel, projects, developer, Rust, TypeScript, Discord bots, open source"
       />
       <section className="page-hero">
         <p className="kicker">// what I've built</p>
@@ -126,41 +122,21 @@ export function ProjectsPage() {
           My Projects &amp; <span className="gradient-word">Contributions</span>
         </h1>
         <p className="page-hero-sub">
-          A collection of projects I've developed, roles I've taken on, and
-          contributions I've made across various platforms.
+          {total} things I've built, contributed to, or written, from a
+          scripting language and a Rust kernel to bots, apps, mods, and a few
+          games along the way.
         </p>
       </section>
 
-      <Section
-        kicker="// pinned projects"
-        title="Featured Projects"
-        count={featuredProjects.length}
-        items={featuredProjects}
-      />
-
-      <Section
-        kicker="// other projects"
-        title="More Projects"
-        count={moreProjects.length}
-        items={moreProjects}
-      />
-
-      <div className="section" style={{ paddingTop: 0, textAlign: "center" }}>
-        <button className="btn btn-ghost" onClick={() => setShowOld((s) => !s)}>
-          {showOld
-            ? "// hide older projects"
-            : `// show older projects (${oldProjects.length})`}
-        </button>
-      </div>
-
-      {showOld && (
+      {projectGroups.map((g) => (
         <Section
-          kicker="// archive"
-          title="Old Projects"
-          count={oldProjects.length}
-          items={oldProjects}
+          key={g.id}
+          kicker={g.kicker}
+          title={g.title}
+          count={g.items.length}
+          items={g.items}
         />
-      )}
+      ))}
     </main>
   );
 }
