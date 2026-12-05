@@ -1,46 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Seo } from "../components/Seo";
 
 const IMG = "https://zubs.me/images";
 
-function SkillBar({ label, value }: { label: string; value: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setOn(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} className="pf-skill">
-      <div className="pf-skill-head">
-        <span>{label}</span>
-        <span>{value}%</span>
-      </div>
-      <div className="pf-bar">
-        <div
-          className="pf-bar-fill"
-          data-on={on}
-          style={{ "--fill": `${value}%` } as CSSProperties}
-        />
-      </div>
-    </div>
-  );
-}
 
 const ABOUT: {
   icon: string;
@@ -62,8 +24,8 @@ const ABOUT: {
       "Studying Computer Science at Western Sydney University",
       "Founder and developer of ZBR, a scripting language for Discord bots",
       "Wiki contributor, translator and staff member at BDFD",
-      "Open to freelance work",
-      "5 years of coding experience",
+      "Shipped web apps, extensions, and mods used by real people",
+      "Built and maintain verified Discord bots and public APIs",
     ],
   },
   {
@@ -74,7 +36,7 @@ const ABOUT: {
   },
   {
     icon: "fa-solid fa-screwdriver-wrench",
-    title: "Skills",
+    title: "What I Build",
     type: "skills",
     items: [],
   },
@@ -125,6 +87,7 @@ const TERM = [
   { cmd: "pronouns()", out: "he/him" },
   { cmd: "pwd", out: "/home/zub · nsw, australia" },
   { cmd: "cat languages.txt", out: "English (and some others)" },
+  { cmd: "ls ~/off-the-clock", out: "seinen anime, souls-likes, The 1975" },
 ];
 
 const STATS = [
@@ -132,15 +95,48 @@ const STATS = [
   { value: "40+", label: "Pull requests merged" },
   { value: "80+", label: "Repositories maintained" },
   { value: "331+", label: "GitHub stars received" },
-  { value: "5", label: "Years of coding XP" },
+  { value: "5", label: "Years coding" },
   { value: "Rust", label: "Top language" },
 ];
 
 const SKILLS = [
-  { label: "Web Development", value: 94 },
-  { label: "Bot Development", value: 86 },
-  { label: "Database Management", value: 74 },
-  { label: "App Development", value: 68 },
+  { area: "Web apps", desc: "Full-stack sites, dashboards, and PWAs" },
+  { area: "Language tooling", desc: "ZBR's interpreter and editor extensions" },
+  { area: "Systems", desc: "Low-level and networking projects in Rust" },
+  { area: "Bots & APIs", desc: "Verified Discord bots and public APIs" },
+];
+
+const EXPERIENCE = [
+  {
+    when: "Current",
+    role: "Computer Science Student",
+    org: "Western Sydney University",
+    desc: "Studying computer science alongside building and shipping my own projects.",
+  },
+  {
+    when: "2025 – now",
+    role: "Founder & Lead Developer",
+    org: "ZBR",
+    desc: "Designing and building a Rust-powered scripting language for Discord bots, plus its website, editor extensions, dashboard, and support bot.",
+  },
+  {
+    when: "2025 – now",
+    role: "Staff, Wiki Contributor & Translator",
+    org: "Bot Designer for Discord",
+    desc: "Writing and translating documentation and helping users on a platform for building Discord bots without code, plus building tools for its community.",
+  },
+  {
+    when: "2023 – now",
+    role: "Freelance Developer",
+    org: "Independent",
+    desc: "Turning client ideas into finished products across web, apps, bots, and developer tools.",
+  },
+  {
+    when: "2021 – now",
+    role: "Independent Developer",
+    org: "Open Source",
+    desc: "Building and maintaining 30+ public repositories, from web apps and Discord bots to developer tools, mods, and games.",
+  },
 ];
 
 const TECH_ICONS: Record<string, string> = {
@@ -180,7 +176,20 @@ const PROJECTS = [
       { icon: "fa-brands fa-discord", label: "Serenity" },
       { icon: "fa-solid fa-database", label: "SQLite" },
     ],
-    href: "https://zbr-website.vercel.app",
+    href: "https://zbrlang.tech",
+  },
+  {
+    img: "zOS.png",
+    alt: "zOS",
+    label: "Operating System Kernel",
+    title: "zOS",
+    desc: "A hobby x86_64 kernel in Rust featuring VGA text mode, keyboard input, and a simple command shell.",
+    tags: [
+      { icon: "fa-brands fa-rust", label: "Rust" },
+      { icon: "fa-solid fa-microchip", label: "Assembly" },
+      { icon: "fa-solid fa-link", label: "Linker Script" },
+    ],
+    href: "https://github.com/itszubariel/zOS",
   },
   {
     img: "trackbirthdays.png",
@@ -222,19 +231,6 @@ const PROJECTS = [
     href: "https://scrobbler.is-a.bot",
   },
   {
-    img: "hol.png",
-    alt: "Heart of Life",
-    label: "Minecraft Mod",
-    title: "Heart of Life",
-    desc: "Adds a single-player heart progression system inspired by Lifesteal.",
-    tags: [
-      { icon: "fa-brands fa-java", label: "Java" },
-      { icon: "fa-solid fa-cubes", label: "Fabric API" },
-      { icon: "fa-solid fa-mountain", label: "Modrinth" },
-    ],
-    href: "https://modrinth.com/mod/hol",
-  },
-  {
     img: "statify.png",
     alt: "Statify",
     label: "VS Code Extension",
@@ -253,7 +249,7 @@ const TESTIMONIALS = [
   {
     quote:
       "Working with Zubariel on Auora was genuinely one of the best dev experiences I've had. He just gets things done, properly. Clean code, fast turnaround, and he actually cares about what he's building",
-    img: "savior-pfp.png",
+    img: "savior-pfp.png" as string | null,
     alt: "Saviour",
     name: "Saviour",
     role: "Developer & Partner at Auora HQ",
@@ -262,7 +258,7 @@ const TESTIMONIALS = [
   {
     quote:
       "Zubariel takes even a rough idea and runs with it in ways you wouldn't expect. Threw some vague design thoughts his way and he turned them into something that actually looked good and worked. Easy person to work with.",
-    img: "placeholder.png",
+    img: null,
     alt: "Cam Brown",
     name: "Cam Brown",
     role: "Designer & Client",
@@ -280,7 +276,7 @@ const TESTIMONIALS = [
   {
     quote:
       "Building Statify with Zubariel was pretty smooth honestly. He knows what he wants out of a project and he moves fast. The extension went from a rough idea to something genuinely useful in no time",
-    img: "placeholder.png",
+    img: null,
     alt: "Oliver",
     name: "Oliver",
     role: "Developer & Client",
@@ -322,8 +318,8 @@ export function PortfolioPage() {
       <Seo
         title="Zubariel | Portfolio"
         ogTitle="Portfolio"
-        description="This is the portfolio for Zubariel."
-        keywords="HTML, CSS, JS, Portfolio, Developer, Zubariel"
+        description="I'm a self-taught developer and CS student at Western Sydney University. Here's my experience, my skills, and some of my work."
+        keywords="Zubariel, software developer, portfolio, Rust, TypeScript, React"
       />
 
       <section
@@ -342,10 +338,10 @@ export function PortfolioPage() {
             </h1>
 
             <p className="pf-intro">
-              I've been building software for about <strong>5 years</strong>,
-              ranging from Discord bots and scripting languages to web tools,
-              mods, and apps. I don't follow a set stack, I just build what I
-              need and keep learning along the way.
+              I've been writing code for about five years, building web apps,
+              Discord bots, developer tools, and a fair bit more. I'm currently
+              studying Computer Science at{" "}
+              <strong>Western Sydney University</strong>.
             </p>
 
             <div className="pf-hero-actions pf-hero-actions-left">
@@ -353,7 +349,7 @@ export function PortfolioPage() {
                 <i className="fa-solid fa-paper-plane" /> Contact Me
               </Link>
               <button
-                onClick={() => scrollToId("about")}
+                onClick={() => scrollToId("projects")}
                 className="btn btn-ghost"
               >
                 <i className="fa-solid fa-folder-open" /> View My Work
@@ -371,6 +367,15 @@ export function PortfolioPage() {
                 <i className="fa-brands fa-github" />
               </a>
               <a
+                href="https://linkedin.zubs.me"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="pf-social"
+              >
+                <i className="fa-brands fa-linkedin-in" />
+              </a>
+              <a
                 href="https://discord.zubs.me"
                 target="_blank"
                 rel="noreferrer"
@@ -379,33 +384,9 @@ export function PortfolioPage() {
               >
                 <i className="fa-brands fa-discord" />
               </a>
-              <a
-                href="https://insta.zubs.me"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="pf-social"
-              >
-                <i className="fa-brands fa-instagram" />
-              </a>
-              <a
-                href="https://youtube.zubs.me"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="pf-social"
-              >
-                <i className="fa-brands fa-youtube" />
-              </a>
-              <a
-                href="https://spotify.zubs.me"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Spotify"
-                className="pf-social"
-              >
-                <i className="fa-brands fa-spotify" />
-              </a>
+              <Link to="/contact" aria-label="Contact" className="pf-social">
+                <i className="fa-solid fa-envelope" />
+              </Link>
             </div>
           </div>
 
@@ -491,7 +472,10 @@ export function PortfolioPage() {
               {c.type === "skills" && (
                 <div className="pf-skills">
                   {SKILLS.map((s) => (
-                    <SkillBar key={s.label} label={s.label} value={s.value} />
+                    <div key={s.area} className="pf-skill">
+                      <span className="pf-skill-area">{s.area}</span>
+                      <span className="pf-skill-desc">{s.desc}</span>
+                    </div>
                   ))}
                 </div>
               )}
@@ -502,12 +486,41 @@ export function PortfolioPage() {
                       <i className={TECH_ICONS[t]} /> {t}
                     </span>
                   ))}
-                  <span className="tech-tag">& more...</span>
                 </div>
               )}
             </div>
           ))}
         </div>
+      </section>
+
+      <section id="experience" className="section">
+        <div className="section-head">
+          <div>
+            <p className="kicker">// what I've been doing</p>
+            <h2>Experience</h2>
+          </div>
+          <span className="count">
+            {String(EXPERIENCE.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <ol className="pf-timeline">
+          {EXPERIENCE.map((e, i) => (
+            <li
+              key={e.role + e.org}
+              className="pf-tl-item rise"
+              style={{ animationDelay: `${i * 0.05}s` }}
+            >
+              <span className="pf-tl-when">{e.when}</span>
+              <span className="pf-tl-dot" aria-hidden="true" />
+              <div className="glass-card pf-tl-card">
+                <h3 className="pf-tl-role">{e.role}</h3>
+                <p className="pf-tl-org">{e.org}</p>
+                <p className="pf-tl-desc">{e.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="projects" className="section">
@@ -588,11 +601,22 @@ export function PortfolioPage() {
               </div>
               <p className="pf-quote">{t.quote}</p>
               <figcaption className="pf-cap">
-                <img
-                  src={`${IMG}/${t.img}`}
-                  alt={t.alt}
-                  className="pf-cap-img"
-                />
+                {t.img ? (
+                  <img
+                    src={`${IMG}/${t.img}`}
+                    alt={t.alt}
+                    className="pf-cap-img"
+                  />
+                ) : (
+                  <span className="pf-cap-img pf-cap-initials" aria-hidden="true">
+                    {t.name
+                      .split(" ")
+                      .map((w) => w[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </span>
+                )}
                 <div>
                   {t.href ? (
                     <a
@@ -614,153 +638,6 @@ export function PortfolioPage() {
         </div>
       </section>
 
-      <section id="interests" className="section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">// off the clock</p>
-            <h2>Beyond Coding</h2>
-          </div>
-          <span className="count">04</span>
-        </div>
-
-        <div className="pf-interest-grid">
-          <div className="glass-card rise">
-            <h3 className="pf-card-title">
-              <i className="fa-solid fa-clapperboard" /> Anime, Manga & TV
-            </h3>
-            <ul className="pf-qual">
-              <li>
-                <span className="pf-qual-num">01</span>
-                <span>
-                  <b>Top animes:</b> Bleach, Code Geass, Vinland Saga
-                </span>
-              </li>
-              <li>
-                <span className="pf-qual-num">02</span>
-                <span>
-                  <b>Also watching:</b> Horimiya, SNAFU
-                </span>
-              </li>
-              <li>
-                <span className="pf-qual-num">03</span>
-                <span>
-                  <b>Genres:</b> Seinen, psychological thrillers, historical
-                  epics
-                </span>
-              </li>
-              <li>
-                <span className="pf-qual-num">04</span>
-                <span>
-                  <b>MCU:</b> Loki, Moon Knight
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="glass-card rise" style={{ animationDelay: "0.05s" }}>
-            <h3 className="pf-card-title">
-              <i className="fa-solid fa-gamepad" /> Games & Music
-            </h3>
-            <ul className="pf-qual">
-              <li>
-                <span className="pf-qual-num">01</span>
-                <span>
-                  <b>Genres:</b> RPG, souls-like, open world
-                </span>
-              </li>
-              <li>
-                <span className="pf-qual-num">02</span>
-                <span>
-                  <b>All-time faves:</b> Minecraft, God of War, RDR2
-                </span>
-              </li>
-              <li>
-                <span className="pf-qual-num">03</span>
-                <span>
-                  <b>Competitive:</b> Valorant, COD
-                </span>
-              </li>
-              <li>
-                <span className="pf-qual-num">04</span>
-                <span>
-                  <b>On repeat:</b> The 1975, James Arthur
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="thanks" className="section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">// gratitude</p>
-            <h2>Acknowledgements</h2>
-          </div>
-          <span className="count">04</span>
-        </div>
-
-        <div className="pf-thanks-grid">
-          <div className="glass-card rise">
-            <h3 className="pf-card-title">
-              <i className="fa-solid fa-people-group" /> Collaborators
-            </h3>
-            <p className="pf-card-sub">
-              Thanks to everyone who's built alongside me and pushed these
-              projects further than I could have alone.
-            </p>
-            <ul className="pf-shout">
-              <li>
-                <span>
-                  <span className="pf-shout-name">Saviour</span>: Co-built Auora
-                  with me
-                </span>
-              </li>
-              <li>
-                <span>
-                  <span className="pf-shout-name">Cam Brown</span>: Design input
-                  on earlier projects
-                </span>
-              </li>
-              <li>
-                <span>
-                  <span className="pf-shout-name">Oliver</span>: Collaborated on
-                  Statify, concept to launch
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="glass-card rise" style={{ animationDelay: "0.05s" }}>
-            <h3 className="pf-card-title">
-              <i className="fa-solid fa-heart" /> Special Thanks
-            </h3>
-            <p className="pf-card-sub">
-              And to the people who've been there outside of any one project.
-            </p>
-            <ul className="pf-shout">
-              <li>
-                <span>
-                  <span className="pf-shout-name">riv</span>: One of my closest
-                  friends, always down to talk ideas through
-                </span>
-              </li>
-              <li>
-                <span>
-                  <span className="pf-shout-name">Kyll</span>: Pushed me to keep
-                  learning and trying new things
-                </span>
-              </li>
-              <li>
-                <span>
-                  <span className="pf-shout-name">BDFD Community</span>:
-                  Supported the work across all these years
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
