@@ -48,8 +48,8 @@ const doc: SnippetDoc = {
   }
 </script>` },
   ],
-  prev: { label: `dark/light mode toggle`, to: `/snippet/web/darkmode-toggle` },
-  next: { label: `animated background`, to: `/snippet/web/background` },
+  prev: { label: `dark & light mode toggle`, to: `/snippet/web/darkmode-toggle` },
+  next: { label: `animated svg background`, to: `/snippet/web/background` },
 };
 
 export function ToastNotifications() {
