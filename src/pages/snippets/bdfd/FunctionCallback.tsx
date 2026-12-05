@@ -2,8 +2,8 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 
 const doc: SnippetDoc = {
   slug: `functions`,
-  head: `Functions /`,
-  word: `Callback.`,
+  head: `Function & Callback`,
+  word: `Browser.`,
   tail: ``,
   badge: `utility`,
   tags: [
@@ -28,7 +28,7 @@ $addButton[no;callback-bdfd-list-$authorID;Callback List;secondary;no;]` },
 
 $nomention
 $ephemeral
-$suppressErrors[The function/callback doesn't exist or invalid arguments.
+$suppressErrors[The function & callback browser doesn't exist or invalid arguments.
 Example Usage:
 \`%{DOL}%addButton\` :x:
 \`%{DOL}%addButton[\\]\` :white_check_mark: ]
@@ -153,7 +153,7 @@ $endif
 $c[... pages 3-16 follow the same pattern, incrementing split offsets by 30 each time]` },
   ],
   prev: { label: `clicking game`, to: `/snippet/bdfd/clicking` },
-  next: { label: `home & tour`, to: `/snippet/bdfd/home` },
+  next: { label: `server home & tour`, to: `/snippet/bdfd/home` },
 };
 
 export function FunctionCallback() {
