@@ -10,7 +10,7 @@ const doc: SnippetDoc = {
     { icon: `fa-brands fa-html5`, label: `HTML` },
     { icon: `fa-brands fa-css3-alt`, label: `CSS (SVG)` },
   ],
-  subtitle: `A lightweight animated SVG wave background using \`&lt;animateTransform&gt;\`. Three layered waves with different speeds for depth, plus a parallax scroll effect.`,
+  subtitle: `A lightweight animated SVG wave background using \`<animateTransform>\`. Three layered waves with different speeds for depth, plus a parallax scroll effect.`,
   info: [
     { head: `// how to use`, body: `Drop the SVG into your page. Tweak the \`stop-color\` values to match your brand. The parallax script is optional remove it if you don't need scroll movement.` },
     { head: `// credits`, body: `The same animated wave used across this site. Pure SVG no canvas, no JS animation libraries.` },
