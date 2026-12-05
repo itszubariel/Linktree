@@ -4,9 +4,9 @@ tags: [greek-mythology, mythology]
 order: 0
 ---
 
-Step into a world where gods throw lightning from a mountain, heroes fight monsters that are three animals wide, and the dead queue up at a river for a ferry ride. From the chaos before creation to the war that toppled the titans, this compilation explores the myths of ancient Greece, the stories that shaped a civilization and then refused to die with it.
+Step into a world where gods throw lightning from a mountain, heroes fight monsters that are three animals wide, and the dead queue up at a river for a ferry ride. From the chaos before creation to the war that toppled the Titans, this compilation explores the myths of ancient Greece, the stories that shaped a civilization and then refused to die with it.
 
-Each section dives into the gods, the titans, the heroes, the monsters, and the underworld that make up the greek mythic world. Whether you're here to meet the olympians, find out how the trojan war actually ended, or map the rivers of the dead, this guide serves as your lantern through the mists of myth and memory.
+Each section dives into the gods, the Titans, the heroes, the monsters, and the underworld that make up the Greek mythic world. Whether you're here to meet the Olympians, find out how the Trojan War actually ended, or map the rivers of the dead, this guide serves as your lantern through the mists of myth and memory.
 
 Begin wherever you like. The myths don't mind.
 
@@ -19,7 +19,7 @@ Greek mythology isn't one book. It's centuries of stories told across a sprawl o
 * **[[heroes|Heroes]]** Demigods, labors, and the tragic endings that came with the fame.
 * **[[monsters|Monsters]]** The bestiary: hydras, minotaurs, and three-headed guard dogs.
 * **[[the-underworld|The Underworld]]** Where everyone ends up, and the geography of the trip.
-* **[[myths|The Great Myths]]** The stories everyone knows, from prometheus to the trojan war.
+* **[[myths|The Great Myths]]** The stories everyone knows, from Prometheus to the Trojan War.
 * **[[legacy|The Legacy]]** How the myths survived and colonized the modern world.
 * **[[references|References]]** The texts to blame for all of this.
 
@@ -31,7 +31,7 @@ Greek mythology is a living tradition wearing the uniform of an old one. It had 
 
 Together, these myths offer a lens into:
 
-* How the greeks explained nature, emotion, and the unknown
+* How the Greeks explained nature, emotion, and the unknown
 * How family, power, and revenge ran both the divine and mortal worlds
 * How a people's stories outlived their gods and colonized the modern imagination
 
