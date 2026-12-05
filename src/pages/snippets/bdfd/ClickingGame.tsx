@@ -120,8 +120,8 @@ $setVar[clicker;$sub[$getVar[clicker;$authorID];$var[price3]];$authorID]
 $endif
 $endif` },
   ],
-  prev: { label: `bloxfruits stock`, to: `/snippet/bdfd/bf-stock` },
-  next: { label: `function/callback`, to: `/snippet/bdfd/functions` },
+  prev: { label: `blox fruits stock`, to: `/snippet/bdfd/bf-stock` },
+  next: { label: `function & callback browser`, to: `/snippet/bdfd/functions` },
 };
 
 export function ClickingGame() {
