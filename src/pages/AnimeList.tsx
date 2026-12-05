@@ -186,7 +186,7 @@ export function AnimeList() {
       <Seo
         title="Zubariel | Anime List"
         ogTitle="Anime List"
-        description="Every anime watched, dropped, or queued tracked since 2015."
+        description="Every anime I've watched, dropped, or queued since 2015."
         keywords="anime, list, myanimelist, zubariel"
       />
 
