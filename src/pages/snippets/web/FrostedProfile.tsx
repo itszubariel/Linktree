@@ -51,8 +51,8 @@ const doc: SnippetDoc = {
   button:hover { background:rgba(255,255,255,0.2); }
 </style>` },
   ],
-  prev: { label: `login/signup form`, to: `/snippet/web/signup` },
-  next: { label: `dark/light mode toggle`, to: `/snippet/web/darkmode-toggle` },
+  prev: { label: `login & signup form`, to: `/snippet/web/signup` },
+  next: { label: `dark & light mode toggle`, to: `/snippet/web/darkmode-toggle` },
 };
 
 export function FrostedProfile() {
