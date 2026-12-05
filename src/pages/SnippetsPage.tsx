@@ -90,7 +90,8 @@ export function SnippetsPage() {
       <Seo
         title="Zubariel | Snippets"
         ogTitle="Snippets"
-        description="A collection of code snippets and mini-projects by Zubariel."
+        description="Code snippets I've written for web development, Minecraft Fabric modding, and BDFD Discord bots. Copy, paste, and tweak."
+        keywords="Zubariel, code snippets, JavaScript, Fabric, Minecraft modding, BDFD, Discord bots"
       />
       <section className="page-hero">
         <p className="kicker">// tinkering & building</p>
@@ -98,8 +99,9 @@ export function SnippetsPage() {
           My Code <span className="gradient-word">Snippets</span>
         </h1>
         <p className="page-hero-sub">
-          A collection of small projects, examples, and reusable code for web
-          and Discord bot development. {total} snippets across three categories.
+          Small, copy-paste-ready examples for web development, Minecraft
+          Fabric modding, and BDFD Discord bots. {total} snippets across{" "}
+          {SNIPPET_CATEGORIES.length} categories.
         </p>
       </section>
 
