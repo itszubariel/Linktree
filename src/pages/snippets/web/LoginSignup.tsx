@@ -2,7 +2,7 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 
 const doc: SnippetDoc = {
   slug: `signup`,
-  head: `Login/Signup`,
+  head: `Login & Signup`,
   word: `Form.`,
   tail: ``,
   badge: `web`,
@@ -49,8 +49,8 @@ const doc: SnippetDoc = {
   }
 </script>` },
   ],
-  prev: { label: `dog/cat api`, to: `/snippet/web/dog` },
-  next: { label: `frosted profile`, to: `/snippet/web/frosted-profile` },
+  prev: { label: `dog & cat api`, to: `/snippet/web/dog` },
+  next: { label: `frosted-glass profile card`, to: `/snippet/web/frosted-profile` },
 };
 
 export function LoginSignup() {
