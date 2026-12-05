@@ -1,11 +1,17 @@
 import { Link } from "react-router-dom";
 import { Seo } from "../../components/Seo";
-import { getWikis, wikiHref } from "./wikiContent";
+import { getWiki, getWikis, wikiHref } from "./wikiContent";
 
 const CATEGORIES: { key: string; label: string }[] = [
   { key: "interests", label: "Interests" },
   { key: "journal", label: "Journal" },
 ];
+
+function pageCount(slug: string): number {
+  const wiki = getWiki(slug);
+  if (!wiki) return 0;
+  return wiki.pages.length + (wiki.main ? 1 : 0);
+}
 
 export function WikiIndexPage() {
   const wikis = getWikis();
@@ -20,8 +26,8 @@ export function WikiIndexPage() {
       <Seo
         title="Zubariel | Wikis"
         ogTitle="Wikis"
-        description="A collection of personal wikis written by Zubariel."
-        keywords="wiki, zubariel, writing, notes"
+        description="Wikis I write about Greek mythology, Japanese folklore, and a few personal things."
+        keywords="Zubariel, wiki, Greek mythology, Japanese folklore, yokai, writing"
       />
 
       <section className="page-hero">
@@ -73,7 +79,10 @@ export function WikiIndexPage() {
                   </span>
                   <span className="wiki-card-body">
                     <span className="wiki-card-title">{w.title}</span>
-                    <span className="wiki-card-tagline">{w.tagline}</span>
+                    <span className="wiki-card-tagline">
+                      {w.tagline} · {pageCount(w.slug)} page
+                      {pageCount(w.slug) === 1 ? "" : "s"}
+                    </span>
                     <span className="wiki-card-desc clamp">
                       {w.description}
                     </span>
