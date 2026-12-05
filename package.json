@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "gen-meta": "node scripts/gen-meta.mjs",
+    "build": "node scripts/gen-meta.mjs && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
