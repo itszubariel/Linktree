@@ -65,7 +65,11 @@ export function SnippetDocShell({ doc }: { doc: SnippetDoc }) {
 
   return (
     <main>
-      <Seo title={`Zubariel | ${docTitle}`} />
+      <Seo
+        title={`Zubariel | ${docTitle}`}
+        ogTitle={docTitle}
+        description={doc.subtitle.replace(/`/g, "")}
+      />
       <section className="snippet-doc">
         <Link to="/snippet" className="back-link">
           <i className="fa-solid fa-arrow-left" /> /snippet
