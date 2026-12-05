@@ -8,8 +8,8 @@ export function Linktree() {
       <Seo
         title="@_zubr.l"
         ogTitle="Linktree"
-        description="This is a linktree for Zubariel."
-        keywords="HTML, CSS, JS, Portfolio, Developer, Zubariel"
+        description="Hi, I'm Zubariel. My portfolio, projects, wikis, and everywhere else you can find me."
+        keywords="Zubariel, developer, portfolio, projects, links"
       />
       <Hero />
       <LinkGrid />
