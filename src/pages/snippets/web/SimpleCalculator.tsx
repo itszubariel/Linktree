@@ -56,7 +56,7 @@ const doc: SnippetDoc = {
   };
 </script>` },
   ],
-  prev: { label: `animated background`, to: `/snippet/web/background` },
+  prev: { label: `animated svg background`, to: `/snippet/web/background` },
   next: { label: `memory match game`, to: `/snippet/web/memory` },
 };
 
