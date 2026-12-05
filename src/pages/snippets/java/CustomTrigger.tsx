@@ -3,9 +3,9 @@ import { SnippetDocShell, type SnippetDoc } from "../SnippetDocShell";
 const doc: SnippetDoc = {
   slug: `trigger`,
   head: `Custom`,
-  word: `Trigger`,
-  tail: `Snippet.`,
-  badge: `Fabric API`,
+  word: `Trigger.`,
+  tail: ``,
+  badge: `fabric-api`,
   tags: [
     { icon: `fa-brands fa-java`, label: `Java` },
     { icon: `fa-solid fa-file-code`, label: `JSON` },
@@ -74,7 +74,7 @@ public class ModTriggers {
 }` },
   ],
   prev: { label: `custom recipe`, to: `/snippet/mc/recipe` },
-  next: { label: `giveaway`, to: `/snippet/bdfd/giveaway` },
+  next: { label: `simple giveaway`, to: `/snippet/bdfd/giveaway` },
 };
 
 export function CustomTrigger() {
