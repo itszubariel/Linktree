@@ -167,7 +167,7 @@ the word was **$toUppercase[$json[word]]**;ffffff;]
 $setUserVar[wordle;]
 $endtry` },
   ],
-  prev: { label: `home & tour`, to: `/snippet/bdfd/home` },
+  prev: { label: `server home & tour`, to: `/snippet/bdfd/home` },
   next: { label: `all snippets`, to: `/snippet` },
 };
 
