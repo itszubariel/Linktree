@@ -92,7 +92,7 @@ export function LinkGrid() {
       <section id="explore" className="section">
         <div className="section-head">
           <div>
-            <p className="kicker">Explore</p>
+            <p className="kicker">// explore</p>
             <h2>Where to go</h2>
           </div>
           <span className="count">
@@ -100,54 +100,56 @@ export function LinkGrid() {
           </span>
         </div>
 
-        <div className="grid-links">
-          {EXPLORE.map((c, i) => {
-            const content = (
-              <>
-                <span className="card-path">
-                  ~/{c.title.toLowerCase().replace(/ /g, "-")}
+        <div className="idx">
+          {EXPLORE.map((c, i) => (
+            <Link
+              key={c.href}
+              to={c.href}
+              className="idx-row rise"
+              style={{ animationDelay: `${0.06 * i}s` }}
+            >
+              <span className="idx-num mono">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="idx-title">
+                <span className="idx-title-a">{c.title}</span>
+                <span className="idx-title-b" aria-hidden="true">
+                  {c.title}
                 </span>
-                <span className="card-body">
-                  <span className="card-desc">{c.desc}</span>
-                </span>
-                <i className="fa-solid fa-arrow-right card-arrow" />
-              </>
-            );
-            const cls = "card rise";
-            const style = { animationDelay: `${0.05 * i}s` };
-            return c.internal ? (
-              <Link key={c.href} to={c.href} className={cls} style={style}>
-                {content}
-              </Link>
-            ) : (
-              <a key={c.href} href={c.href} className={cls} style={style}>
-                {content}
-              </a>
-            );
-          })}
+              </span>
+              <span className="idx-desc mono" data-scramble>
+                {c.desc}
+              </span>
+              <i className={`${c.icon} idx-icon`} />
+              <i className="fa-solid fa-arrow-right idx-arrow" />
+            </Link>
+          ))}
         </div>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="section-head">
           <div>
-            <p className="kicker">Elsewhere</p>
+            <p className="kicker">// elsewhere</p>
             <h2>Find me on the web</h2>
           </div>
         </div>
 
-        <div className="social-grid">
+        <div className="web-grid">
           {ELSEWHERE.map((s, i) => (
             <a
               key={s.href}
               href={s.href}
               target="_blank"
               rel="noreferrer"
-              className="social-tile rise"
+              className="web-tile rise"
               style={{ animationDelay: `${0.05 * i}s` }}
-              aria-label={s.label}
             >
-              <i className={s.icon} />
+              <i className={`${s.icon} web-icon`} />
+              <span className="web-label" data-scramble>
+                {s.label}
+              </span>
+              <i className="fa-solid fa-arrow-up-right web-arrow" />
             </a>
           ))}
         </div>
