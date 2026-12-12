@@ -16,6 +16,7 @@ import { MangaList } from "./pages/MangaList";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { MomPage } from "./pages/MomPage";
+import { IS_MOM_HOST } from "./lib/host";
 import { Footer } from "./components/Footer";
 import { Fx } from "./lib/fx";
 import { Secrets } from "./lib/secrets";
@@ -56,7 +57,8 @@ function ScrollToTop() {
 
 export function App() {
   const { pathname } = useLocation();
-  const bare = !IS_WIKI_HOST && pathname.replace(/\/+$/, "") === "/mom";
+  const bare =
+    IS_MOM_HOST || (!IS_WIKI_HOST && pathname.replace(/\/+$/, "") === "/mom");
   return (
     <div>
       <div className="app-bg" />
@@ -65,7 +67,15 @@ export function App() {
       <Secrets />
       {!bare && <Header />}
       <div className="fx-page">
-        {IS_WIKI_HOST ? <WikiRoutes /> : <MainRoutes />}
+        {IS_MOM_HOST ? (
+          <Routes>
+            <Route path="*" element={<MomPage />} />
+          </Routes>
+        ) : IS_WIKI_HOST ? (
+          <WikiRoutes />
+        ) : (
+          <MainRoutes />
+        )}
       </div>
       {!bare && <Footer />}
     </div>

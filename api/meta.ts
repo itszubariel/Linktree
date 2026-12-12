@@ -56,9 +56,15 @@ export const config = { runtime: "edge" };
 export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const isWikiHost = url.hostname.startsWith("wiki.");
-  const path = url.searchParams.get("path") || "/";
+  const isMomHost = url.hostname.replace(/^www\./, "") === "zubariel.mom";
+  const path = isMomHost ? "/mom" : url.searchParams.get("path") || "/";
 
   const meta = resolve(path, isWikiHost);
+  if (isMomHost && meta) {
+    return new Response(metaHtml("https://zubariel.mom", meta), {
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
   const base = isWikiHost ? WIKI_URL : BASE_URL;
   const canonical = `${base}${normalize(path) === "/" ? "" : normalize(path)}`;
 

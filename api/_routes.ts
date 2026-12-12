@@ -27,6 +27,10 @@ export const ROUTES: Record<string, RouteMeta> = {
     "title": "Manga List",
     "description": "Every manga I've read, dropped, or queued since 2015."
   },
+  "/mom": {
+    "title": "MISSING: Mom",
+    "description": "Have you seen my mom? Actually, never mind."
+  },
   "/now": {
     "title": "what's going on now",
     "description": "A living snapshot of what I'm focused on right now. Updated whenever things change."
