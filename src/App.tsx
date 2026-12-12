@@ -15,6 +15,7 @@ import { AnimeList } from "./pages/AnimeList";
 import { MangaList } from "./pages/MangaList";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { MomPage } from "./pages/MomPage";
 import { Footer } from "./components/Footer";
 import { Fx } from "./lib/fx";
 import { WikiIndexPage, WikiPage } from "./pages/wikis";
@@ -53,16 +54,18 @@ function ScrollToTop() {
 }
 
 export function App() {
+  const { pathname } = useLocation();
+  const bare = !IS_WIKI_HOST && pathname.replace(/\/+$/, "") === "/mom";
   return (
     <div>
       <div className="app-bg" />
       <ScrollToTop />
       <Fx />
-      <Header />
+      {!bare && <Header />}
       <div className="fx-page">
         {IS_WIKI_HOST ? <WikiRoutes /> : <MainRoutes />}
       </div>
-      <Footer />
+      {!bare && <Footer />}
     </div>
   );
 }
@@ -122,6 +125,7 @@ function MainRoutes() {
       <Route path="/anime-list" element={<AnimeList />} />
       <Route path="/manga-list" element={<MangaList />} />
       <Route path="/portfolio" element={<PortfolioPage />} />
+      <Route path="/mom" element={<MomPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
