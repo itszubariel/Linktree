@@ -16,6 +16,7 @@ import { MangaList } from "./pages/MangaList";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { Footer } from "./components/Footer";
+import { Fx } from "./lib/fx";
 import { WikiIndexPage, WikiPage } from "./pages/wikis";
 import { IS_WIKI_HOST, wikiHref, WIKI_HOME } from "./pages/wikis/wikiContent";
 import {
@@ -56,8 +57,11 @@ export function App() {
     <div>
       <div className="app-bg" />
       <ScrollToTop />
+      <Fx />
       <Header />
-      {IS_WIKI_HOST ? <WikiRoutes /> : <MainRoutes />}
+      <div className="fx-page">
+        {IS_WIKI_HOST ? <WikiRoutes /> : <MainRoutes />}
+      </div>
       <Footer />
     </div>
   );
