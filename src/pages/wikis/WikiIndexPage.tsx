@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Seo } from "../../components/Seo";
+import { BigHero } from "../../components/BigHero";
 import { getWiki, getWikis, wikiHref } from "./wikiContent";
 
 const CATEGORIES: { key: string; label: string }[] = [
@@ -30,16 +31,19 @@ export function WikiIndexPage() {
         keywords="Zubariel, wiki, Greek mythology, Japanese folklore, yokai, writing"
       />
 
-      <section className="page-hero">
-        <p className="kicker">// the archive</p>
-        <h1>
-          My <span className="gradient-word">Wikis</span>
-        </h1>
-        <p className="page-hero-sub">
-          A collection of random wikis I write, mostly for myself. No theme, no
-          schedule. Just pages that pile up.
-        </p>
-      </section>
+      <BigHero
+        kicker="// the archive"
+        ghost="WIKI"
+        lines={["My", <span className="pfx-dim">Wikis</span>]}
+        stats={[
+          { value: wikis.length, label: "wikis" },
+          {
+            value: wikis.reduce((n, w) => n + pageCount(w.slug), 0),
+            label: "pages",
+          },
+        ]}
+        sub="A collection of random wikis I write, mostly for myself. No theme, no schedule. Just pages that pile up."
+      />
 
       {wikis.length === 0 ? (
         <section className="section" style={{ paddingTop: "2rem" }}>
@@ -66,32 +70,31 @@ export function WikiIndexPage() {
               </span>
             </div>
 
-            <div className="grid-wikis">
+            <div className="wk-list">
               {g.items.map((w, i) => (
                 <Link
                   key={w.slug}
                   to={wikiHref(w.slug, "main")}
-                  className="wiki-card rise"
-                  style={{ animationDelay: `${0.05 * i}s` }}
+                  className="wk-row rise"
+                  style={{ animationDelay: `${0.06 * i}s` }}
                 >
-                  <span className="wiki-card-icon">
+                  <span className="wk-icon">
                     <i className={w.icon} />
                   </span>
-                  <span className="wiki-card-body">
-                    <span className="wiki-card-title">{w.title}</span>
-                    <span className="wiki-card-tagline">
-                      {w.tagline} · {pageCount(w.slug)} page
-                      {pageCount(w.slug) === 1 ? "" : "s"}
+                  <span className="wk-main">
+                    <span className="wk-title">{w.title}</span>
+                    <span className="wk-tag mono" data-scramble>
+                      {w.tagline}
                     </span>
-                    <span className="wiki-card-desc clamp">
-                      {w.description}
+                    <span className="wk-desc">{w.description}</span>
+                  </span>
+                  <span className="wk-pages">
+                    <b>{pageCount(w.slug)}</b>
+                    <span className="mono">
+                      page{pageCount(w.slug) === 1 ? "" : "s"}
                     </span>
                   </span>
-                  <span className="wiki-card-actions">
-                    <span className="btn btn-ghost project-view">
-                      View Wiki <i className="fa-solid fa-arrow-right" />
-                    </span>
-                  </span>
+                  <i className="fa-solid fa-arrow-right wk-arrow" />
                 </Link>
               ))}
             </div>
