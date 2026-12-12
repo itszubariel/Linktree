@@ -104,3 +104,384 @@ button {
     transform: translate(-2%, -1%);
   }
 }
+
+.fx-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.75s var(--ease-io);
+}
+.fx-boot.out {
+  clip-path: inset(0 0 100% 0);
+}
+.fx-boot-log {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.55);
+}
+.fx-boot-arrow,
+.fx-boot-ok {
+  color: #fff;
+}
+.fx-boot-pct {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 900;
+  font-size: clamp(6rem, 24vw, 20rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.fx-boot-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #fff;
+  transform-origin: 0 50%;
+}
+.fx-boot-skip {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+.fx-booting .fx-char,
+.fx-booting .fx-line-in,
+.fx-booting .rise {
+  animation-play-state: paused !important;
+}
+.fx-booting body {
+  overflow: hidden;
+}
+
+.fx-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-100%);
+}
+.fx-wipe.go {
+  animation: wipe 0.85s var(--ease-io) forwards;
+}
+.fx-wipe-label {
+  color: #fff;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@keyframes wipe {
+  0%,
+  35% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+.fx-page.fx-enter {
+  animation: page-in 0.9s var(--ease-out);
+}
+@keyframes page-in {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 100;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.fx-ball {
+  display: none;
+}
+.fx-cursor .fx-ball {
+  display: block;
+  will-change: transform;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 160;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    opacity 0.2s ease;
+}
+.fx-cursor.fx-moved .fx-ball {
+  opacity: 1;
+}
+.fx-cursor .fx-ball.hover {
+  width: 48px;
+  height: 48px;
+}
+.fx-cursor .fx-ball.big {
+  width: 140px;
+  height: 140px;
+}
+.fx-cursor .fx-ball.press {
+  width: 8px;
+  height: 8px;
+}
+.fx-burst {
+  position: fixed;
+  z-index: 170;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.fx-burst i {
+  position: absolute;
+  left: -1px;
+  top: -5px;
+  width: 2px;
+  height: 10px;
+  background: #fff;
+  rotate: var(--a);
+  animation: burst 0.6s var(--ease-out) forwards;
+}
+@keyframes burst {
+  from {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(var(--d) * -1)) scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation-name: rise-x;
+  animation-duration: 0.9s;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: backwards;
+  animation-play-state: paused;
+}
+.rise.in {
+  opacity: 1;
+  animation-play-state: running;
+}
+@keyframes rise-x {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+.fx-reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.section-head.fx-reveal {
+  opacity: 1;
+  transform: none;
+}
+.section-head.fx-reveal h2,
+.section-head.fx-reveal .kicker,
+.section-head.fx-reveal .count {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(100%);
+  transition:
+    clip-path 1s var(--ease-out),
+    transform 1s var(--ease-out);
+}
+.section-head.fx-reveal .kicker {
+  transition-delay: 0.1s;
+}
+.section-head.fx-reveal.in h2,
+.section-head.fx-reveal.in .kicker,
+.section-head.fx-reveal.in .count {
+  clip-path: inset(-10% -5% -20% -5%);
+  transform: none;
+}
+.fx-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.fx-line-in {
+  display: inline-block;
+  animation: line-up 1.1s var(--ease-out) backwards;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+}
+
+.nav-wrap {
+  background: rgba(8, 8, 8, 0.55);
+  transition: border-color 0.3s ease;
+}
+.nav-wrap:hover {
+  border-color: var(--line-2);
+}
+.brand-mark {
+  transition:
+    border-color 0.2s ease,
+    rotate 0.5s var(--ease-spring);
+}
+.brand:hover .brand-mark {
+  border-color: #fff;
+  rotate: -12deg;
+}
+.nav-desktop a {
+  position: relative;
+}
+.nav-desktop a.active {
+  background: transparent;
+  color: var(--txt);
+}
+.nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  translate: -50% 0;
+  scale: 0;
+  transition: scale 0.3s var(--ease-spring);
+}
+.nav-desktop a.active::after {
+  scale: 1;
+}
+
+.btn,
+.nav-cta,
+.social-tile,
+.pf-social,
+.fx-magnet {
+  transition:
+    translate 0.4s var(--ease-out),
+    transform 0.12s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+.btn-primary:hover,
+.nav-cta:hover {
+  box-shadow: 0 0 40px -8px rgba(255, 255, 255, 0.6) !important;
+}
+.btn-ghost {
+  background-image: linear-gradient(#fff, #fff);
+  background-repeat: no-repeat;
+  background-size: 100% 0%;
+  background-position: 50% 100%;
+  transition:
+    translate 0.4s var(--ease-out),
+    background-size 0.4s var(--ease-out),
+    color 0.25s ease,
+    border-color 0.2s ease !important;
+}
+.btn-ghost:hover {
+  background-color: transparent;
+  background-size: 100% 100%;
+  color: #000;
+  border-color: #fff;
+}
+
+.gradient-word,
+.hero .gradient-word,
+.doc-title .gradient-word {
+  color: transparent;
+  background-image:
+    linear-gradient(
+      100deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.95) 50%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.5));
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 5s var(--ease-out) 1.2s infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  40%,
+  100% {
+    background-position:
+      -50% 0,
+      0 0;
+  }
+}
+.notfound-hero .gradient-word {
+  background: #fff;
+  box-shadow: 0 0 24px #fff;
+  animation: blink-dot 1.2s steps(2) infinite;
+}
+@keyframes blink-dot {
+  50% {
+    opacity: 0.15;
+  }
+}
+.section-head h2 {
+  letter-spacing: -0.03em;
+}
