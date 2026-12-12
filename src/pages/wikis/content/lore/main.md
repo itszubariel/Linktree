@@ -14,7 +14,7 @@ i build discord bots, scripting languages, web tools, mods and apps. no set stac
 
 **zbr** is the main thing. a scripting language for discord bots where you write commands as plain .zbr files, no boilerplate, no event handlers. built in rust, i founded it and still maintain it.
 
-**other shipped stuff:** [track birthdays](https://trackbirthdays.zubs.me), a pwa and android app; [bdtools](https://bdtools.xyz), web tools for bot designer for discord; [scrobbler](https://scrobbler.is-a.bot), a last.fm bot; [heart of life](https://modrinth.com/mod/hol), a minecraft fabric mod; and [statify](https://marketplace.visualstudio.com/items?itemName=zubariel.statify), a vs code extension. most of the rest lives on [github](https://github.com/itszubariel).
+**other shipped stuff:** [track birthdays](https://trackbirthdays.zubs.me), a pwa and android app; [bdtools](https://bdtools.xyz), web tools for bot designer for discord; [scrobbler](https://scrobbler.is-a.bot), a last.fm bot; [heart of life](https://modrinth.com/mod/hol), a minecraft fabric mod; and [statify](https://marketplace.visualstudio.com/items?itemName=Statify.statify-vsc), a vs code extension. most of the rest lives on [github](https://github.com/itszubariel).
 
 **the numbers:** 5k+ github contributions, 40+ merged prs, 80+ repos maintained, and a few hundred stars. rust is my top language, but typescript and react carry the web stuff.
 
