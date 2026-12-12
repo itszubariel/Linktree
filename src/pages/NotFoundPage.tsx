@@ -161,8 +161,8 @@ export function NotFoundPage() {
       />
       <section className="page-hero notfound-hero">
         <p className="kicker">// error 404</p>
-        <h1>
-          404<span className="gradient-word">.</span>
+        <h1 className="glitch" data-text="404">
+          404
         </h1>
         <p className="page-hero-sub">
           <code className="notfound-path">{pathname}</code> doesn't exist.
