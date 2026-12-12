@@ -485,3 +485,239 @@ button {
 .section-head h2 {
   letter-spacing: -0.03em;
 }
+
+.card,
+.project-card,
+.glass-card,
+.info-card,
+.pf-tl-card {
+  --mx: -500px;
+  --my: -500px;
+  position: relative;
+  background:
+    radial-gradient(
+      420px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.075),
+      transparent 45%
+    ),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+}
+.card,
+.project-card,
+.glass-card {
+  transition:
+    border-color 0.25s ease,
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s ease !important;
+}
+.card:hover,
+.project-card:hover,
+.glass-card:hover {
+  border-color: var(--acc-line);
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.95);
+}
+.card:hover .card-arrow {
+  color: #fff;
+  transform: translateX(4px) rotate(-45deg);
+}
+.card-arrow {
+  transition:
+    color 0.2s ease,
+    transform 0.4s var(--ease-spring) !important;
+}
+.project-card:hover::before,
+.glass-card:hover::before {
+  opacity: 1;
+}
+.project-cover img {
+  transition:
+    transform 0.8s var(--ease-out),
+    filter 0.5s ease;
+  filter: grayscale(1) contrast(1.05);
+}
+.project-card:hover .project-cover img {
+  transform: scale(1.07);
+  filter: none;
+}
+
+.social-tile:hover,
+.pf-social:hover {
+  color: #000;
+  background: #fff;
+  border-color: #fff;
+}
+.social-tile i,
+.pf-social i {
+  transition: transform 0.4s var(--ease-spring);
+}
+.social-tile:hover i,
+.pf-social:hover i {
+  transform: scale(1.15) rotate(-10deg);
+}
+.tech-tag,
+.snippet-tag {
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.tech-tag:hover,
+.snippet-tag:hover {
+  border-color: #fff;
+  color: #000;
+  background: #fff;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.pf-hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+}
+.pf-title-x {
+  background: none;
+  color: #fff;
+}
+.pf-title-x .fx-line:nth-child(2) .fx-line-in {
+  color: rgba(255, 255, 255, 0.38);
+}
+.pf-hero-dot {
+  color: #fff;
+}
+.pf-tl-dot {
+  background: #fff;
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 14px rgba(255, 255, 255, 0.6);
+}
+.pf-tl-item:first-child .pf-tl-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.8s var(--ease-out) infinite;
+}
+.pf-stat {
+  transition:
+    border-color 0.2s ease,
+    background 0.25s ease;
+}
+.pf-stat:hover {
+  border-color: #fff;
+  background: #fff;
+}
+.pf-stat:hover .pf-stat-value,
+.pf-stat:hover .pf-stat-label {
+  background: none;
+  color: #000;
+}
+.pf-stat-value {
+  font-variant-numeric: tabular-nums;
+}
+.pf-skill {
+  transition: translate 0.4s var(--ease-out);
+}
+.pf-skill:hover {
+  translate: 6px 0;
+}
+
+.pf-ring-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(22rem, 90%);
+  aspect-ratio: 1 / 1;
+  transition: transform 0.5s var(--ease-out);
+  transform-style: preserve-3d;
+}
+.pf-hero-ring .pf-ring-wrap img {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  filter: grayscale(1);
+  transition: filter 0.5s ease;
+}
+.pf-ring-wrap:hover img {
+  filter: none;
+}
+.pf-ring-spin {
+  position: absolute;
+  inset: -2.2rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 65%,
+    rgba(255, 255, 255, 0.15) 80%,
+    #fff 97%,
+    transparent 100%
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1px)
+  );
+  animation: spin 5s linear infinite;
+}
+
+.tab-btn.active {
+  box-shadow: inset 0 -2px 0 #fff;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06) !important;
+}
+.anime-card {
+  transition:
+    transform 0.4s var(--ease-out),
+    border-color 0.25s ease !important;
+}
+.anime-card:hover {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  transform: translateY(-5px) rotate(-0.6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .rise,
+  .fx-reveal,
+  .fx-char,
+  .section-head.fx-reveal h2,
+  .section-head.fx-reveal .kicker,
+  .section-head.fx-reveal .count {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .fx-grain,
+  .fx-wipe {
+    display: none;
+  }
+}
+
+.fx-cross {
+  transform: skewY(var(--skew));
+}
