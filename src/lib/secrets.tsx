@@ -376,23 +376,6 @@ export function Secrets() {
     };
   }, [pathname, unlock]);
 
-  const [bubble, setBubble] = useState<string | null>(null);
-  useEffect(() => {
-    let i = 0;
-    const show = () => {
-      const left = SECRETS.filter((s) => !foundRef.current.includes(s.id));
-      if (!left.length || document.hidden) return;
-      setBubble(left[i++ % left.length].hint);
-      setTimeout(() => setBubble(null), 7000);
-    };
-    const first = setTimeout(show, 9000);
-    const every = setInterval(show, 40000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(every);
-    };
-  }, []);
-
   useEffect(() => {
     console.log(
       "%c✦ psst.%c\nthere are secrets on this site.\npress ? anywhere for hints. (or start by typing my name, the short version)",
@@ -407,11 +390,6 @@ export function Secrets() {
 
   return (
     <>
-      {!hidden && bubble && !open && (
-        <button className="sx-bubble mono" onClick={() => setOpen(true)} key={bubble}>
-          <b>psst, try this:</b> {bubble}
-        </button>
-      )}
       {!hidden && (
         <button
           className={`sx-psst mono${all ? " all" : ""}`}
