@@ -91,7 +91,7 @@ export const featuredProjects: Project[] = [
       { icon: "fa-brands fa-js", label: "JavaScript" },
       { icon: "fa-solid fa-code", label: "VSCode" },
     ],
-    href: "https://marketplace.visualstudio.com/items?itemName=zubariel.statify",
+    href: "https://marketplace.visualstudio.com/items?itemName=Statify.statify-vsc",
     github: "https://github.com/itszubariel/Statify",
   },
 ];
