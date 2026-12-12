@@ -1,105 +1,85 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { projectGroups, type Project } from "../data/projects";
 import { Seo } from "../components/Seo";
+import { BigHero } from "../components/BigHero";
 
-interface ProjectCardProps {
-  project: Project;
-  className?: string;
-  style?: CSSProperties;
+const external = (href: string) => href.startsWith("http");
+
+function linkProps(href: string) {
+  return external(href) ? { target: "_blank", rel: "noreferrer" } : {};
 }
 
-function ProjectCard({ project, className, style }: ProjectCardProps) {
+function Bento({ items }: { items: Project[] }) {
   return (
-    <article
-      className={`project-card ${className || ""}`}
-      style={style}
-    >
-      <div className="project-cover">
-        <img src={project.image} alt={project.name} loading="lazy" />
-      </div>
-
-      <div className="project-body">
-        <h3>{project.name}</h3>
-        <p className="project-category">{project.category}</p>
-
-        <p className="project-desc">{project.desc}</p>
-
-        <div className="project-tech">
-          {project.tech.map((t) => (
-            <span key={t.label} className="tech-tag">
-              <i className={t.icon} />
-              {t.label}
-            </span>
-          ))}
-        </div>
-
-        <div className="project-actions">
-          <a
-            href={project.href}
-            target={project.href.startsWith("http") ? "_blank" : undefined}
-            rel={project.href.startsWith("http") ? "noreferrer" : undefined}
-            className="btn btn-ghost project-view"
-          >
-            View Project
-            <i className="fa-solid fa-arrow-up-right-from-square" />
-          </a>
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-ghost project-github"
-              aria-label="GitHub repository"
-            >
-              <i className="fa-brands fa-github" />
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
+    <div className="pj-bento">
+      {items.map((p, i) => (
+        <a
+          key={p.name}
+          href={p.href}
+          {...linkProps(p.href)}
+          className="pj-tile rise"
+          style={{ animationDelay: `${i * 0.06}s` }}
+          data-cursor="big"
+          data-tilt
+        >
+          <img src={p.image} alt={p.name} loading="lazy" />
+          <span className="pj-tile-shade" />
+          <span className="pj-tile-n mono">{String(i + 1).padStart(2, "0")}</span>
+          <span className="pj-tile-info">
+            <span className="pj-tile-cat mono">{p.category}</span>
+            <span className="pj-tile-name">{p.name}</span>
+            <span className="pj-tile-desc">{p.desc}</span>
+          </span>
+          <i className="fa-solid fa-arrow-up-right pj-tile-arrow" />
+        </a>
+      ))}
+    </div>
   );
 }
 
-interface SectionProps {
-  kicker: string;
-  title: string;
-  count: number;
-  items: Project[];
-  staggered?: boolean;
-}
-
-function Section({
-  kicker,
-  title,
-  count,
-  items,
-  staggered = true,
-}: SectionProps) {
+function Rows({ items }: { items: Project[] }) {
   return (
-    <section className="section">
-      <div className="section-head">
-        <div>
-          <p className="kicker">{kicker}</p>
-          <h2>{title}</h2>
-        </div>
-        <span className="count">
-          {String(count).padStart(2, "0")} project{count !== 1 ? "s" : ""}
-        </span>
-      </div>
-
-      <div className="grid-projects">
-        {items.map((p, i) => (
-          <ProjectCard
-            key={p.name}
-            project={p}
-            className={staggered ? "rise" : undefined}
-            style={
-              staggered ? { animationDelay: `${(i % 6) * 0.04}s` } : undefined
-            }
-          />
-        ))}
-      </div>
-    </section>
+    <div className="pj-rows">
+      {items.map((p, i) => (
+        <article
+          key={p.name}
+          className="pj-row rise"
+          style={{ animationDelay: `${(i % 8) * 0.04}s` }}
+          data-preview={p.image}
+        >
+          <span className="pj-n mono">{String(i + 1).padStart(2, "0")}</span>
+          <img className="pj-thumb" src={p.image} alt="" loading="lazy" />
+          <div className="pj-main">
+            <h3 className="pj-name">
+              <a href={p.href} {...linkProps(p.href)} className="pj-link">
+                {p.name}
+              </a>
+            </h3>
+            <p className="pj-cat mono">{p.category}</p>
+          </div>
+          <p className="pj-desc">{p.desc}</p>
+          <div className="pj-tech">
+            {p.tech.map((t) => (
+              <i key={t.label} className={t.icon} title={t.label} />
+            ))}
+          </div>
+          <div className="pj-actions">
+            {p.github && (
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noreferrer"
+                className="pj-gh"
+                aria-label={`${p.name} on GitHub`}
+              >
+                <i className="fa-brands fa-github" />
+              </a>
+            )}
+            <i className="fa-solid fa-arrow-right pj-arrow" />
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -107,6 +87,24 @@ export function ProjectsPage() {
   const total = new Set(
     projectGroups.flatMap((g) => g.items.map((p) => p.name)),
   ).size;
+  const [active, setActive] = useState(projectGroups[0].id);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id.replace("g-", ""));
+      },
+      { rootMargin: "-30% 0px -60% 0px" },
+    );
+    projectGroups.forEach((g) => {
+      const el = document.getElementById(`g-${g.id}`);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
 
   return (
     <main>
@@ -116,26 +114,60 @@ export function ProjectsPage() {
         description="Everything I've built or contributed to, from bots and web apps to tools, mods, and games."
         keywords="Zubariel, projects, developer, Rust, TypeScript, Discord bots, open source"
       />
-      <section className="page-hero">
-        <p className="kicker">// what I've built</p>
-        <h1>
-          My Projects &amp; <span className="gradient-word">Contributions</span>
-        </h1>
-        <p className="page-hero-sub">
-          {total} things I've built, contributed to, or written, from a
-          scripting language and a Rust kernel to bots, apps, mods, and a few
-          games along the way.
-        </p>
-      </section>
 
-      {projectGroups.map((g) => (
-        <Section
-          key={g.id}
-          kicker={g.kicker}
-          title={g.title}
-          count={g.items.length}
-          items={g.items}
-        />
+      <BigHero
+        kicker="// what I've built"
+        ghost="BUILT"
+        lines={["Projects &", <span className="pfx-dim">Contributions</span>]}
+        stats={[
+          { value: total, label: "projects" },
+          { value: projectGroups.length, label: "groups" },
+        ]}
+        sub={
+          <>
+            {total} things I've built, contributed to, or written, from a
+            scripting language and a Rust kernel to bots, apps, mods, and a
+            few games along the way.
+          </>
+        }
+      />
+
+      <nav className="pj-nav" aria-label="Project groups">
+        <div className="pj-nav-in">
+          {projectGroups.map((g) => (
+            <button
+              key={g.id}
+              className={active === g.id ? "on" : ""}
+              onClick={() =>
+                document
+                  .getElementById(`g-${g.id}`)
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
+              {g.title}
+              <span className="mono">{g.items.length}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {projectGroups.map((g, gi) => (
+        <section key={g.id} id={`g-${g.id}`} className="section pj-section">
+          <div className="section-head">
+            <div>
+              <p className="kicker">
+                <span className="pfx-n">{String(gi + 1).padStart(2, "0")}</span>{" "}
+                {g.kicker}
+              </p>
+              <h2>{g.title}</h2>
+            </div>
+            <span className="count">
+              {String(g.items.length).padStart(2, "0")} project
+              {g.items.length !== 1 ? "s" : ""}
+            </span>
+          </div>
+          {gi === 0 ? <Bento items={g.items} /> : <Rows items={g.items} />}
+        </section>
       ))}
     </main>
   );
