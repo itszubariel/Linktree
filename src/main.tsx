@@ -5,6 +5,8 @@ import { App } from "./App";
 import "./styles.css";
 import "./theme.css";
 
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("Root element not found");
 
