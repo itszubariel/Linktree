@@ -18,6 +18,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { MomPage } from "./pages/MomPage";
 import { Footer } from "./components/Footer";
 import { Fx } from "./lib/fx";
+import { Secrets } from "./lib/secrets";
 import { WikiIndexPage, WikiPage } from "./pages/wikis";
 import { IS_WIKI_HOST, wikiHref, WIKI_HOME } from "./pages/wikis/wikiContent";
 import {
@@ -61,6 +62,7 @@ export function App() {
       <div className="app-bg" />
       <ScrollToTop />
       <Fx />
+      <Secrets />
       {!bare && <Header />}
       <div className="fx-page">
         {IS_WIKI_HOST ? <WikiRoutes /> : <MainRoutes />}

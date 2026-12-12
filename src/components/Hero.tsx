@@ -16,6 +16,7 @@ const TICKER_B = [
   "open source",
   "self-taught",
   "cs student",
+  "press ? for secrets",
 ];
 
 export function Hero() {
