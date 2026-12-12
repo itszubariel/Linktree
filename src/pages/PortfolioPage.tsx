@@ -1,85 +1,47 @@
 import { Link } from "react-router-dom";
+import { CountUp, HScroll, Lines, Marquee } from "../lib/fx";
 import { Seo } from "../components/Seo";
 
 const IMG = "https://zubs.me/images";
 
+const QUALIFICATIONS = [
+  "Studying Computer Science at Western Sydney University",
+  "Founder and developer of ZBR, a scripting language for Discord bots",
+  "Wiki contributor, translator and staff member at BDFD",
+  "Shipped web apps, extensions, and mods used by real people",
+  "Built and maintain verified Discord bots and public APIs",
+];
 
-const ABOUT: {
-  icon: string;
-  title: string;
-  type: "list" | "skills" | "tech" | "stats" | "term" | "qual" | "gitlog";
-  items: string[];
-}[] = [
-  {
-    icon: "fa-solid fa-terminal",
-    title: "Personal Info",
-    type: "term",
-    items: [],
-  },
-  {
-    icon: "fa-solid fa-graduation-cap",
-    title: "Qualifications",
-    type: "qual",
-    items: [
-      "Studying Computer Science at Western Sydney University",
-      "Founder and developer of ZBR, a scripting language for Discord bots",
-      "Wiki contributor, translator and staff member at BDFD",
-      "Shipped web apps, extensions, and mods used by real people",
-      "Built and maintain verified Discord bots and public APIs",
-    ],
-  },
-  {
-    icon: "fa-solid fa-chart-line",
-    title: "By the Numbers",
-    type: "stats",
-    items: [],
-  },
-  {
-    icon: "fa-solid fa-screwdriver-wrench",
-    title: "What I Build",
-    type: "skills",
-    items: [],
-  },
-  {
-    icon: "fa-solid fa-globe",
-    title: "Languages & Tech",
-    type: "tech",
-    items: [
-      "TypeScript",
-      "Rust",
-      "Python",
-      "Java",
-      "C",
-      "C++",
-      "SQL",
-      "HTML",
-      "CSS",
-      "React",
-      "Next.js",
-      "Node.js",
-      "PyTorch",
-      "Vosk",
-      "Fabric API",
-      "Vite",
-      "Docker",
-      "PostgreSQL",
-      "Supabase",
-      "Git",
-      "AWS",
-      "Android SDK",
-    ],
-  },
-  {
-    icon: "fa-solid fa-code-branch",
-    title: "Open Source",
-    type: "gitlog",
-    items: [
-      "Maintainer of several personal open source projects across web tools, bots, and libraries",
-      "Member of TypeSnippet & ZBRLang orgs on GitHub",
-      "Contributed to rustlings, BDFD, and other open source projects",
-      "Active in the open source community, helping others with code and project guidance",
-    ],
-  },
+const OPEN_SOURCE = [
+  "Maintainer of several personal open source projects across web tools, bots, and libraries",
+  "Member of TypeSnippet & ZBRLang orgs on GitHub",
+  "Contributed to rustlings, BDFD, and other open source projects",
+  "Active in the open source community, helping others with code and project guidance",
+];
+
+const TECH = [
+  "TypeScript",
+  "Rust",
+  "Python",
+  "Java",
+  "C",
+  "C++",
+  "SQL",
+  "HTML",
+  "CSS",
+  "React",
+  "Next.js",
+  "Node.js",
+  "PyTorch",
+  "Vosk",
+  "Fabric API",
+  "Vite",
+  "Docker",
+  "PostgreSQL",
+  "Supabase",
+  "Git",
+  "AWS",
+  "Android SDK",
 ];
 
 const TERM = [
@@ -241,7 +203,7 @@ const PROJECTS = [
       { icon: "fa-brands fa-js", label: "JavaScript" },
       { icon: "fa-solid fa-code", label: "VS Code" },
     ],
-    href: "https://marketplace.visualstudio.com/items?itemName=zubariel.statify",
+    href: "https://marketplace.visualstudio.com/items?itemName=Statify.statify-vsc",
   },
 ];
 
@@ -284,37 +246,58 @@ const TESTIMONIALS = [
   },
 ];
 
-interface CardListProps {
-  items: string[];
-}
-function CardList({ items }: CardListProps) {
-  return (
-    <ul className="pf-list">
-      {items.map((item) => {
-        const idx = item.indexOf(":");
-        if (idx > -1) {
-          return (
-            <li key={item}>
-              <strong>{item.slice(0, idx)}:</strong>
-              {item.slice(idx + 1)}
-            </li>
-          );
-        }
-        return <li key={item}>{item}</li>;
-      })}
-    </ul>
-  );
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 }
 
 function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
-export function PortfolioPage() {
+function Head({
+  n,
+  kicker,
+  title,
+  aside,
+}: {
+  n: string;
+  kicker: string;
+  title: string;
+  aside?: string;
+}) {
   return (
-    <main>
+    <div className="section-head pfx-head">
+      <div>
+        <p className="kicker">
+          <span className="pfx-n">{n}</span> // {kicker}
+        </p>
+        <h2>{title}</h2>
+      </div>
+      {aside && <span className="count">{aside}</span>}
+    </div>
+  );
+}
+
+const SOCIALS = [
+  { href: "https://github.zubs.me", icon: "fa-brands fa-github", label: "GitHub" },
+  {
+    href: "https://linkedin.zubs.me",
+    icon: "fa-brands fa-linkedin-in",
+    label: "LinkedIn",
+  },
+  { href: "https://discord.zubs.me", icon: "fa-brands fa-discord", label: "Discord" },
+];
+
+export function PortfolioPage() {
+  const half = Math.ceil(TECH.length / 2);
+
+  return (
+    <main className="pfx">
       <Seo
         title="Zubariel | Portfolio"
         ogTitle="Portfolio"
@@ -322,232 +305,252 @@ export function PortfolioPage() {
         keywords="Zubariel, software developer, portfolio, Rust, TypeScript, React"
       />
 
-      <section
-        id="home"
-        className="pf-hero"
-        style={{ paddingTop: "12rem", paddingBottom: "6rem" }}
-      >
-        <div className="pf-hero-grid">
-          <div>
-            <p className="pf-hello">Hello, I'm Zubariel.</p>
+      <section id="home" className="pfx-hero">
+        <div className="pfx-meta rise">
+          <span className="pfx-hello mono">
+            <span className="pulse-dot" /> Hello, I'm Zubariel.
+          </span>
+          <span className="mono pfx-meta-r">portfolio — 2026</span>
+        </div>
 
-            <h1 className="pf-title">
-              Self-Taught
-              <br />
-              Developer &amp; Creator<span className="pf-hero-dot">.</span>
-            </h1>
+        <div className="pfx-hero-main">
+          <h1 className="pfx-title">
+            <Lines
+              delay={0.1}
+              step={0.12}
+              lines={[
+                "Self-Taught",
+                <span className="pfx-dim">Developer &amp;</span>,
+                <>
+                  Creator<span className="pfx-dot">.</span>
+                </>,
+              ]}
+            />
+          </h1>
 
-            <p className="pf-intro">
-              I've been writing code for about five years, building web apps,
-              Discord bots, developer tools, and a fair bit more. I'm currently
-              studying Computer Science at{" "}
-              <strong>Western Sydney University</strong>.
-            </p>
-
-            <div className="pf-hero-actions pf-hero-actions-left">
-              <Link to="/contact" className="btn btn-primary">
-                <i className="fa-solid fa-paper-plane" /> Contact Me
-              </Link>
-              <button
-                onClick={() => scrollToId("projects")}
-                className="btn btn-ghost"
-              >
-                <i className="fa-solid fa-folder-open" /> View My Work
-              </button>
-            </div>
-
-            <div className="pf-socials pf-socials-left">
-              <a
-                href="https://github.zubs.me"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="pf-social"
-              >
-                <i className="fa-brands fa-github" />
-              </a>
-              <a
-                href="https://linkedin.zubs.me"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="pf-social"
-              >
-                <i className="fa-brands fa-linkedin-in" />
-              </a>
-              <a
-                href="https://discord.zubs.me"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Discord"
-                className="pf-social"
-              >
-                <i className="fa-brands fa-discord" />
-              </a>
-              <Link to="/contact" aria-label="Contact" className="pf-social">
-                <i className="fa-solid fa-envelope" />
-              </Link>
+          <div className="pfx-avatar rise" style={{ animationDelay: "0.35s" }}>
+            <div className="pf-ring-wrap" data-tilt>
+              <span className="pf-ring-spin" aria-hidden="true" />
+              <img src={`${IMG}/1pfp.jpg`} alt="Zubariel's Profile" />
             </div>
           </div>
+        </div>
 
-          <div className="pf-hero-ring">
-            <img src={`${IMG}/1pfp.jpg`} alt="Zubariel's Profile" />
+        <div className="pfx-foot">
+          <p className="pfx-intro rise" style={{ animationDelay: "0.5s" }}>
+            I've been writing code for about five years, building web apps,
+            Discord bots, developer tools, and a fair bit more. I'm currently
+            studying Computer Science at{" "}
+            <strong>Western Sydney University</strong>.
+          </p>
+
+          <div className="pfx-cta rise" style={{ animationDelay: "0.6s" }}>
+            <Link to="/contact" className="btn btn-primary">
+              <i className="fa-solid fa-paper-plane" /> Contact Me
+            </Link>
+            <button
+              onClick={() => scrollToId("projects")}
+              className="btn btn-ghost"
+            >
+              <i className="fa-solid fa-folder-open" /> View My Work
+            </button>
+          </div>
+
+          <div className="pfx-socials rise" style={{ animationDelay: "0.7s" }}>
+            {SOCIALS.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.label}
+                className="pf-social"
+              >
+                <i className={s.icon} />
+              </a>
+            ))}
+            <Link to="/contact" aria-label="Contact" className="pf-social">
+              <i className="fa-solid fa-envelope" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="about" className="section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">// who I am</p>
-            <h2>About Me</h2>
+      <section className="pfx-band" aria-label="By the numbers">
+        {STATS.map((s, i) => (
+          <div
+            key={s.label}
+            className="pfx-band-cell rise"
+            style={{ animationDelay: `${i * 0.07}s` }}
+          >
+            <CountUp value={s.value} />
+            <span className="pfx-band-label mono">{s.label}</span>
           </div>
-          <span className="count">01</span>
+        ))}
+      </section>
+
+      <section id="about" className="section pfx-split">
+        <div className="pfx-split-l">
+          <Head n="01" kicker="who I am" title="About Me" />
+          <div className="pf-term rise">
+            <div className="pf-term-bar">
+              <span className="pf-term-dot" />
+              <span className="pf-term-dot" />
+              <span className="pf-term-dot" />
+              <span className="pf-term-title">zub@zubs ~ —zsh</span>
+            </div>
+            <div className="pf-term-body">
+              {TERM.map((t) => (
+                <p key={t.cmd} className="pf-term-line">
+                  <b>{t.cmd}</b> → {t.out}
+                </p>
+              ))}
+              <p className="pf-term-line">
+                <b>status()</b> → online, probably working
+                <span className="pf-term-cursor">▊</span>
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="pf-about">
-          {ABOUT.map((c, i) => (
-            <div
-              key={c.title}
-              className="glass-card rise"
-              style={{ animationDelay: `${(i % 6) * 0.05}s` }}
-            >
-              <h3 className="pf-card-title">
-                <i className={c.icon} /> {c.title}
-              </h3>
-              {c.type === "list" && <CardList items={c.items} />}
-              {c.type === "qual" && (
-                <ul className="pf-qual">
-                  {c.items.map((item, idx) => (
-                    <li key={item}>
-                      <span className="pf-qual-num">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {c.type === "gitlog" && (
-                <ul className="pf-git">
-                  {c.items.map((item) => (
-                    <li key={item}>
-                      <span className="pf-git-plus">+</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {c.type === "term" && (
-                <div className="pf-term">
-                  <div className="pf-term-bar">
-                    <span className="pf-term-dot" />
-                    <span className="pf-term-dot" />
-                    <span className="pf-term-dot" />
-                    <span className="pf-term-title">zub@zubs ~ —zsh</span>
-                  </div>
-                  <div className="pf-term-body">
-                    {TERM.map((t) => (
-                      <p key={t.cmd} className="pf-term-line">
-                        <b>{t.cmd}</b> → {t.out}
-                      </p>
-                    ))}
-                    <p className="pf-term-line">
-                      <b>status()</b> → online, probably working
-                      <span className="pf-term-cursor">▊</span>
-                    </p>
-                  </div>
+        <div className="pfx-split-r">
+          <div className="pfx-block">
+            <h3 className="pfx-block-title mono">
+              <i className="fa-solid fa-graduation-cap" /> qualifications
+            </h3>
+            <ol className="pfx-rows">
+              {QUALIFICATIONS.map((q, i) => (
+                <li
+                  key={q}
+                  className="pfx-row rise"
+                  style={{ animationDelay: `${i * 0.05}s` }}
+                >
+                  <span className="pfx-row-n mono">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{q}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="pfx-block">
+            <h3 className="pfx-block-title mono">
+              <i className="fa-solid fa-screwdriver-wrench" /> what I build
+            </h3>
+            <div className="pfx-build">
+              {SKILLS.map((s, i) => (
+                <div
+                  key={s.area}
+                  className="pfx-build-cell rise"
+                  style={{ animationDelay: `${i * 0.06}s` }}
+                >
+                  <span className="pfx-build-area">{s.area}</span>
+                  <span className="pfx-build-desc">{s.desc}</span>
                 </div>
-              )}
-              {c.type === "stats" && (
-                <div className="pf-stats">
-                  {STATS.map((s) => (
-                    <div key={s.label} className="pf-stat">
-                      <span className="pf-stat-value">{s.value}</span>{" "}
-                      <span className="pf-stat-label">{s.label}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {c.type === "skills" && (
-                <div className="pf-skills">
-                  {SKILLS.map((s) => (
-                    <div key={s.area} className="pf-skill">
-                      <span className="pf-skill-area">{s.area}</span>
-                      <span className="pf-skill-desc">{s.desc}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {c.type === "tech" && (
-                <div className="pf-techs">
-                  {c.items.map((t) => (
-                    <span key={t} className="tech-tag">
-                      <i className={TECH_ICONS[t]} /> {t}
-                    </span>
-                  ))}
-                </div>
-              )}
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div className="pfx-block">
+            <h3 className="pfx-block-title mono">
+              <i className="fa-solid fa-code-branch" /> open source
+            </h3>
+            <ul className="pfx-git">
+              {OPEN_SOURCE.map((o, i) => (
+                <li
+                  key={o}
+                  className="rise"
+                  style={{ animationDelay: `${i * 0.05}s` }}
+                >
+                  <span className="pfx-git-hash mono">
+                    {["a3f9c1e", "7b2d04f", "e91c5a2", "4fd8b37"][i % 4]}
+                  </span>
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+      </section>
+
+      <section className="pfx-tech" aria-label="Languages and tech">
+        <Marquee
+          items={TECH.slice(0, half)}
+          icons={TECH_ICONS}
+          className="pfx-tech-a"
+        />
+        <Marquee
+          items={TECH.slice(half)}
+          icons={TECH_ICONS}
+          reverse
+          className="pfx-tech-b"
+        />
       </section>
 
       <section id="experience" className="section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">// what I've been doing</p>
-            <h2>Experience</h2>
-          </div>
-          <span className="count">
-            {String(EXPERIENCE.length).padStart(2, "0")}
-          </span>
-        </div>
-
-        <ol className="pf-timeline">
+        <Head
+          n="02"
+          kicker="what I've been doing"
+          title="Experience"
+          aside={`${String(EXPERIENCE.length).padStart(2, "0")} roles`}
+        />
+        <ol className="pfx-xp">
           {EXPERIENCE.map((e, i) => (
             <li
               key={e.role + e.org}
-              className="pf-tl-item rise"
-              style={{ animationDelay: `${i * 0.05}s` }}
+              className="pfx-xp-row rise"
+              style={{ animationDelay: `${i * 0.06}s` }}
             >
-              <span className="pf-tl-when">{e.when}</span>
-              <span className="pf-tl-dot" aria-hidden="true" />
-              <div className="glass-card pf-tl-card">
-                <h3 className="pf-tl-role">{e.role}</h3>
-                <p className="pf-tl-org">{e.org}</p>
-                <p className="pf-tl-desc">{e.desc}</p>
+              <span className="pfx-xp-when mono">
+                {i === 0 && <span className="pulse-dot" />} {e.when}
+              </span>
+              <div className="pfx-xp-main">
+                <h3 className="pfx-xp-role">{e.role}</h3>
+                <p className="pfx-xp-org mono">@ {e.org}</p>
               </div>
+              <p className="pfx-xp-desc">{e.desc}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section id="projects" className="section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">// things I've built</p>
-            <h2>Featured Projects</h2>
-          </div>
-          <span className="count">
-            {String(PROJECTS.length).padStart(2, "0")}
-          </span>
-        </div>
-
-        <div className="grid-projects">
+      <section id="projects" className="pfx-projects">
+        <HScroll
+          head={
+            <div className="pfx-hs-head">
+              <Head
+                n="03"
+                kicker="things I've built"
+                title="Featured Projects"
+                aside="scroll →"
+              />
+            </div>
+          }
+        >
           {PROJECTS.map((p, i) => (
-            <div
+            <a
               key={p.title}
-              className="project-card rise"
-              style={{ animationDelay: `${(i % 6) * 0.04}s` }}
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              className="hs-card"
+              data-cursor="big"
             >
-              <div className="project-cover">
+              <div className="hs-cover">
                 <img src={`${IMG}/${p.img}`} alt={p.alt} loading="lazy" />
+                <span className="hs-num mono">
+                  {String(i + 1).padStart(2, "0")} /{" "}
+                  {String(PROJECTS.length).padStart(2, "0")}
+                </span>
               </div>
-              <div className="project-body">
-                <h3>{p.title}</h3>
-                <p className="project-category">{p.label}</p>
-                <p className="project-desc">{p.desc}</p>
+              <div className="hs-body">
+                <div className="hs-top">
+                  <h3 className="hs-title">{p.title}</h3>
+                  <i className="fa-solid fa-arrow-up-right hs-arrow" />
+                </div>
+                <p className="hs-label mono">{p.label}</p>
+                <p className="hs-desc">{p.desc}</p>
                 <div className="project-tech">
                   {p.tags.map((t) => (
                     <span key={t.label} className="tech-tag">
@@ -555,51 +558,40 @@ export function PortfolioPage() {
                     </span>
                   ))}
                 </div>
-                <div className="project-actions">
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-ghost pf-project-view"
-                  >
-                    View Project
-                    <i className="fa-solid fa-arrow-up-right-from-square" />
-                  </a>
-                </div>
               </div>
-            </div>
+            </a>
           ))}
-        </div>
-
-        <div className="pf-center">
-          <Link to="/projects" className="btn btn-ghost">
-            <i className="fa-solid fa-folder-open" /> Other Projects
+          <Link to="/projects" className="hs-card hs-more" data-cursor="big">
+            <span className="hs-more-big">
+              Everything
+              <br />
+              else
+            </span>
+            <span className="hs-more-sub mono">
+              see all projects <i className="fa-solid fa-arrow-right" />
+            </span>
           </Link>
-        </div>
+        </HScroll>
       </section>
 
       <section id="testimonials" className="section">
-        <div className="section-head">
-          <div>
-            <p className="kicker">// kind words</p>
-            <h2>What Others Say</h2>
-          </div>
-          <span className="count">
-            {String(TESTIMONIALS.length).padStart(2, "0")}
-          </span>
-        </div>
-
-        <div className="pf-test-grid">
+        <Head
+          n="04"
+          kicker="kind words"
+          title="What Others Say"
+          aside={String(TESTIMONIALS.length).padStart(2, "0")}
+        />
+        <div className="pfx-quotes">
           {TESTIMONIALS.map((t, i) => (
-            <div
+            <figure
               key={t.name}
-              className="pf-testimonial rise"
-              style={{ animationDelay: `${(i % 4) * 0.05}s` }}
+              className="pfx-quote rise"
+              style={{ animationDelay: `${i * 0.08}s` }}
             >
-              <div className="pf-quote-mark" aria-hidden="true">
-                ”
-              </div>
-              <p className="pf-quote">{t.quote}</p>
+              <span className="pfx-quote-mark" aria-hidden="true">
+                “
+              </span>
+              <blockquote>{t.quote}</blockquote>
               <figcaption className="pf-cap">
                 {t.img ? (
                   <img
@@ -608,13 +600,11 @@ export function PortfolioPage() {
                     className="pf-cap-img"
                   />
                 ) : (
-                  <span className="pf-cap-img pf-cap-initials" aria-hidden="true">
-                    {t.name
-                      .split(" ")
-                      .map((w) => w[0])
-                      .join("")
-                      .slice(0, 2)
-                      .toUpperCase()}
+                  <span
+                    className="pf-cap-img pf-cap-initials"
+                    aria-hidden="true"
+                  >
+                    {initials(t.name)}
                   </span>
                 )}
                 <div>
@@ -633,11 +623,23 @@ export function PortfolioPage() {
                   <p className="pf-cap-role">{t.role}</p>
                 </div>
               </figcaption>
-            </div>
+            </figure>
           ))}
         </div>
       </section>
 
+      <section className="pfx-end fx-reveal">
+        <p className="kicker mono">
+          <span className="pfx-n">05</span> // what's next
+        </p>
+        <h2 className="pfx-end-title">
+          <Lines lines={["Got something", <span className="pfx-dim">in mind?</span>]} />
+        </h2>
+        <Link to="/contact" className="pfx-end-btn fx-magnet" data-cursor="big">
+          <span>Let's talk</span>
+          <i className="fa-solid fa-arrow-right" />
+        </Link>
+      </section>
     </main>
   );
 }
