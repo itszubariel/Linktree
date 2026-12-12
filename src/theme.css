@@ -1166,3 +1166,47 @@ button {
 .fx-cross {
   transform: skewY(var(--skew));
 }
+
+.header {
+  transition: translate 0.5s var(--ease-io);
+}
+.fx-nav-hide .header {
+  translate: 0 -130%;
+}
+html.fx-invert {
+  filter: invert(1);
+}
+html.fx-invert img,
+html.fx-invert video {
+  filter: invert(1) !important;
+}
+
+.fx-preview {
+  position: fixed;
+  will-change: transform;
+  top: 0;
+  left: 0;
+  z-index: 140;
+  width: 22rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  clip-path: inset(50% 50% 50% 50% round 0.9rem);
+  transition:
+    opacity 0.25s ease,
+    clip-path 0.5s var(--ease-io);
+}
+.fx-preview.on {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 0.9rem);
+}
+.fx-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
