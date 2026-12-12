@@ -3017,3 +3017,14 @@ html.fx-invert video {
     grid-column: span 1;
   }
 }
+
+body {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.005em;
+}
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
