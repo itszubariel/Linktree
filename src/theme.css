@@ -2423,6 +2423,113 @@ html.fx-invert video {
   }
 }
 
+.sn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: 1rem;
+}
+.sn-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  color: var(--txt);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+.sn-card:hover {
+  border-color: #fff;
+  box-shadow: 0 30px 60px -30px rgba(255, 255, 255, 0.25);
+}
+.sn-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.sn-card:hover .sn-bar {
+  background: #fff;
+  color: #000;
+}
+.sn-dots {
+  display: flex;
+  gap: 0.3rem;
+}
+.sn-dots i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.45;
+}
+.sn-card:hover .sn-dots i:first-child {
+  background: currentColor;
+  opacity: 1;
+}
+.sn-file {
+  font-size: 0.72rem;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-body {
+  flex: 1;
+  padding: 1.25rem 1.25rem 0.5rem;
+}
+.sn-title {
+  margin: 0 0 0.6rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.sn-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--txt-2);
+}
+.sn-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.15rem;
+}
+.sn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.sn-open {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--txt-3);
+  transition: color 0.3s ease;
+}
+.sn-open i {
+  margin-left: 0.3rem;
+  transition: transform 0.4s var(--ease-spring);
+}
+.sn-card:hover .sn-open {
+  color: #fff;
+}
+.sn-card:hover .sn-open i {
+  transform: translateX(5px);
+}
+
 .pj-tile:nth-child(5),
 .pj-tile:nth-child(6) {
   grid-column: span 2;

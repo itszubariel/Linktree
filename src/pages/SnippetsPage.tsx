@@ -1,81 +1,43 @@
-import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import {
-  SNIPPET_CATEGORIES,
-  type Snippet,
-  type SnippetCategory,
-} from "../data/snippets";
+import { SNIPPET_CATEGORIES, type Snippet } from "../data/snippets";
 import { Seo } from "../components/Seo";
+import { BigHero } from "../components/BigHero";
 
-interface SnippetCardProps {
-  snippet: Snippet;
-  style?: CSSProperties;
-}
-
-function SnippetCard({ snippet, style }: SnippetCardProps) {
+function SnippetCard({ snippet, i }: { snippet: Snippet; i: number }) {
   return (
-    <article
-      className="project-card rise"
-      style={style}
+    <Link
+      to={`/snippet/${snippet.link}`}
+      className="sn-card rise"
+      style={{ animationDelay: `${(i % 6) * 0.05}s` }}
+      data-tilt
     >
-      <div className="project-body snippet-body">
-        <div className="snippet-head">
-          <h3>{snippet.title}</h3>
-          <span className="code-tag">{">_"}</span>
-        </div>
-
-        <div className="snippet-tags">
+      <div className="sn-bar">
+        <span className="sn-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="sn-file mono" data-scramble>
+          ~/{snippet.link}
+        </span>
+      </div>
+      <div className="sn-body">
+        <h3 className="sn-title">{snippet.title}</h3>
+        <p className="sn-desc">{snippet.desc}</p>
+      </div>
+      <div className="sn-foot">
+        <span className="sn-tags">
           {snippet.tags.map((t) => (
             <span key={t} className="snippet-tag">
               {t}
             </span>
           ))}
-        </div>
-
-        <p className="project-desc">{snippet.desc}</p>
-
-        <div className="project-actions">
-          <Link
-            to={`/snippet/${snippet.link}`}
-            className="btn btn-ghost project-view"
-          >
-            View Snippet
-            <i className="fa-solid fa-code" />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-interface SectionProps {
-  category: SnippetCategory;
-}
-
-function Section({ category }: SectionProps) {
-  return (
-    <section className="section">
-      <div className="section-head">
-        <div>
-          <p className="kicker">{category.kicker}</p>
-          <h2>{category.label}</h2>
-        </div>
-        <span className="count">
-          {String(category.snippets.length).padStart(2, "0")} snippet
-          {category.snippets.length !== 1 ? "s" : ""}
+        </span>
+        <span className="sn-open mono">
+          open <i className="fa-solid fa-arrow-right" />
         </span>
       </div>
-
-      <div className="grid-projects">
-        {category.snippets.map((s, i) => (
-          <SnippetCard
-            key={s.title}
-            snippet={s}
-            style={{ animationDelay: `${(i % 6) * 0.04}s` }}
-          />
-        ))}
-      </div>
-    </section>
+    </Link>
   );
 }
 
@@ -93,20 +55,39 @@ export function SnippetsPage() {
         description="Code snippets I've written for web development, Minecraft Fabric modding, and BDFD Discord bots. Copy, paste, and tweak."
         keywords="Zubariel, code snippets, JavaScript, Fabric, Minecraft modding, BDFD, Discord bots"
       />
-      <section className="page-hero">
-        <p className="kicker">// tinkering & building</p>
-        <h1>
-          My Code <span className="gradient-word">Snippets</span>
-        </h1>
-        <p className="page-hero-sub">
-          Small, copy-paste-ready examples for web development, Minecraft
-          Fabric modding, and BDFD Discord bots. {total} snippets across{" "}
-          {SNIPPET_CATEGORIES.length} categories.
-        </p>
-      </section>
 
-      {SNIPPET_CATEGORIES.map((c) => (
-        <Section key={c.id} category={c} />
+      <BigHero
+        kicker="// tinkering & building"
+        ghost="</>"
+        lines={["Code", <span className="pfx-dim">Snippets</span>]}
+        stats={[
+          { value: total, label: "snippets" },
+          { value: SNIPPET_CATEGORIES.length, label: "categories" },
+        ]}
+        sub="Small, copy-paste-ready examples for web development, Minecraft Fabric modding, and BDFD Discord bots."
+      />
+
+      {SNIPPET_CATEGORIES.map((c, ci) => (
+        <section key={c.id} className="section">
+          <div className="section-head">
+            <div>
+              <p className="kicker">
+                <span className="pfx-n">{String(ci + 1).padStart(2, "0")}</span>{" "}
+                {c.kicker}
+              </p>
+              <h2>{c.label}</h2>
+            </div>
+            <span className="count">
+              {String(c.snippets.length).padStart(2, "0")} snippet
+              {c.snippets.length !== 1 ? "s" : ""}
+            </span>
+          </div>
+          <div className="sn-grid">
+            {c.snippets.map((s, i) => (
+              <SnippetCard key={s.title} snippet={s} i={i} />
+            ))}
+          </div>
+        </section>
       ))}
     </main>
   );
