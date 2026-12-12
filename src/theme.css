@@ -2649,6 +2649,230 @@ html.fx-invert video {
   }
 }
 
+.ct {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 9rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.ct-l {
+  position: sticky;
+  top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.ct-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--txt-2);
+}
+.ct-title {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+}
+.ct-sub {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--txt-2);
+  line-height: 1.65;
+}
+.ct-mail {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+.ct-mail-addr {
+  position: relative;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.ct-mail-addr::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15rem;
+  height: 2px;
+  background: #fff;
+  transform-origin: right;
+  scale: 0 1;
+  transition: scale 0.5s var(--ease-io);
+}
+.ct-mail:hover .ct-mail-addr::after {
+  transform-origin: left;
+  scale: 1 1;
+}
+.ct-mail-hint {
+  font-size: 0.7rem;
+  color: var(--txt-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ct-status {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--txt-3);
+}
+.ct-socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+.ct-social {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  color: var(--txt);
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.ct-social::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s var(--ease-io);
+}
+.ct-social:hover::before {
+  clip-path: inset(0 0 0 0);
+}
+.ct-social:hover {
+  color: #000;
+  border-color: #fff;
+}
+.ct-social span {
+  flex: 1;
+}
+.ct-social-arrow {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-top: 1rem;
+}
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.ct-label {
+  font-size: 0.75rem;
+  color: var(--txt-3);
+  letter-spacing: 0.04em;
+  transition: color 0.3s ease;
+}
+.ct-label b {
+  color: #fff;
+  margin-right: 0.4rem;
+}
+.ct-field:focus-within .ct-label {
+  color: #fff;
+}
+.ct-field input,
+.ct-field textarea {
+  width: 100%;
+  padding: 0.35rem 0 0.9rem;
+  border: none;
+  border-bottom: 1px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  outline: none;
+  resize: vertical;
+  background-image: linear-gradient(#fff, #fff);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.6s var(--ease-io);
+}
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.14);
+}
+.ct-field input:focus,
+.ct-field textarea:focus {
+  background-size: 100% 2px;
+}
+.ct-send {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.ct-send i {
+  font-size: 1.2rem;
+  transition: transform 0.5s var(--ease-spring);
+}
+.ct-send:hover {
+  box-shadow: 0 0 70px -10px rgba(255, 255, 255, 0.7);
+}
+.ct-send:hover i {
+  transform: translate(6px, -6px) rotate(-12deg);
+}
+@media (max-width: 900px) {
+  .ct {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .ct-l {
+    position: static;
+  }
+}
+
 .pj-tile:nth-child(5),
 .pj-tile:nth-child(6) {
   grid-column: span 2;
