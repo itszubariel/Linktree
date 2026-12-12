@@ -1,36 +1,78 @@
 import { Link } from "react-router-dom";
+import { LocalTime, Marquee, SpinBadge, SplitText } from "../lib/fx";
+
+const TICKER_A = [
+  "discord bots",
+  "web apps",
+  "developer tools",
+  "public apis",
+  "language tooling",
+  "mods",
+];
+const TICKER_B = [
+  "rust",
+  "typescript",
+  "react",
+  "open source",
+  "self-taught",
+  "cs student",
+];
 
 export function Hero() {
   return (
-    <section id="home" className="hero" style={{ paddingBottom: "2rem" }}>
-      <h1
-        className="rise"
-        style={{
-          animationDelay: "0.05s",
-          marginBottom: "1rem",
-          marginTop: "6rem",
-        }}
-      >
-        Hi, I'm <span className="gradient-word">Zubariel</span>
-        <br />
-      </h1>
+    <>
+      <section id="home" className="hx">
+        <div className="hx-top rise" style={{ animationDelay: "0s" }}>
+          <span className="hx-status">
+            <span className="pulse-dot" />
+            <span className="mono">
+              it's <LocalTime /> in sydney
+            </span>
+          </span>
+          <span className="hx-coord mono">33.87° S · 151.21° E</span>
+        </div>
 
-      <p className="hero-sub rise" style={{ animationDelay: "0.1s" }}>
-        Currently studying CS at uni. I make bots, web apps, tools, and pretty
-        much whatever else I get into.
-      </p>
+        <h1 className="hx-title">
+          <span className="hx-hi">
+            <SplitText text="Hi, I'm" delay={0.05} step={0.035} />
+          </span>
+          <span className="hx-name fx-repel" data-cursor="big">
+            <SplitText text="Zubariel" delay={0.25} step={0.06} />
+          </span>
+        </h1>
 
-      <div
-        className="hero-actions rise"
-        style={{ animationDelay: "0.15s", marginBottom: "0" }}
-      >
-        <Link to="/portfolio" className="btn btn-primary">
-          View my portfolio <i className="fa-solid fa-arrow-right" />
-        </Link>
-        <Link to="/projects" className="btn btn-ghost">
-          Browse projects
-        </Link>
+        <div className="hx-bottom">
+          <p className="hx-sub rise" style={{ animationDelay: "0.8s" }}>
+            Currently studying CS at uni. I make bots, web apps, tools, and
+            pretty much whatever else I get into.
+          </p>
+
+          <div className="hx-actions rise" style={{ animationDelay: "0.9s" }}>
+            <Link to="/portfolio" className="btn btn-primary">
+              View my portfolio <i className="fa-solid fa-arrow-right" />
+            </Link>
+            <Link to="/projects" className="btn btn-ghost">
+              Browse projects
+            </Link>
+          </div>
+
+          <div className="hx-badge rise" style={{ animationDelay: "1s" }}>
+            <SpinBadge
+              text="scroll down · scroll down · scroll down · "
+              onClick={() =>
+                document
+                  .getElementById("explore")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="fx-cross">
+        <Marquee items={TICKER_A} className="fx-cross-a" />
+        <Marquee items={TICKER_B} reverse className="fx-cross-b" />
       </div>
-    </section>
+    </>
   );
 }
