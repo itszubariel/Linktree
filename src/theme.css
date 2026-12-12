@@ -2962,6 +2962,52 @@ html.fx-invert video {
   }
 }
 
+.doc-title {
+  font-size: clamp(2.4rem, 6vw, 4.6rem) !important;
+  letter-spacing: -0.055em !important;
+  line-height: 0.98 !important;
+}
+.snippet-doc .back-link {
+  transition:
+    color 0.2s ease,
+    gap 0.3s var(--ease-out);
+}
+.snippet-doc .back-link:hover {
+  color: #fff;
+}
+.code-block {
+  transition: border-color 0.3s ease;
+}
+.code-block:hover {
+  border-color: var(--line-2);
+}
+.copy-btn.copied {
+  background: #fff !important;
+  color: #000 !important;
+}
+.snav-btn {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease !important;
+}
+.snav-btn:hover {
+  background: #fff !important;
+  color: #000 !important;
+  border-color: #fff !important;
+}
+.anime-title {
+  font-size: clamp(3rem, 9vw, 7.5rem) !important;
+  letter-spacing: -0.065em !important;
+  line-height: 0.92 !important;
+}
+.anime-hs-n {
+  font-size: 1.8rem !important;
+}
+.wiki-content h1 {
+  letter-spacing: -0.05em;
+}
+
 .pj-tile:nth-child(5),
 .pj-tile:nth-child(6) {
   grid-column: span 2;
