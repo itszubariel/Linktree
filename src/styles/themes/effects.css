@@ -1,0 +1,130 @@
+.th-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  pointer-events: none;
+  overflow: hidden;
+}
+.th-burst,
+.th-trail {
+  position: absolute;
+  line-height: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.th-burst {
+  animation: th-burst 1s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes th-burst {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 60px)) scale(1)
+      rotate(var(--r));
+    opacity: 0;
+  }
+}
+.th-trail {
+  font-size: 12px;
+  animation: th-trail 0.9s ease-out forwards;
+}
+@keyframes th-trail {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(26px) scale(0.3) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+.th-mascot {
+  position: fixed;
+  right: 0;
+  bottom: 22vh;
+  z-index: 9994;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding-right: 0.6rem;
+  translate: calc(100% + 1rem) 0;
+  transition: translate 0.8s var(--ease-spring);
+}
+.th-mascot.on,
+.th-mascot:hover {
+  translate: 0 0;
+}
+.th-mascot-e {
+  font-size: 3.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+  animation: th-sway 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.th-mascot:active .th-mascot-e {
+  scale: 0.85;
+}
+.th-bubble {
+  position: relative;
+  max-width: 13rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--th-accent) 50%, transparent);
+  border-radius: 1rem 1rem 0.2rem 1rem;
+  background: rgba(10, 10, 14, 0.85);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.72rem;
+  text-align: left;
+  box-shadow: 0 0 24px -6px var(--th-accent);
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: bottom right;
+  transition:
+    opacity 0.3s ease 0.3s,
+    scale 0.4s var(--ease-spring) 0.3s;
+}
+.th-mascot.on .th-bubble,
+.th-mascot:hover .th-bubble {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (max-width: 900px) {
+  .th-scene {
+    top: 5rem;
+    width: 55%;
+    opacity: 0.45;
+  }
+  .bh > .th-scene {
+    width: 70%;
+    scale: 0.65;
+    transform-origin: top right;
+  }
+  .ct > .th-scene {
+    width: 80%;
+  }
+  .th-mascot {
+    bottom: 16vh;
+  }
+  .th-mascot-e {
+    font-size: 2.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th-si,
+  .th-mascot-e,
+  .wx > .wx-flash,
+  html.season-main .section-head h2::before {
+    animation: none !important;
+  }
+}
