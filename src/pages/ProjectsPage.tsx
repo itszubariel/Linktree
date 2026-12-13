@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { projectGroups, type Project } from "../data/projects";
-import { Seo } from "../components/Seo";
-import { BigHero } from "../components/BigHero";
+import { Seo } from "../components/layout/Seo";
+import { BigHero } from "../components/shared/BigHero";
 
 const external = (href: string) => href.startsWith("http");
 
