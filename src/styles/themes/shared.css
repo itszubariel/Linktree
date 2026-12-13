@@ -1,0 +1,244 @@
+html.season-on body {
+  background: transparent;
+}
+html.season-main
+  :is(
+    .sn-card,
+    .hx-status,
+    .pfx-band-cell,
+    .pfx-build-cell,
+    .wk-icon,
+    .hx-bottom,
+    .bh-foot,
+    .footer.ft,
+    .ft-giant span
+  ) {
+  position: relative;
+}
+html.season-main .header .nav-wrap {
+  position: relative;
+}
+
+.wx-bauble.emoji {
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.1)
+  );
+}
+.wx-bauble.emoji i {
+  width: auto;
+  height: auto;
+  translate: -50% -2px;
+  background: none;
+  box-shadow: none;
+  font-size: var(--size, 20px);
+  font-style: normal;
+  line-height: 1;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+.wx-bauble.emoji i::before {
+  display: none;
+}
+.wx-bauble.emoji.b1 i,
+.wx-bauble.emoji.b3 i {
+  background: none;
+}
+.wx-baubles-halloween .wx-bauble {
+  animation-name: spider-bob;
+  animation-duration: 2.6s;
+}
+.wx-baubles-halloween .wx-bauble.b0,
+.wx-baubles-halloween .wx-bauble.b3 {
+  --len: 44px;
+}
+@keyframes spider-bob {
+  0%,
+  100% {
+    height: var(--len, 20px);
+  }
+  50% {
+    height: calc(var(--len, 20px) + 22px);
+  }
+}
+.wx-baubles-space .wx-bauble {
+  background: none;
+  animation-name: float-y;
+  animation-duration: 4s;
+}
+@keyframes float-y {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -6deg;
+  }
+  50% {
+    translate: 0 8px;
+    rotate: 6deg;
+  }
+}
+
+.hat-emoji {
+  width: auto !important;
+  line-height: 1;
+  white-space: nowrap;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+.hat-emoji.hat-brand {
+  left: -10px;
+  top: -16px;
+  font-size: 20px;
+}
+.hat-emoji.hat-name {
+  left: -0.12em;
+  top: -0.36em;
+  font-size: 0.44em;
+}
+.hat-emoji.hat-ring {
+  left: -2%;
+  top: -16%;
+  font-size: clamp(3rem, 6vw, 5rem);
+}
+.hat-spring.hat-emoji {
+  letter-spacing: -0.15em;
+}
+.hat-spring.hat-name {
+  font-size: 0.26em;
+  top: -0.18em;
+  rotate: -10deg;
+}
+.hat-spring.hat-brand {
+  font-size: 11px;
+  top: -9px;
+  left: -6px;
+}
+.hat-spring.hat-ring {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  top: -6%;
+  left: 6%;
+  rotate: -18deg;
+}
+.hat-space {
+  animation:
+    hat-drop 0.9s var(--ease-spring) 0.4s both,
+    float-y 5s ease-in-out 1.3s infinite;
+}
+.hat-lunar {
+  transform-origin: top center;
+  animation:
+    hat-drop 0.9s var(--ease-spring) 0.4s both,
+    bauble-swing 3s ease-in-out 1.3s infinite alternate;
+}
+.hat-valentine {
+  animation:
+    hat-drop 0.9s var(--ease-spring) 0.4s both,
+    heartbeat 1.4s ease-in-out 1.3s infinite;
+}
+.hat-halloween.hat-name {
+  top: -0.3em;
+  left: -0.1em;
+  width: 0.7em;
+  rotate: -8deg;
+}
+.hat-halloween.hat-brand {
+  top: -18px;
+  width: 34px;
+  rotate: -12deg;
+}
+.hat-halloween.hat-ring {
+  top: -22%;
+  width: 52%;
+  rotate: -14deg;
+}
+.hat-nye.hat-name {
+  top: -0.33em;
+  left: 0;
+  width: 0.48em;
+  rotate: -18deg;
+}
+.hat-nye.hat-brand {
+  top: -19px;
+  left: -6px;
+  width: 26px;
+}
+.hat-nye.hat-ring {
+  top: -20%;
+  left: 8%;
+  width: 34%;
+}
+.hat-summer.hat-name,
+.hat-autumn.hat-name {
+  top: -0.2em;
+  left: -0.08em;
+  width: 0.62em;
+  rotate: -10deg;
+}
+.hat-summer.hat-brand,
+.hat-autumn.hat-brand {
+  top: -14px;
+  left: -8px;
+  width: 32px;
+  rotate: -10deg;
+}
+.hat-summer.hat-ring,
+.hat-autumn.hat-ring {
+  top: -12%;
+  left: 2%;
+  width: 46%;
+  rotate: -14deg;
+}
+@keyframes heartbeat {
+  0%,
+  40%,
+  100% {
+    scale: 1;
+  }
+  20% {
+    scale: 1.16;
+  }
+  30% {
+    scale: 0.96;
+  }
+}
+
+.wx-lights span {
+  transition: background 0.4s ease;
+}
+
+html.season-main:not(.season-winter)
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfq-stage,
+    .pfx-band-cell,
+    .wk-icon,
+    .hx-status
+  )::after {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 1;
+}
+html.season-main:not(.season-winter) :is(.hx-bottom, .bh-foot)::before,
+html.season-main:not(.season-winter) .footer.ft::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+html.season-main:not(.season-winter) .ft-giant span::before {
+  position: absolute;
+  pointer-events: none;
+  line-height: 1;
+}
