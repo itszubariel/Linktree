@@ -1,0 +1,103 @@
+html.season-winter {
+  --th-accent: #9cd0ff;
+  --th-glyph: "❄";
+}
+html.season-halloween {
+  --th-accent: #ff8a2b;
+  --th-glyph: "🎃";
+}
+html.season-lunar {
+  --th-accent: #ffcf5a;
+  --th-glyph: "🏮";
+}
+html.season-nye {
+  --th-accent: #ffd36b;
+  --th-glyph: "🎉";
+}
+html.season-valentine {
+  --th-accent: #ff5f8f;
+  --th-glyph: "💖";
+}
+html.season-spring {
+  --th-accent: #ffb3cf;
+  --th-glyph: "🌸";
+}
+html.season-summer {
+  --th-accent: #ffb347;
+  --th-glyph: "☀️";
+}
+html.season-autumn {
+  --th-accent: #e2702b;
+  --th-glyph: "🍁";
+}
+html.season-space {
+  --th-accent: #b18cff;
+  --th-glyph: "🪐";
+}
+html.season-rain {
+  --th-accent: #9cc4ff;
+  --th-glyph: "☔";
+}
+
+html.season-main .section-head h2::before {
+  content: var(--th-glyph);
+  display: inline-block;
+  margin-right: 0.45em;
+  font-size: 0.8em;
+  animation: float-y 3.5s ease-in-out infinite;
+}
+html.season-main
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfx-band-cell,
+    .wk-card,
+    .ml-card,
+    .lg-card,
+    .link-card
+  ) {
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    translate 0.35s var(--ease-spring);
+}
+html.season-main
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfx-band-cell,
+    .wk-card,
+    .ml-card,
+    .lg-card,
+    .link-card
+  ):hover {
+  border-color: color-mix(in srgb, var(--th-accent) 60%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--th-accent) 45%, transparent),
+    0 10px 40px -8px color-mix(in srgb, var(--th-accent) 45%, transparent);
+}
+html.season-on .btn-primary,
+html.season-on .nav-cta {
+  box-shadow: 0 0 24px -4px
+    color-mix(in srgb, var(--th-accent) 70%, transparent);
+}
+html.season-on .pulse-dot {
+  background: var(--th-accent);
+  box-shadow: 0 0 10px var(--th-accent);
+}
+html.season-on .bh-title .pfx-dim,
+html.season-on .ct-title .pfx-dim {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--th-accent) 85%, #fff),
+    color-mix(in srgb, var(--th-accent) 35%, transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.season-on ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--th-accent) 55%, #222);
+}
