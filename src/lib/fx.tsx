@@ -1,3 +1,4 @@
+import { themeDef, useSeason } from "./season";
 import { useEffect, useRef, useState } from "react";
 import { IS_WIKI_HOST } from "../pages/wikis/wikiContent";
 import { IS_MOM_HOST } from "./host";
@@ -115,7 +116,10 @@ function Boot({ onDone }: { onDone: () => void }) {
         ))}
       </div>
       <div className="fx-boot-pct">{String(pct).padStart(3, "0")}</div>
-      <div className="fx-boot-bar" style={{ transform: `scaleX(${pct / 100})` }} />
+      <div
+        className="fx-boot-bar"
+        style={{ transform: `scaleX(${pct / 100})` }}
+      />
       <div className="fx-boot-skip mono">click to skip</div>
     </div>
   );
@@ -429,7 +433,10 @@ export function Fx() {
     );
     const scan = (root: ParentNode) => {
       root.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
-        if (!el.classList.contains("rise") && !el.classList.contains("fx-reveal"))
+        if (
+          !el.classList.contains("rise") &&
+          !el.classList.contains("fx-reveal")
+        )
           el.classList.add("fx-reveal");
       });
       root
@@ -606,17 +613,23 @@ export function Marquee({
   className?: string;
   icons?: Record<string, string>;
 }) {
+  const def = themeDef(useSeason());
+  const love = def?.marquee;
+  const list = love
+    ? items.flatMap((t, i) => [t, love[i % love.length]])
+    : items;
   const row = (hidden: boolean) => (
     <div className="fx-marquee-row" aria-hidden={hidden || undefined}>
-      {items.map((t, i) => (
+      {list.map((t, i) => (
         <span key={i} className="fx-marquee-item">
           {icons?.[t] && <i className={`${icons[t]} fx-marquee-icon`} />}
           {t}
-          <i className="fx-marquee-star">✦</i>
+          <i className="fx-marquee-star">{star}</i>
         </span>
       ))}
     </div>
   );
+  const star = def?.star ?? "✦";
   return (
     <div
       className={`fx-marquee ${reverse ? "rev" : ""} ${className}`}
