@@ -1,0 +1,171 @@
+html.season-spring {
+  --th-tint: linear-gradient(180deg, #ffe4ef 0%, #fff0f5 45%, #e6ffe9 100%);
+  --th-lift:
+    radial-gradient(70% 50% at 20% -10%, #4a1630 0%, transparent 70%),
+    radial-gradient(60% 50% at 90% 110%, #0f3a1f 0%, transparent 70%), #0b120d;
+}
+html.season-spring ::selection {
+  background: #ffb3cf;
+  color: #0b120d;
+}
+.wx-rays {
+  inset: -20%;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 240, 220, 0.06) 34%,
+      transparent 38%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 42%,
+      rgba(255, 220, 235, 0.05) 47%,
+      transparent 52%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 56%,
+      rgba(255, 240, 220, 0.045) 59%,
+      transparent 62%
+    ),
+    radial-gradient(
+      40% 40% at 10% 0%,
+      rgba(255, 230, 240, 0.12),
+      transparent 70%
+    );
+  animation: rays-sway 14s ease-in-out infinite alternate;
+}
+@keyframes rays-sway {
+  to {
+    translate: 4% 2%;
+    opacity: 0.6;
+  }
+}
+html.season-spring .wx-lights span {
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd36b 0 22%, #ffb3cf 24%);
+  box-shadow:
+    0 0 0 2px #ffd6e6,
+    0 0 10px rgba(255, 179, 207, 0.8);
+  animation-name: float-y;
+  animation-duration: 3s;
+}
+html.season-spring .wx-lights span::before {
+  top: 9px;
+  left: 9px;
+  width: 8px;
+  height: 5px;
+  border-radius: 0 80% 0 80%;
+  background: #7ed08b;
+}
+html.season-spring .wx-lights span:nth-child(3n + 2) {
+  background: radial-gradient(circle, #ffd36b 0 22%, #ffffff 24%);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 10px rgba(255, 255, 255, 0.7);
+}
+html.season-spring .wx-lights span:nth-child(3n + 3) {
+  background: radial-gradient(circle, #ff9fbf 0 22%, #fff3a6 24%);
+  box-shadow:
+    0 0 0 2px #fff3a6,
+    0 0 10px rgba(255, 243, 166, 0.7);
+}
+html.season-main.season-spring
+  :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell)::after {
+  content: "🌸";
+  top: -8px;
+  right: 10px;
+  font-size: 22px;
+  rotate: 15deg;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+html.season-main.season-spring
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfq-stage,
+    .pfx-band-cell
+  ):nth-child(3n + 2)::after {
+  content: "🌷";
+  right: auto;
+  left: 12px;
+  rotate: -10deg;
+}
+html.season-main.season-spring .hx-status::after {
+  content: "🦋";
+  right: -16px;
+  top: -14px;
+  font-size: 20px;
+  animation: float-y 2.4s ease-in-out infinite;
+}
+html.season-main.season-spring .wk-icon::after {
+  content: "🌱";
+  right: -10px;
+  top: -12px;
+  font-size: 15px;
+}
+html.season-main.season-spring :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-spring .footer.ft::before {
+  height: 22px;
+  top: -9px;
+  background:
+    radial-gradient(circle, #ffd36b 2px, transparent 2.5px) 9px 7px / 46px 22px
+      repeat-x,
+    radial-gradient(circle, #ffb3cf 6px, transparent 6.5px) 9px 7px / 46px 22px
+      repeat-x,
+    radial-gradient(circle, #fff 1.6px, transparent 2px) 32px 11px / 46px 22px
+      repeat-x,
+    radial-gradient(circle, #ffffff 4.5px, transparent 5px) 32px 11px / 46px
+      22px repeat-x,
+    radial-gradient(ellipse 5px 2.5px, #7ed08b 98%, transparent 100%) 20px
+      12px / 46px 22px repeat-x,
+    radial-gradient(ellipse 5px 2.5px, #5fb86c 98%, transparent 100%) 43px 7px /
+      46px 22px repeat-x,
+    linear-gradient(#5fb86c, #5fb86c) 0 10px / 100% 1.5px no-repeat;
+}
+html.season-spring .ft-giant span {
+  background-image: linear-gradient(
+    180deg,
+    #fff0f6 0%,
+    #ffb3cf 50%,
+    rgba(126, 208, 139, 0.15) 100%
+  );
+}
+html.season-main.season-spring .ft-giant span::before {
+  content: "";
+  top: 0.02em;
+  right: 0.08em;
+  width: 0.16em;
+  height: 0.16em;
+  background:
+    radial-gradient(circle, #ffd36b 0 17%, transparent 19%),
+    radial-gradient(circle at 50% 22%, #ffb3cf 0 21%, transparent 23%),
+    radial-gradient(circle at 78% 42%, #ffb3cf 0 21%, transparent 23%),
+    radial-gradient(circle at 68% 76%, #ffb3cf 0 21%, transparent 23%),
+    radial-gradient(circle at 32% 76%, #ffb3cf 0 21%, transparent 23%),
+    radial-gradient(circle at 22% 42%, #ffb3cf 0 21%, transparent 23%);
+  filter: drop-shadow(0 0.01em 0.02em rgba(0, 0, 0, 0.4));
+  animation: th-spin 12s linear infinite;
+}
+html.season-main.season-spring .ft-giant span:nth-child(3n + 2)::before {
+  right: auto;
+  left: 0.1em;
+  width: 0.12em;
+  height: 0.12em;
+  background:
+    radial-gradient(circle, #ff9fbf 0 17%, transparent 19%),
+    radial-gradient(circle at 50% 22%, #fff 0 21%, transparent 23%),
+    radial-gradient(circle at 78% 42%, #fff 0 21%, transparent 23%),
+    radial-gradient(circle at 68% 76%, #fff 0 21%, transparent 23%),
+    radial-gradient(circle at 32% 76%, #fff 0 21%, transparent 23%),
+    radial-gradient(circle at 22% 42%, #fff 0 21%, transparent 23%);
+  animation-direction: reverse;
+}
+html.season-spring .hx-name .fx-char {
+  text-shadow: 0 0 40px rgba(255, 179, 207, 0.35);
+}
