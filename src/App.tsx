@@ -6,19 +6,19 @@ import {
   useParams,
 } from "react-router-dom";
 import { useEffect } from "react";
-import { Header } from "./components/Header";
+import { Header } from "./components/layout/Header";
 import { Linktree } from "./pages/Linktree";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { SnippetsPage } from "./pages/SnippetsPage";
 import { AnimeList } from "./pages/AnimeList";
 import { MangaList } from "./pages/MangaList";
-import { PortfolioPage } from "./pages/PortfolioPage";
+import { PortfolioPage } from "./pages/portfolio/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { MomPage } from "./pages/MomPage";
 import { IS_MOM_HOST } from "./lib/host";
-import { Seasons } from "./components/Seasons";
-import { Footer } from "./components/Footer";
+import { Seasons } from "./themes";
+import { Footer } from "./components/layout/Footer";
 import { Fx } from "./lib/fx";
 import { Secrets } from "./lib/secrets";
 import { WikiIndexPage, WikiPage } from "./pages/wikis";
