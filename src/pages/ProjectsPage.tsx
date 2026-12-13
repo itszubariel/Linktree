@@ -117,7 +117,6 @@ export function ProjectsPage() {
 
       <BigHero
         kicker="// what I've built"
-        ghost="BUILT"
         lines={["Projects &", <span className="pfx-dim">Contributions</span>]}
         stats={[
           { value: total, label: "projects" },
