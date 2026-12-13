@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HeroScene } from "../components/Seasons";
 import type { FormEvent, ChangeEvent } from "react";
 import { Seo } from "../components/Seo";
 import { Lines, LocalTime } from "../lib/fx";
@@ -6,13 +7,21 @@ import { Lines, LocalTime } from "../lib/fx";
 const EMAIL = "hi@zubs.me";
 
 const SOCIALS = [
-  { label: "GitHub", icon: "fa-brands fa-github", href: "https://github.zubs.me" },
+  {
+    label: "GitHub",
+    icon: "fa-brands fa-github",
+    href: "https://github.zubs.me",
+  },
   {
     label: "LinkedIn",
     icon: "fa-brands fa-linkedin-in",
     href: "https://linkedin.zubs.me",
   },
-  { label: "Discord", icon: "fa-brands fa-discord", href: "https://discord.zubs.me" },
+  {
+    label: "Discord",
+    icon: "fa-brands fa-discord",
+    href: "https://discord.zubs.me",
+  },
   {
     label: "Instagram",
     icon: "fa-brands fa-instagram",
@@ -72,6 +81,7 @@ export function ContactPage() {
         description="Got a project, a question, or just want to say hi? Send me a message."
       />
       <section className="ct">
+        <HeroScene />
         <div className="ct-l">
           <p className="ct-kicker mono rise">
             <span className="pulse-dot" /> // reach out
@@ -121,66 +131,66 @@ export function ContactPage() {
         </div>
 
         <form className="ct-form" onSubmit={handleSubmit}>
-            <label className="ct-field rise" style={{ animationDelay: "0.2s" }}>
-              <span className="ct-label mono">
-                <b>01</b> what's your name?
-              </span>
-              <input
-                id="username"
-                type="text"
-                placeholder="Your name"
-                required
-                value={form.username}
-                onChange={update("username")}
-              />
-            </label>
-            <label className="ct-field rise" style={{ animationDelay: "0.28s" }}>
-              <span className="ct-label mono">
-                <b>02</b> where can I reach you?
-              </span>
-              <input
-                id="email"
-                type="email"
-                placeholder="your@email.com"
-                required
-                value={form.email}
-                onChange={update("email")}
-              />
-            </label>
-            <label className="ct-field rise" style={{ animationDelay: "0.36s" }}>
-              <span className="ct-label mono">
-                <b>03</b> what's it about?
-              </span>
-              <input
-                id="subject"
-                type="text"
-                placeholder="A project, a question, a hi"
-                required
-                value={form.subject}
-                onChange={update("subject")}
-              />
-            </label>
-            <label className="ct-field rise" style={{ animationDelay: "0.44s" }}>
-              <span className="ct-label mono">
-                <b>04</b> tell me more
-              </span>
-              <textarea
-                id="message"
-                rows={4}
-                placeholder="Your message here..."
-                required
-                value={form.message}
-                onChange={update("message")}
-              />
-            </label>
-            <button
-              type="submit"
-              className="ct-send rise fx-magnet"
-              style={{ animationDelay: "0.52s" }}
-            >
-              <span>Send it</span>
-              <i className="fa-solid fa-paper-plane" />
-            </button>
+          <label className="ct-field rise" style={{ animationDelay: "0.2s" }}>
+            <span className="ct-label mono">
+              <b>01</b> what's your name?
+            </span>
+            <input
+              id="username"
+              type="text"
+              placeholder="Your name"
+              required
+              value={form.username}
+              onChange={update("username")}
+            />
+          </label>
+          <label className="ct-field rise" style={{ animationDelay: "0.28s" }}>
+            <span className="ct-label mono">
+              <b>02</b> where can I reach you?
+            </span>
+            <input
+              id="email"
+              type="email"
+              placeholder="your@email.com"
+              required
+              value={form.email}
+              onChange={update("email")}
+            />
+          </label>
+          <label className="ct-field rise" style={{ animationDelay: "0.36s" }}>
+            <span className="ct-label mono">
+              <b>03</b> what's it about?
+            </span>
+            <input
+              id="subject"
+              type="text"
+              placeholder="A project, a question, a hi"
+              required
+              value={form.subject}
+              onChange={update("subject")}
+            />
+          </label>
+          <label className="ct-field rise" style={{ animationDelay: "0.44s" }}>
+            <span className="ct-label mono">
+              <b>04</b> tell me more
+            </span>
+            <textarea
+              id="message"
+              rows={4}
+              placeholder="Your message here..."
+              required
+              value={form.message}
+              onChange={update("message")}
+            />
+          </label>
+          <button
+            type="submit"
+            className="ct-send rise fx-magnet"
+            style={{ animationDelay: "0.52s" }}
+          >
+            <span>Send it</span>
+            <i className="fa-solid fa-paper-plane" />
+          </button>
         </form>
       </section>
     </main>
