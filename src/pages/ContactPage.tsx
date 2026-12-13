@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { HeroScene } from "../components/Seasons";
+import { HeroScene } from "../themes";
 import type { FormEvent, ChangeEvent } from "react";
-import { Seo } from "../components/Seo";
+import { Seo } from "../components/layout/Seo";
 import { Lines, LocalTime } from "../lib/fx";
 
 const EMAIL = "hi@zubs.me";
