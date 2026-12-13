@@ -1,43 +1,8 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
-  "redirects": [
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "discord.zubs.me" }],
-      "destination": "https://discord.com/users/860384146778226699",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "github.zubs.me" }],
-      "destination": "https://github.com/itszubariel",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "spotify.zubs.me" }],
-      "destination": "https://open.spotify.com/user/31kp6ucolzeg4azdeva6w72ghvje",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "youtube.zubs.me" }],
-      "destination": "https://www.youtube.com/@itszubariel",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "insta.zubs.me" }],
-      "destination": "https://www.instagram.com/itszubariel/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "linkedin.zubs.me" }],
-      "destination": "https://www.linkedin.com/in/zubariel-no-8b4ab4366/",
-      "permanent": true
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
