@@ -1,0 +1,54 @@
+:root {
+  --bg: #050505;
+  --bg-2: #0b0b0b;
+  --bg-3: #121212;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --txt: #fafafa;
+  --txt-2: #a1a1aa;
+  --txt-3: #52525b;
+  --glow: rgba(255, 255, 255, 0.05);
+  --ring: rgba(255, 255, 255, 0.12);
+}
+* {
+  box-sizing: border-box;
+}
+img,
+iframe,
+canvas,
+pre,
+svg,
+video {
+  max-width: 100%;
+}
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+}
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 3px;
+}
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
