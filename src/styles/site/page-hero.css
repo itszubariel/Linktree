@@ -1,0 +1,122 @@
+.header {
+  transition: translate 0.5s var(--ease-io);
+}
+.fx-nav-hide .header {
+  translate: 0 -130%;
+}
+html.fx-invert {
+  filter: invert(1);
+}
+html.fx-invert img,
+html.fx-invert video {
+  filter: invert(1) !important;
+}
+
+.fx-preview {
+  position: fixed;
+  will-change: transform;
+  top: 0;
+  left: 0;
+  z-index: 140;
+  width: 22rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  clip-path: inset(50% 50% 50% 50% round 0.9rem);
+  transition:
+    opacity 0.25s ease,
+    clip-path 0.5s var(--ease-io);
+}
+.fx-preview.on {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 0.9rem);
+}
+.fx-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bh {
+  position: relative;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 9rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  overflow: hidden;
+}
+.bh-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.bh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--txt-2);
+}
+.bh-stats {
+  display: flex;
+  gap: 2rem;
+}
+.bh-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.bh-stat .pf-stat-value {
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+.bh-stat .mono {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--txt-3);
+}
+.bh-title {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  color: #fff;
+}
+.bh-title .fx-line {
+  white-space: nowrap;
+}
+.bh-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.bh-sub {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--txt-2);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
