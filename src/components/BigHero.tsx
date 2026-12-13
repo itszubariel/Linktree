@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CountUp, Lines } from "../lib/fx";
+import { HeroScene } from "./Seasons";
 
 interface Stat {
   value: number | string;
@@ -21,6 +22,7 @@ export function BigHero({
 }) {
   return (
     <section className="bh">
+      <HeroScene />
       <div className="bh-meta rise">
         <span className="mono bh-kicker">
           <span className="pulse-dot" /> {kicker}
