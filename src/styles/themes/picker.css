@@ -1,0 +1,36 @@
+.ft-theme-menu {
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ft-theme-item {
+  display: contents;
+}
+
+@media (max-width: 700px) {
+  .wx-moon {
+    width: 90px;
+    height: 90px;
+    top: 100px;
+    right: 4%;
+  }
+  .wx-sun {
+    width: 320px;
+    height: 320px;
+    top: -120px;
+    right: -120px;
+  }
+  .wx-planet {
+    width: 180px;
+    height: 180px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-back *,
+  .wx-back *::before,
+  html[class*="season-"] .ft-giant span,
+  html[class*="season-"] .wx-lights span,
+  .hat-emoji {
+    animation: none !important;
+  }
+}
