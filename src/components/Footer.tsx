@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { THEMES, setSeason, themeDef, useSeason } from "../lib/season";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IS_WIKI_HOST, getWikis, getWiki } from "../pages/wikis/wikiContent";
 import { projectGroups } from "../data/projects";
@@ -131,6 +132,27 @@ export function Footer() {
   const showCta = isHome;
   const hour = useSydneyHour();
   const status = HOURLY[hour];
+  const season = useSeason();
+  const [picker, setPicker] = useState(false);
+  const pickerRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!picker) return;
+    const onDown = (e: PointerEvent) => {
+      if (!pickerRef.current?.contains(e.target as Node)) setPicker(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPicker(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [picker]);
+  const theme = themeDef(season);
+  const fact = theme?.fact() ?? null;
 
   return (
     <footer className="footer ft">
@@ -195,6 +217,12 @@ export function Footer() {
                   {status}
                 </dd>
               </div>
+              {fact && (
+                <div className="ft-xmas">
+                  <dt className="mono">{fact.k}</dt>
+                  <dd>{fact.v}</dd>
+                </div>
+              )}
               <div>
                 <dt className="mono">site updated</dt>
                 <dd>{UPDATED}</dd>
@@ -226,6 +254,7 @@ export function Footer() {
           <span
             key={i}
             className={i >= 3 ? "ft-full" : ""}
+            data-c={c}
             style={{ "--i": i } as React.CSSProperties}
           >
             {c}
@@ -236,15 +265,52 @@ export function Footer() {
       <div className="ft-bottom mono">
         <span>© 2026 · built by @_zubr.l</span>
         <span className="ft-bottom-mid">
-          black, white &amp; a lot of coffee
+          black, white &amp; a lot of {theme?.drink ?? "coffee"}
         </span>
-        <button
-          className="ft-q"
-          onClick={() => window.dispatchEvent(new Event("zub:secrets"))}
-          aria-label="?"
-        >
-          ?
-        </button>
+        <span className="ft-bottom-r">
+          <span className="ft-theme" ref={pickerRef}>
+            <button
+              className={`ft-season${season ? " on" : ""}`}
+              onClick={() => setPicker((o) => !o)}
+              aria-expanded={picker}
+            >
+              <i
+                className={
+                  THEMES.find((t) => t.id === season)?.icon ??
+                  "fa-solid fa-circle-half-stroke"
+                }
+              />
+              theme: {theme?.label ?? "default"}
+            </button>
+            {picker && (
+              <span className="ft-theme-menu" role="menu">
+                {THEMES.map((t) => (
+                  <span key={t.label} className="ft-theme-item">
+                    <button
+                      role="menuitemradio"
+                      aria-checked={season === t.id}
+                      className={season === t.id ? "on" : ""}
+                      onClick={() => {
+                        setSeason(t.id);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        setPicker(false);
+                      }}
+                    >
+                      <i className={t.icon} /> {t.label}
+                    </button>
+                  </span>
+                ))}
+              </span>
+            )}
+          </span>
+          <button
+            className="ft-q"
+            onClick={() => window.dispatchEvent(new Event("zub:secrets"))}
+            aria-label="?"
+          >
+            ?
+          </button>
+        </span>
       </div>
     </footer>
   );
