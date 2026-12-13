@@ -1,0 +1,300 @@
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--txt-2);
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+.tech-tag i {
+  font-size: 0.62rem;
+}
+.project-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.project-view {
+  flex: 1;
+  justify-content: center;
+  font-size: 0.82rem;
+  padding: 0.55rem 1rem;
+}
+.project-github {
+  width: 2.5rem;
+  height: 2.5rem;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+.project-github::after {
+  display: none;
+}
+.project-github:hover {
+  box-shadow: none;
+}
+.project-github:hover > i:last-child {
+  transform: none;
+}
+@media (max-width: 640px) {
+  .grid-projects {
+    grid-template-columns: 1fr;
+  }
+}
+.snippet-body {
+  display: flex;
+  flex-direction: column;
+}
+.snippet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.snippet-head h3 {
+  font-family: "Unbounded", "Inter", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.code-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--txt-2);
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.4rem;
+}
+.snippet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+.snippet-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--txt-2);
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+.snippet-body .project-desc {
+  margin-bottom: 1rem;
+}
+.snippet-doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 7rem 1.5rem 3rem;
+}
+.snippet-doc .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--txt-3);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+.snippet-doc .back-link:hover {
+  color: var(--txt);
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--txt-3);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.02em;
+}
+.meta-tag.accent {
+  color: var(--txt-2);
+  border-color: var(--line-2);
+}
+.doc-title {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 0.875rem;
+}
+.doc-title .gradient-word {
+  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.55));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.doc-subtitle {
+  color: var(--txt-2);
+  font-size: 0.92rem;
+  max-width: 36rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.subtitle-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 560px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.info-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+.info-card h4 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--txt-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.info-card p {
+  font-size: 0.85rem;
+  color: var(--txt-2);
+  line-height: 1.65;
+}
+.info-card a {
+  color: var(--txt);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 2px;
+}
+.info-card a:hover {
+  text-decoration-color: var(--txt);
+}
+.code-block {
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: var(--bg);
+}
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+  padding: 0 0.875rem;
+}
+.tab-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--txt-3);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.03em;
+  margin-bottom: -1px;
+}
+.tab-btn:hover {
+  color: var(--txt-2);
+}
+.tab-btn.active {
+  color: var(--txt);
+  border-bottom-color: var(--txt);
+}
+.code-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.875rem;
+  background: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--line);
+}
+.dots {
+  display: flex;
+  gap: 5px;
+}
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.d-r {
+  background: #ff5f57;
+}
+.d-y {
+  background: #febc2e;
+}
+.d-g {
+  background: #28c840;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--txt-3);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.copy-btn:hover {
+  border-color: var(--txt-2);
+  color: var(--txt-2);
+}
+.copy-btn.copied,
+.copy-btn:has(i.fa-check) {
+  color: #8aecaa;
+  border-color: rgba(138, 236, 170, 0.35);
+}
+.doc-pre {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  background: var(--bg);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  color: var(--txt-2);
+  white-space: pre;
+}
+.doc-pre::-webkit-scrollbar {
+  height: 3px;
+}
+.doc-pre::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+}
