@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getSeason, setSeason } from "./season";
 import { useLocation, useNavigate } from "react-router-dom";
 import { IS_WIKI_HOST } from "../pages/wikis/wikiContent";
 import { IS_MOM_HOST } from "./host";
@@ -11,18 +12,64 @@ interface Secret {
 }
 
 const SECRETS: Secret[] = [
-  { id: "zub", name: "Negative", hint: "type  z u b  on your keyboard (anywhere on the site)", done: "typed “zub” and flipped the colours" },
-  { id: "spin", name: "Barrel roll", hint: "type the word  spin", done: "typed “spin”" },
-  { id: "sudo", name: "Nice try", hint: "type  sudo  (like you're hacking in)", done: "typed “sudo”" },
+  {
+    id: "zub",
+    name: "Negative",
+    hint: "type  z u b  on your keyboard (anywhere on the site)",
+    done: "typed “zub” and flipped the colours",
+  },
+  {
+    id: "spin",
+    name: "Barrel roll",
+    hint: "type the word  spin",
+    done: "typed “spin”",
+  },
+  {
+    id: "sudo",
+    name: "Nice try",
+    hint: "type  sudo  (like you're hacking in)",
+    done: "typed “sudo”",
+  },
   { id: "mom", name: "Missing", hint: "type  mom", done: "typed “mom”" },
-  { id: "konami", name: "Gravity", hint: "press ↑ ↑ ↓ ↓ ← → ← → B A  (or type konami below)", done: "entered the konami code" },
-  { id: "poke", name: "Ow", hint: "click my little profile pic in the top-left 5 times, fast", done: "poked the nav avatar 5 times" },
-  { id: "shatter", name: "Fragile", hint: "on the home page, triple-click the giant “Zubariel”", done: "triple-clicked the big name" },
-  { id: "idle", name: "Patient", hint: "on the home page, don't touch anything for 30 seconds", done: "waited 30s and the name fell asleep" },
+  {
+    id: "konami",
+    name: "Gravity",
+    hint: "press ↑ ↑ ↓ ↓ ← → ← → B A  (or type konami below)",
+    done: "entered the konami code",
+  },
+  {
+    id: "poke",
+    name: "Ow",
+    hint: "click my little profile pic in the top-left 5 times, fast",
+    done: "poked the nav avatar 5 times",
+  },
+  {
+    id: "shatter",
+    name: "Fragile",
+    hint: "on the home page, triple-click the giant “Zubariel”",
+    done: "triple-clicked the big name",
+  },
+  {
+    id: "idle",
+    name: "Patient",
+    hint: "on the home page, don't touch anything for 30 seconds",
+    done: "waited 30s and the name fell asleep",
+  },
 ];
 
 const STORE = "zub-secrets";
-const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+const KONAMI = [
+  "arrowup",
+  "arrowup",
+  "arrowdown",
+  "arrowdown",
+  "arrowleft",
+  "arrowright",
+  "arrowleft",
+  "arrowright",
+  "b",
+  "a",
+];
 
 function loadFound(): string[] {
   try {
@@ -94,7 +141,8 @@ function breakName(name: HTMLElement, cx: number, cy: number) {
     const ang = (i / rays) * Math.PI * 2 + Math.random() * 0.5;
     const len = box.width * (0.18 + Math.random() * 0.32);
     const paths = [crackPath(lx, ly, ang, len)];
-    if (Math.random() < 0.6) paths.push(crackPath(lx, ly, ang + 0.35, len * 0.55));
+    if (Math.random() < 0.6)
+      paths.push(crackPath(lx, ly, ang + 0.35, len * 0.55));
     for (const d of paths) {
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", d);
@@ -173,10 +221,21 @@ function breakName(name: HTMLElement, cx: number, cy: number) {
         .animate(
           [
             { transform: "translate(-50%,-50%)", opacity: 1 },
-            { transform: `translate(${vx * 0.5}px, ${-up}px) rotate(${rot * 0.4}deg)`, opacity: 1, offset: 0.3 },
-            { transform: `translate(${vx}px, ${window.innerHeight}px) rotate(${rot}deg)`, opacity: 0.6 },
+            {
+              transform: `translate(${vx * 0.5}px, ${-up}px) rotate(${rot * 0.4}deg)`,
+              opacity: 1,
+              offset: 0.3,
+            },
+            {
+              transform: `translate(${vx}px, ${window.innerHeight}px) rotate(${rot}deg)`,
+              opacity: 0.6,
+            },
           ],
-          { duration: 1300 + Math.random() * 700, easing: "cubic-bezier(0.3, 0, 0.7, 1)", fill: "forwards" },
+          {
+            duration: 1300 + Math.random() * 700,
+            easing: "cubic-bezier(0.3, 0, 0.7, 1)",
+            fill: "forwards",
+          },
         )
         .finished.then(() => bit.remove());
     }
@@ -233,7 +292,8 @@ function sudoTerm() {
   const pre = box.querySelector("pre")!;
   document.body.appendChild(box);
   const timers: number[] = [];
-  const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+  const at = (ms: number, fn: () => void) =>
+    timers.push(window.setTimeout(fn, ms));
   const close = () => {
     timers.forEach(clearTimeout);
     box.classList.add("out");
@@ -261,14 +321,19 @@ function sudoTerm() {
   line("\nSorry, try again.\n", 450);
   line("[sudo] password for visitor: ");
   typeStars(3);
-  line("\n\nvisitor is not in the sudoers file.\nThis incident will be reported.\n", 500);
+  line(
+    "\n\nvisitor is not in the sudoers file.\nThis incident will be reported.\n",
+    500,
+  );
   t += 400;
   at(t, () => shake(box, 16));
   for (let i = 1; i <= 10; i++) {
     t += 110;
     at(t, () => {
       const bar = "█".repeat(i) + "░".repeat(10 - i);
-      pre.textContent = pre.textContent!.replace(/\nreporting to zub.*$/s, "") + `\nreporting to zub ${bar} ${i * 10}%`;
+      pre.textContent =
+        pre.textContent!.replace(/\nreporting to zub.*$/s, "") +
+        `\nreporting to zub ${bar} ${i * 10}%`;
     });
   }
   line("\n\nreported. he's very disappointed in you.", 300);
@@ -306,9 +371,16 @@ function doze(): () => void {
     c.animate(
       [
         { transform: "none" },
-        { transform: `translateY(${10 + (i % 3) * 6}px) rotate(${(i % 2 ? 1 : -1) * (6 + i)}deg)` },
+        {
+          transform: `translateY(${10 + (i % 3) * 6}px) rotate(${(i % 2 ? 1 : -1) * (6 + i)}deg)`,
+        },
       ],
-      { duration: 1400, delay: i * 90, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "forwards" },
+      {
+        duration: 1400,
+        delay: i * 90,
+        easing: "cubic-bezier(0.5, 0, 0.3, 1)",
+        fill: "forwards",
+      },
     ),
   );
   const zs = document.createElement("span");
@@ -321,10 +393,17 @@ function doze(): () => void {
       anims[i].cancel();
       c.animate(
         [
-          { transform: `translateY(-30px) rotate(${(i % 2 ? -1 : 1) * 12}deg)` },
+          {
+            transform: `translateY(-30px) rotate(${(i % 2 ? -1 : 1) * 12}deg)`,
+          },
           { transform: "none" },
         ],
-        { duration: 700, delay: i * 25, easing: "cubic-bezier(0.34, 1.6, 0.64, 1)", fill: "backwards" },
+        {
+          duration: 700,
+          delay: i * 25,
+          easing: "cubic-bezier(0.34, 1.6, 0.64, 1)",
+          fill: "backwards",
+        },
       );
     });
   };
@@ -335,7 +414,11 @@ export function Secrets() {
   const navigate = useNavigate();
   const [found, setFound] = useState<string[]>(loadFound);
   const [open, setOpen] = useState(false);
-  const [toast, setToast] = useState<{ title: string; sub: string; n: number } | null>(null);
+  const [toast, setToast] = useState<{
+    title: string;
+    sub: string;
+    n: number;
+  } | null>(null);
   const toastTimer = useRef(0);
   const pathRef = useRef(pathname);
   pathRef.current = pathname;
@@ -362,7 +445,9 @@ export function Secrets() {
       say(
         `✦ secret found: ${s.name}`,
         `${line ? line + " · " : ""}${next.length}/${SECRETS.length}${
-          next.length === SECRETS.length ? " · you found them all!!" : " · press ? for hints"
+          next.length === SECRETS.length
+            ? " · you found them all!!"
+            : " · press ? for hints"
         }`,
       );
     },
@@ -375,8 +460,17 @@ export function Secrets() {
       const page = document.querySelector<HTMLElement>(".fx-page");
       switch (word) {
         case "zub":
+          if (getSeason() && !root.classList.contains("fx-invert")) {
+            unlock("zub", "zub mode only works on the default theme");
+            return true;
+          }
           root.classList.toggle("fx-invert");
-          unlock("zub", root.classList.contains("fx-invert") ? "lights off" : "lights back on");
+          unlock(
+            "zub",
+            root.classList.contains("fx-invert")
+              ? "lights off"
+              : "lights back on",
+          );
           return true;
         case "spin":
           if (page && motionOk()) {
@@ -400,9 +494,26 @@ export function Secrets() {
           unlock("sudo", "nice try. this incident will be reported.");
           return true;
         case "konami":
-          fall(Array.from(document.querySelectorAll<HTMLElement>(".fx-page main > *, .header, footer")));
+          fall(
+            Array.from(
+              document.querySelectorAll<HTMLElement>(
+                ".fx-page main > *, .header, footer",
+              ),
+            ),
+          );
           unlock("konami", "gravity off");
           return true;
+        case "feli":
+        case "aera": {
+          const on = getSeason() === word;
+          setSeason(on ? null : word);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (on) say("back to normal", "see u next time");
+          else if (word === "feli")
+            say("hiii feli 🎀", "everything's pink now, just for u");
+          else say("borahae aera 💜", "welcome to ur era");
+          return true;
+        }
         case "mom":
           unlock("mom", "found her. kind of.");
           if (IS_MOM_HOST) return true;
@@ -412,7 +523,7 @@ export function Secrets() {
       }
       return false;
     },
-    [unlock, navigate],
+    [unlock, navigate, say],
   );
 
   useEffect(() => {
@@ -439,7 +550,7 @@ export function Secrets() {
 
       if (k.length !== 1) return;
       typed = (typed + k).slice(-8);
-      for (const w of ["zub", "spin", "sudo", "mom"])
+      for (const w of ["zub", "spin", "sudo", "mom", "feli", "aera"])
         if (typed.endsWith(w)) {
           typed = "";
           run(w);
@@ -465,7 +576,9 @@ export function Secrets() {
           mark.animate(
             [
               { transform: "none" },
-              { transform: `scale(${1 - n * 0.06}) rotate(${n % 2 ? -n * 6 : n * 6}deg)` },
+              {
+                transform: `scale(${1 - n * 0.06}) rotate(${n % 2 ? -n * 6 : n * 6}deg)`,
+              },
               { transform: "none" },
             ],
             { duration: 300, easing: "ease-out" },
@@ -551,8 +664,7 @@ export function Secrets() {
   const reading = IS_WIKI_HOST
     ? path.split("/").filter(Boolean).length >= 2
     : /^\/wiki\/[^/]+\/[^/]+$/.test(path) || /^\/snippet\/.+/.test(path);
-  const hidden =
-    IS_MOM_HOST || reading || (!IS_WIKI_HOST && path === "/mom");
+  const hidden = IS_MOM_HOST || reading || (!IS_WIKI_HOST && path === "/mom");
   const all = found.length === SECRETS.length;
 
   return (
@@ -579,8 +691,17 @@ export function Secrets() {
 
       {open && (
         <div className="sx-ovl" onClick={() => setOpen(false)}>
-          <div className="sx-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Secrets">
-            <button className="sx-x" onClick={() => setOpen(false)} aria-label="Close">
+          <div
+            className="sx-panel"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-label="Secrets"
+          >
+            <button
+              className="sx-x"
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+            >
               ✕
             </button>
             <p className="mono sx-kick">// secrets</p>
@@ -597,7 +718,9 @@ export function Secrets() {
               className="sx-term"
               onSubmit={(e) => {
                 e.preventDefault();
-                const input = e.currentTarget.elements.namedItem("w") as HTMLInputElement;
+                const input = e.currentTarget.elements.namedItem(
+                  "w",
+                ) as HTMLInputElement;
                 const w = input.value.trim().toLowerCase().replace(/\s+/g, "");
                 if (!w) return;
                 if (run(w)) {
@@ -610,19 +733,33 @@ export function Secrets() {
               }}
             >
               <span className="mono">&gt;</span>
-              <input name="w" placeholder="type a secret word here + enter" autoComplete="off" autoCapitalize="off" spellCheck={false} />
+              <input
+                name="w"
+                placeholder="type a secret word here + enter"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+              />
             </form>
             <ul className="sx-list">
               {SECRETS.map((s, i) => {
                 const got = found.includes(s.id);
                 return (
-                  <li key={s.id} className={got ? "got" : ""} style={{ "--i": i } as React.CSSProperties}>
-                    <span className="sx-n mono">{String(i + 1).padStart(2, "0")}</span>
+                  <li
+                    key={s.id}
+                    className={got ? "got" : ""}
+                    style={{ "--i": i } as React.CSSProperties}
+                  >
+                    <span className="sx-n mono">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="sx-body">
                       <b>{got ? s.name : "???"}</b>
                       <span>{got ? s.done : s.hint}</span>
                     </span>
-                    <span className="sx-state mono">{got ? "✦ found" : "locked"}</span>
+                    <span className="sx-state mono">
+                      {got ? "✦ found" : "locked"}
+                    </span>
                   </li>
                 );
               })}
