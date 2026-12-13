@@ -24,7 +24,6 @@ export interface MediaConfig {
   countField: string;
   unit: string;
   unitLong: string;
-  ghost: string;
   statusLabels: Record<string, string>;
   statusAlias?: Record<string, string>;
   verb: string;
@@ -177,7 +176,6 @@ export function MediaList({ cfg }: { cfg: MediaConfig }) {
 
       <BigHero
         kicker={`// personal collection · since 2015`}
-        ghost={cfg.ghost}
         lines={[`My ${Kind}`, <span className="pfx-dim">List.</span>]}
         stats={
           loaded
