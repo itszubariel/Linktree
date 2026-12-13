@@ -1,6 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import type { CSSProperties, ReactNode } from "react";
-import { Seo } from "../components/Seo";
+import { Seo } from "../components/layout/Seo";
+import { BigHero } from "../components/shared/BigHero";
+import { useNotFoundPage } from "../themes";
 import { SNIPPET_CATEGORIES } from "../data/snippets";
 import {
   IS_WIKI_HOST,
@@ -51,17 +53,17 @@ const QUICK_LINKS = [
     desc: "everything i've built",
   },
   {
+    to: WIKI_HOME,
+    icon: "fa-solid fa-scroll",
+    label: "Wikis",
+    desc: "mythology, folklore & notes",
+    wiki: true,
+  },
+  {
     to: "/snippet",
     icon: "fa-solid fa-scissors",
     label: "Snippets",
     desc: "useful code scraps",
-  },
-  {
-    to: WIKI_HOME,
-    icon: "fa-solid fa-scroll",
-    label: "Wiki",
-    desc: "mythology, folklore & notes",
-    wiki: true,
   },
   {
     to: "/contact",
@@ -97,7 +99,9 @@ function normalize(path: string): string {
 function closestRoute(path: string): string | null {
   const target = normalize(path);
   const last = target.split("/").pop() ?? "";
-  const candidates = IS_WIKI_HOST ? WIKI_ROUTES : [...MAIN_ROUTES, ...WIKI_ROUTES];
+  const candidates = IS_WIKI_HOST
+    ? WIKI_ROUTES
+    : [...MAIN_ROUTES, ...WIKI_ROUTES];
 
   let best: string | null = null;
   let bestScore = Infinity;
@@ -150,6 +154,7 @@ function SiteLink({
 export function NotFoundPage() {
   const { pathname } = useLocation();
   const suggestion = closestRoute(pathname);
+  useNotFoundPage();
 
   return (
     <main>
@@ -159,60 +164,63 @@ export function NotFoundPage() {
         description="That page doesn't exist. Head back to my linktree."
         keywords="404, Zubariel, not found, error"
       />
-      <section className="page-hero notfound-hero">
-        <p className="kicker">// error 404</p>
-        <h1 className="glitch" data-text="404">
-          404
-        </h1>
-        <p className="page-hero-sub">
-          <code className="notfound-path">{pathname}</code> doesn't exist.
-          Either it moved, or it never did.
-        </p>
-
-        {suggestion && (
-          <p className="notfound-suggest">
-            Did you mean{" "}
-            <SiteLink to={suggestion} className="notfound-suggest-link">
-              {suggestion}
-            </SiteLink>
-            ?
-          </p>
-        )}
-
-        <div className="notfound-actions">
+      <BigHero
+        kicker="// error 404 · page not found"
+        lines={["404.", <span className="pfx-dim">Lost?</span>]}
+        stats={[{ value: QUICK_LINKS.length, label: "ways out" }]}
+        sub={
+          <>
+            <code className="nf-path mono">{pathname}</code> doesn't exist.
+            Either it moved, or it never did.
+          </>
+        }
+      >
+        <div className="nf-actions">
+          {suggestion && (
+            <span className="nf-suggest mono">
+              did you mean <SiteLink to={suggestion}>{suggestion}</SiteLink>?
+            </span>
+          )}
           <SiteLink to="/" className="btn btn-primary">
             <i className="fa-solid fa-arrow-left" /> Go home
           </SiteLink>
         </div>
-      </section>
+      </BigHero>
 
       <section className="section">
         <div className="section-head">
           <div>
             <p className="kicker">// alternatives</p>
-            <h2>You were probably looking for</h2>
+            <h2>Try one of these</h2>
           </div>
           <span className="count">
             {String(QUICK_LINKS.length).padStart(2, "0")} places
           </span>
         </div>
 
-        <div className="grid-links">
+        <div className="idx">
           {QUICK_LINKS.map((l, i) => (
             <SiteLink
               key={l.label}
               to={l.to}
               wiki={l.wiki}
-              className="card rise"
-              style={{ animationDelay: `${0.05 * i}s` }}
+              className="idx-row rise"
+              style={{ animationDelay: `${0.06 * i}s` }}
             >
-              <span className="card-path">
-                ~/{l.label.toLowerCase()}
+              <span className="idx-num mono">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="card-body">
-                <span className="card-desc">{l.desc}</span>
+              <span className="idx-title">
+                <span className="idx-title-a">{l.label}</span>
+                <span className="idx-title-b" aria-hidden="true">
+                  {l.label}
+                </span>
               </span>
-              <i className="fa-solid fa-arrow-right card-arrow" />
+              <span className="idx-desc mono" data-scramble>
+                {l.desc}
+              </span>
+              <i className={`${l.icon} idx-icon`} />
+              <i className="fa-solid fa-arrow-right idx-arrow" />
             </SiteLink>
           ))}
         </div>
