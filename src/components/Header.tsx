@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { LocalTime } from "../lib/fx";
+import { Baubles, SantaHat } from "./Seasons";
 import { IS_WIKI_HOST, WIKI_HOME } from "../pages/wikis/wikiContent";
 
 const NAV: { label: string; to: string; internal: boolean }[] = [
@@ -179,9 +180,11 @@ export function Header() {
           <span className="brand-mark">
             <img src="https://zubs.me/images/1pfp.jpg" alt="" />
           </span>
+          <SantaHat className="hat-brand" />
           <span className="mono">zubariel</span>
         </Link>
 
+        <Baubles />
         <nav className="nav-desktop">
           {NAV.map((n) => {
             const isWikiNav = n.label === "Wiki";
