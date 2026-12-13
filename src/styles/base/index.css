@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@import "./root.css";
+@import "./app.css";
+@import "./nav.css";
+@import "./hero.css";
+@import "./controls.css";
+@import "./sections.css";
+@import "./projects.css";
+@import "./docs.css";
+@import "./code.css";
+@import "./contact.css";
+@import "./anime.css";
+@import "./portfolio.css";
+@import "./not-found.css";
+@import "./wiki.css";
