@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CountUp, HScroll, Lines, Marquee } from "../lib/fx";
 import { Seo } from "../components/Seo";
@@ -44,12 +45,13 @@ const TECH = [
   "Android SDK",
 ];
 
-const TERM = [
-  { cmd: "whoami", out: "zubariel" },
-  { cmd: "pronouns()", out: "he/him" },
-  { cmd: "pwd", out: "/home/zub · nsw, australia" },
-  { cmd: "cat languages.txt", out: "English (and some others)" },
-  { cmd: "ls ~/off-the-clock", out: "seinen anime, souls-likes, The 1975" },
+const FACTS = [
+  { k: "name", v: "Zubariel" },
+  { k: "pronouns", v: "he/him" },
+  { k: "based in", v: "NSW, Australia" },
+  { k: "speaks", v: "English, + a few more" },
+  { k: "off the clock", v: "seinen anime, souls-likes, The 1975" },
+  { k: "status", v: "online, probably working", live: true },
 ];
 
 const STATS = [
@@ -207,44 +209,160 @@ const PROJECTS = [
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Working with Zubariel on Auora was genuinely one of the best dev experiences I've had. He just gets things done, properly. Clean code, fast turnaround, and he actually cares about what he's building",
-    img: "savior-pfp.png" as string | null,
-    alt: "Saviour",
-    name: "Saviour",
-    role: "Developer & Partner at Auora HQ",
-    href: null as string | null,
-  },
-  {
-    quote:
-      "Zubariel takes even a rough idea and runs with it in ways you wouldn't expect. Threw some vague design thoughts his way and he turned them into something that actually looked good and worked. Easy person to work with.",
-    img: null,
-    alt: "Cam Brown",
-    name: "Cam Brown",
-    role: "Designer & Client",
-    href: "https://github.com/cam-br0wn",
-  },
+const TESTIMONIALS: {
+  quote: string;
+  img: string | null;
+  name: string;
+  role: string;
+  href: string | null;
+}[] = [
   {
     quote:
       "Zubariel's one of those devs who just ships. Not just talks about stuff, actually builds it, puts it out there, and moves on to the next thing. The stuff he's made speaks for itself",
-    img: "stargraze-pfp.png",
-    alt: "riv",
+    img: "/images/stargraze-pfp.png",
     name: "riv",
     role: "Developer",
     href: "https://servermaker.xyz/developer",
   },
   {
     quote:
+      "Working with Zubariel on Auora was genuinely one of the best dev experiences I've had. He just gets things done, properly. Clean code, fast turnaround, and he actually cares about what he's building",
+    img: "/images/savior-pfp.png",
+    name: "Saviour",
+    role: "Developer & Partner at Auora HQ",
+    href: null,
+  },
+  {
+    quote:
+      "Zubariel takes even a rough idea and runs with it in ways you wouldn't expect. Threw some vague design thoughts his way and he turned them into something that actually looked good and worked. Easy person to work with.",
+    img: null,
+    name: "Cam Brown",
+    role: "Designer & Client",
+    href: "https://github.com/cam-br0wn",
+  },
+  {
+    quote:
       "Building Statify with Zubariel was pretty smooth honestly. He knows what he wants out of a project and he moves fast. The extension went from a rough idea to something genuinely useful in no time",
     img: null,
-    alt: "Oliver",
     name: "Oliver",
     role: "Developer & Client",
     href: null,
   },
 ];
+
+function Quotes() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const t = TESTIMONIALS[i];
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setTimeout(
+      () => setI((n) => (n + 1) % TESTIMONIALS.length),
+      7000,
+    );
+    return () => window.clearTimeout(id);
+  }, [i, paused]);
+
+  return (
+    <div
+      className={`pfq${paused ? " paused" : ""}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="pfq-stage">
+        <span className="pfq-count mono">
+          {String(i + 1).padStart(2, "0")} /{" "}
+          {String(TESTIMONIALS.length).padStart(2, "0")}
+        </span>
+        <blockquote className="pfq-quote" key={i}>
+          {t.quote.split(" ").map((w, k) => (
+            <span
+              key={k}
+              className="pfq-w"
+              style={{ animationDelay: `${k * 0.018}s` }}
+            >
+              {w}{" "}
+            </span>
+          ))}
+        </blockquote>
+        <div className="pfq-arrows">
+          <button
+            aria-label="Previous"
+            onClick={() =>
+              setI((n) => (n - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+            }
+          >
+            <i className="fa-solid fa-arrow-left" />
+          </button>
+          <button
+            aria-label="Next"
+            onClick={() => setI((n) => (n + 1) % TESTIMONIALS.length)}
+          >
+            <i className="fa-solid fa-arrow-right" />
+          </button>
+        </div>
+      </div>
+
+      <ul className="pfq-people">
+        {TESTIMONIALS.map((p, k) => (
+          <li key={p.name}>
+            <div
+              role="button"
+              tabIndex={0}
+              aria-pressed={k === i}
+              className={`pfq-person${k === i ? " on" : ""}`}
+              onClick={() => setI(k)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setI(k);
+                }
+              }}
+            >
+              <Avatar src={p.img} name={p.name} />
+              <span className="pfq-who">
+                <span className="pfq-name">{p.name}</span>
+                <span className="pfq-role">{p.role}</span>
+              </span>
+              {p.href && (
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pfq-link"
+                  aria-label={`${p.name}'s profile`}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <i className="fa-solid fa-arrow-up-right-from-square" />
+                </a>
+              )}
+              {k === i && <span className="pfq-bar" key={`${i}-bar`} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Avatar({ src, name }: { src: string | null; name: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed)
+    return (
+      <span className="pf-cap-img pf-cap-initials" aria-hidden="true">
+        {initials(name)}
+      </span>
+    );
+  return (
+    <img
+      src={src}
+      alt={name}
+      className="pf-cap-img"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 function initials(name: string) {
   return name
@@ -284,13 +402,21 @@ function Head({
 }
 
 const SOCIALS = [
-  { href: "https://github.zubs.me", icon: "fa-brands fa-github", label: "GitHub" },
+  {
+    href: "https://github.zubs.me",
+    icon: "fa-brands fa-github",
+    label: "GitHub",
+  },
   {
     href: "https://linkedin.zubs.me",
     icon: "fa-brands fa-linkedin-in",
     label: "LinkedIn",
   },
-  { href: "https://discord.zubs.me", icon: "fa-brands fa-discord", label: "Discord" },
+  {
+    href: "https://discord.zubs.me",
+    icon: "fa-brands fa-discord",
+    label: "Discord",
+  },
 ];
 
 export function PortfolioPage() {
@@ -392,25 +518,23 @@ export function PortfolioPage() {
       <section id="about" className="section pfx-split">
         <div className="pfx-split-l">
           <Head n="01" kicker="who I am" title="About Me" />
-          <div className="pf-term rise">
-            <div className="pf-term-bar">
-              <span className="pf-term-dot" />
-              <span className="pf-term-dot" />
-              <span className="pf-term-dot" />
-              <span className="pf-term-title">zub@zubs ~ —zsh</span>
-            </div>
-            <div className="pf-term-body">
-              {TERM.map((t) => (
-                <p key={t.cmd} className="pf-term-line">
-                  <b>{t.cmd}</b> → {t.out}
-                </p>
-              ))}
-              <p className="pf-term-line">
-                <b>status()</b> → online, probably working
-                <span className="pf-term-cursor">▊</span>
-              </p>
-            </div>
-          </div>
+          <dl className="pfx-facts">
+            {FACTS.map((f, i) => (
+              <div
+                key={f.k}
+                className="pfx-fact rise"
+                style={{ animationDelay: `${i * 0.06}s` }}
+              >
+                <dt className="mono">
+                  <span>{String(i + 1).padStart(2, "0")}</span> {f.k}
+                </dt>
+                <dd>
+                  {f.live && <span className="pfx-fact-live" />}
+                  {f.v}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <div className="pfx-split-r">
@@ -581,50 +705,8 @@ export function PortfolioPage() {
           title="What Others Say"
           aside={String(TESTIMONIALS.length).padStart(2, "0")}
         />
-        <div className="pfx-quotes">
-          {TESTIMONIALS.map((t, i) => (
-            <figure
-              key={t.name}
-              className="pfx-quote rise"
-              style={{ animationDelay: `${i * 0.08}s` }}
-            >
-              <span className="pfx-quote-mark" aria-hidden="true">
-                “
-              </span>
-              <blockquote>{t.quote}</blockquote>
-              <figcaption className="pf-cap">
-                {t.img ? (
-                  <img
-                    src={`${IMG}/${t.img}`}
-                    alt={t.alt}
-                    className="pf-cap-img"
-                  />
-                ) : (
-                  <span
-                    className="pf-cap-img pf-cap-initials"
-                    aria-hidden="true"
-                  >
-                    {initials(t.name)}
-                  </span>
-                )}
-                <div>
-                  {t.href ? (
-                    <a
-                      href={t.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="pf-cap-name"
-                    >
-                      {t.name}
-                    </a>
-                  ) : (
-                    <p className="pf-cap-name">{t.name}</p>
-                  )}
-                  <p className="pf-cap-role">{t.role}</p>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="rise">
+          <Quotes />
         </div>
       </section>
 
@@ -633,7 +715,9 @@ export function PortfolioPage() {
           <span className="pfx-n">05</span> // what's next
         </p>
         <h2 className="pfx-end-title">
-          <Lines lines={["Got something", <span className="pfx-dim">in mind?</span>]} />
+          <Lines
+            lines={["Got something", <span className="pfx-dim">in mind?</span>]}
+          />
         </h2>
         <Link to="/contact" className="pfx-end-btn fx-magnet" data-cursor="big">
           <span>Let's talk</span>
