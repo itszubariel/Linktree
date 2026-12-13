@@ -1,0 +1,446 @@
+.wx {
+  display: contents;
+}
+.wx > * {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+}
+.wx-tint {
+  background: var(--th-tint);
+  mix-blend-mode: multiply;
+}
+.wx-lift {
+  background: var(--th-lift);
+  mix-blend-mode: screen;
+}
+.wx > .wx-back {
+  z-index: -1;
+}
+.wx-back > * {
+  position: fixed;
+  pointer-events: none;
+}
+html.season-winter {
+  --th-tint: linear-gradient(180deg, #cfe6ff 0%, #dcedff 55%, #c4dcff 100%);
+  --th-lift:
+    radial-gradient(70% 55% at 50% -10%, #12305e 0%, transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, #0c2148 0%, transparent 70%),
+    #060f22;
+}
+html:not(.season-winter) .wx-frost {
+  display: none;
+}
+.wx-frost {
+  background:
+    radial-gradient(38% 30% at 0% 0%, rgba(220, 238, 255, 0.16), transparent 70%),
+    radial-gradient(38% 30% at 100% 0%, rgba(220, 238, 255, 0.16), transparent 70%),
+    radial-gradient(40% 32% at 0% 100%, rgba(220, 238, 255, 0.13), transparent 70%),
+    radial-gradient(40% 32% at 100% 100%, rgba(220, 238, 255, 0.13), transparent 70%);
+  box-shadow: inset 0 0 120px rgba(190, 225, 255, 0.12);
+}
+.wx-snow {
+  width: 100%;
+  height: 100%;
+}
+.wx-lights {
+  inset: 0 0 auto 0 !important;
+  display: flex;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 1rem;
+  background:
+    radial-gradient(60% 18px at 50% 0, transparent 92%, rgba(255, 255, 255, 0.35) 94%, transparent 100%)
+      0 -6px / 70px 26px repeat-x;
+}
+.wx-lights span {
+  position: relative;
+  top: 8px;
+  width: 8px;
+  height: 13px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: #8fd0ff;
+  box-shadow: 0 0 10px 2px rgba(143, 208, 255, 0.85);
+  animation: wx-twinkle 2.4s ease-in-out infinite;
+}
+.wx-lights span::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #9bb3d1;
+}
+.wx-lights span:nth-child(3n + 2) {
+  top: 12px;
+  background: #fff;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.85);
+}
+.wx-lights span:nth-child(3n + 3) {
+  top: 9px;
+  background: #4f9dff;
+  box-shadow: 0 0 12px 3px rgba(79, 157, 255, 0.8);
+}
+@keyframes wx-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+    box-shadow: none;
+  }
+}
+@media (max-width: 700px) {
+  .wx-lights span:nth-child(n + 15) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-lights span {
+    animation: none;
+  }
+}
+
+html.season-winter ::selection {
+  background: #bfe2ff;
+  color: #04102a;
+}
+html.season-winter .hx-name .fx-char,
+html.season-winter .ft-giant {
+  text-shadow: 0 0 40px rgba(200, 230, 255, 0.28);
+}
+html.season-winter .fx-cursor .fx-ball {
+  box-shadow: 0 0 14px 2px rgba(190, 228, 255, 0.7);
+}
+
+.santa-hat {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  animation: hat-drop 0.9s var(--ease-spring) 0.4s both;
+}
+@keyframes hat-drop {
+  from {
+    opacity: 0;
+    translate: 0 -60%;
+  }
+}
+.brand {
+  position: relative;
+}
+.hat-brand {
+  left: -9px;
+  top: -13px;
+  width: 30px;
+  rotate: -22deg;
+}
+.hx-name {
+  position: relative;
+}
+.hat-name {
+  left: -0.07em;
+  top: -0.16em;
+  width: 0.62em;
+  rotate: -16deg;
+  animation-delay: 1s;
+}
+.pf-ring-wrap {
+  position: relative;
+}
+.hat-ring {
+  left: 2%;
+  top: -14%;
+  width: 46%;
+  rotate: -24deg;
+}
+
+.wx-baubles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0;
+  pointer-events: none;
+}
+.wx-bauble {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: var(--len, 20px);
+  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15));
+  transform-origin: top center;
+  animation: bauble-swing 3.4s ease-in-out infinite alternate;
+}
+.wx-bauble i {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: var(--size, 15px);
+  height: var(--size, 15px);
+  translate: -50% 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0 12%, #9fd3ff 30%, #2f6fd6 75%, #173a80 100%);
+  box-shadow:
+    0 0 12px rgba(120, 190, 255, 0.55),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.3);
+}
+.wx-bauble i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 6px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: #c9d6e6;
+}
+.wx-bauble.b0 {
+  left: 14%;
+  --len: 16px;
+  animation-delay: -0.4s;
+}
+.wx-bauble.b1 {
+  left: 31%;
+  --len: 30px;
+  --size: 12px;
+  animation-delay: -1.6s;
+}
+.wx-bauble.b1 i {
+  background: radial-gradient(circle at 32% 28%, #fff 0 14%, #e8f3ff 40%, #9db7d8 100%);
+}
+.wx-bauble.b2 {
+  left: 50%;
+  --len: 12px;
+  --size: 18px;
+  animation-delay: -0.9s;
+}
+.wx-bauble.b3 {
+  left: 68%;
+  --len: 26px;
+  --size: 13px;
+  animation-delay: -2.2s;
+}
+.wx-bauble.b3 i {
+  background: radial-gradient(circle at 32% 28%, #fff 0 14%, #e8f3ff 40%, #9db7d8 100%);
+}
+.wx-bauble.b4 {
+  left: 86%;
+  --len: 20px;
+  animation-delay: -1.2s;
+}
+@keyframes bauble-swing {
+  from {
+    rotate: -7deg;
+  }
+  to {
+    rotate: 7deg;
+  }
+}
+@media (max-width: 700px) {
+  .wx-bauble.b1,
+  .wx-bauble.b3 {
+    display: none;
+  }
+}
+
+html.season-main.season-winter .header .nav-wrap {
+  position: relative;
+  border-color: rgba(200, 230, 255, 0.22);
+  box-shadow:
+    inset 0 0 22px rgba(190, 225, 255, 0.1),
+    0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+html.season-main.season-winter .header .nav-wrap::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -6px;
+  height: 12px;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 9px 10px, #fff 8px, transparent 8.5px) 0 0 / 23px 12px repeat-x,
+    radial-gradient(circle at 5px 12px, #eaf4ff 6px, transparent 6.5px) 11px 2px / 17px 12px repeat-x;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+html.season-main.season-winter :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell, .hx-status, .wk-icon)::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -1px;
+  height: 11px;
+  z-index: 3;
+  border-radius: 0 0 10px 10px;
+  background:
+    radial-gradient(circle at 50% 0, #f4faff 6px, transparent 6.5px) 0 2px / 15px 10px repeat-x,
+    radial-gradient(circle at 50% 0, #ffffff 4px, transparent 4.5px) 7px 1px / 11px 8px repeat-x,
+    linear-gradient(#ffffff, #ffffff) 0 0 / 100% 3px no-repeat;
+  opacity: 0.92;
+  pointer-events: none;
+}
+html.season-main.season-winter .hx-status::after,
+html.season-main.season-winter .wk-icon::after {
+  left: 6px;
+  right: 6px;
+  height: 7px;
+  background:
+    radial-gradient(circle at 50% 0, #fff 4px, transparent 4.5px) 0 1px / 9px 6px repeat-x,
+    linear-gradient(#fff, #fff) 0 0 / 100% 2px no-repeat;
+}
+html.season-main.season-winter :is(.sn-card, .hx-status, .pfx-band-cell, .pfx-build-cell, .wk-icon) {
+  position: relative;
+}
+
+html.season-main.season-winter :is(.hx-bottom, .bh-foot) {
+  position: relative;
+}
+html.season-main.season-winter :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-winter .footer.ft::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  z-index: 1;
+  background:
+    linear-gradient(rgba(232, 244, 255, 0.95), rgba(232, 244, 255, 0.95)) 0 0 / 100% 2px no-repeat,
+    conic-gradient(from -24deg at 50% 100%, rgba(228, 242, 255, 0.9) 0 48deg, transparent 0) 0 0 / 12px 12px repeat-x,
+    conic-gradient(from -15deg at 50% 100%, rgba(210, 232, 255, 0.7) 0 30deg, transparent 0) 5px 0 / 23px 24px repeat-x,
+    conic-gradient(from -11deg at 50% 100%, rgba(240, 248, 255, 0.55) 0 22deg, transparent 0) 16px 0 / 37px 19px repeat-x;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: none;
+}
+html.season-main.season-winter .footer.ft {
+  position: relative;
+}
+
+html.season-main.season-winter .ft-giant span {
+  position: relative;
+}
+html.season-main.season-winter .ft-giant span::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -0.045em;
+  height: 0.1em;
+  border-radius: 0.04em;
+  background:
+    radial-gradient(ellipse 0.06em 0.045em at 50% 100%, #ffffff 98%, transparent 100%) 0 0.01em / 0.11em 0.055em repeat-x,
+    radial-gradient(ellipse 0.05em 0.04em at 50% 100%, #eef6ff 98%, transparent 100%) 0.05em 0 / 0.13em 0.06em repeat-x,
+    linear-gradient(#fff, #fff) 0 0.055em / 100% 0.045em no-repeat;
+  filter: drop-shadow(0 0.01em 0.01em rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
+.ft-season {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.68rem;
+  color: var(--txt-3);
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+.ft-season:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.ft-season.on {
+  color: #fff;
+}
+.ft-season i {
+  transition: rotate 0.6s var(--ease-out);
+}
+.ft-season:hover i {
+  rotate: 180deg;
+}
+.ft-xmas dd {
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-bauble,
+  .santa-hat {
+    animation: none;
+  }
+}
+.ft-bottom-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+html.season-main.season-winter .ft-giant span[data-c="A"]::before {
+  left: 33%;
+  right: 33%;
+  top: -0.06em;
+}
+.ft-theme {
+  position: relative;
+}
+.ft-theme-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 9rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.9rem;
+  background: #0b0b0b;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.8);
+  animation: ft-menu-in 0.25s var(--ease-out);
+}
+@keyframes ft-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.ft-theme-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: none;
+  font: inherit;
+  font-size: 0.7rem;
+  color: var(--txt-2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.ft-theme-menu button:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.ft-theme-menu button.on {
+  background: #fff;
+  color: #000;
+}
