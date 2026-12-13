@@ -1,0 +1,482 @@
+.mom {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 4rem 1.5rem;
+  font-family: "JetBrains Mono", monospace;
+}
+.mom-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, #1c1c1c, #070707 70%),
+    #070707;
+}
+.mom-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size:
+    100% 46px,
+    120px 92px,
+    120px 92px;
+  background-position:
+    0 0,
+    0 0,
+    60px 46px;
+}
+.mom-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.mom-rain i {
+  position: absolute;
+  top: -120px;
+  width: 1px;
+  background: linear-gradient(transparent, #fff);
+  rotate: 12deg;
+  animation: rain linear infinite;
+  will-change: transform;
+}
+@keyframes rain {
+  to {
+    transform: translate3d(-24vh, 125vh, 0);
+  }
+}
+
+.mom-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+.mom-pin {
+  position: relative;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  margin-bottom: -2.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #777 60%, #222);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+}
+.mom-poster {
+  position: relative;
+  width: min(23rem, 88vw);
+  padding: 2.25rem 2rem 0;
+  color: #141414;
+  text-align: center;
+  background-color: #e9e8e3;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.06) 1px, transparent 0),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 40%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.08), transparent 30%);
+  background-size:
+    18px 18px,
+    100% 100%,
+    100% 100%;
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.75),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+  transform-origin: 50% 0;
+  animation:
+    poster-drop 1.6s var(--ease-out) both,
+    poster-sway 6s ease-in-out 1.6s infinite;
+}
+.mom-poster:hover {
+  animation-play-state: running, paused;
+}
+@keyframes poster-drop {
+  0% {
+    transform: translateY(-120vh) rotate(-25deg);
+  }
+  45% {
+    transform: translateY(0) rotate(9deg);
+  }
+  65% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(2.5deg);
+  }
+  100% {
+    transform: rotate(-1.2deg);
+  }
+}
+@keyframes poster-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+.mom-tape {
+  position: absolute;
+  top: -0.7rem;
+  width: 5.5rem;
+  height: 1.5rem;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(1px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.mom-tape-l {
+  left: -1rem;
+  rotate: -28deg;
+}
+.mom-tape-r {
+  right: -1rem;
+  rotate: 24deg;
+}
+.mom-missing {
+  margin: 0 0 1.25rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2.6rem, 11vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  border-block: 4px solid #141414;
+  padding: 0.35rem 0;
+}
+.mom-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 4px solid #141414;
+  background: #222;
+}
+.mom-static {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.35s steps(3) infinite;
+}
+.mom-photo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.12), transparent);
+  animation: scan 2.4s linear infinite;
+}
+@keyframes scan {
+  from {
+    top: -30%;
+  }
+  to {
+    top: 100%;
+  }
+}
+.mom-q {
+  position: relative;
+  z-index: 1;
+  font-family: "Unbounded", sans-serif;
+  font-size: 7rem;
+  font-weight: 900;
+  color: #f3f3f3;
+  text-shadow:
+    3px 0 rgba(255, 255, 255, 0.35),
+    -3px 0 rgba(0, 0, 0, 0.6);
+  animation: q-flicker 4s steps(1) infinite;
+}
+@keyframes q-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    translate: 0;
+  }
+  42% {
+    opacity: 0.3;
+    translate: 4px 0;
+  }
+  43% {
+    opacity: 1;
+    translate: 0;
+  }
+  77% {
+    opacity: 0.6;
+    translate: -3px 1px;
+  }
+  78% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+.mom-photo-cap {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.mom-name {
+  margin: 1.25rem 0 0.75rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mom-details {
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  text-align: left;
+}
+.mom-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
+  padding: 0.25rem 0;
+}
+.mom-details dt {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.mom-details dd {
+  margin: 0;
+  color: #444;
+}
+.mom-plea {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.mom-stamp {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  z-index: 4;
+  padding: 0.5rem 1rem;
+  border: 4px solid #111;
+  border-radius: 6px;
+  color: #111;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  translate: -50% -50%;
+  rotate: -14deg;
+  animation: stamp 0.45s cubic-bezier(0.2, 2.2, 0.4, 1) 2.1s forwards;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    scale: 3;
+  }
+  100% {
+    opacity: 0.88;
+    scale: 1;
+  }
+}
+.mom-tabs {
+  display: flex;
+  margin: 0 -2rem;
+  border-top: 2px dashed rgba(0, 0, 0, 0.35);
+}
+.mom-tab {
+  flex: 1;
+  height: 6.5rem;
+  padding: 0;
+  border: none;
+  border-right: 1px dashed rgba(0, 0, 0, 0.3);
+  background: inherit;
+  color: #141414;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  transition: transform 0.25s var(--ease-out);
+}
+.mom-tab:last-child {
+  border-right: none;
+}
+.mom-tab span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.mom-tab:hover:not(.torn) {
+  transform: rotate(var(--r));
+}
+.mom-tab.torn {
+  cursor: default;
+  animation: tab-fall 1.1s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+@keyframes tab-fall {
+  0% {
+    transform: rotate(var(--r));
+  }
+  100% {
+    transform: translateY(80vh) rotate(calc(var(--r) * 6));
+    opacity: 0;
+  }
+}
+.mom-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.mom-light {
+  --lx: 50vw;
+  --ly: 40vh;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 240px at var(--lx) var(--ly),
+    transparent 0,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  animation: flicker 7s steps(1) infinite;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 0.6;
+  }
+  32% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.4;
+  }
+  34% {
+    opacity: 1;
+  }
+  71% {
+    opacity: 0.75;
+  }
+  72% {
+    opacity: 1;
+  }
+}
+@media (pointer: coarse) {
+  .mom-light {
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      transparent 20%,
+      rgba(0, 0, 0, 0.75) 90%
+    );
+  }
+}
+
+.mom-music {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.mom-music:hover {
+  color: #fff;
+  border-color: #fff;
+}
+.mom-disc {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 2px, #111 3px 5px, transparent 6px),
+    repeating-radial-gradient(circle, #222 0 1px, #111 1px 3px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.mom-music.on .mom-disc {
+  animation: spin 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mom-rain {
+    display: none;
+  }
+}
+.mom-missing {
+  font-size: clamp(2rem, 9vw, 2.9rem);
+  letter-spacing: 0.02em;
+}
+.mom-photo {
+  width: 72%;
+  margin: 0 auto;
+}
+.mom-q {
+  font-size: 5.5rem;
+}
+.mom-name {
+  margin-top: 1rem;
+  font-size: 2.1rem;
+}
+.mom-plea {
+  margin-bottom: 4.75rem;
+}
+.mom-stamp {
+  top: auto;
+  bottom: 7.4rem;
+  translate: -50% 0;
+  rotate: -9deg;
+}
+.mom-tab {
+  height: 5.5rem;
+}
+.mom-plea {
+  margin-bottom: 5.5rem;
+}
+.mom-stamp {
+  bottom: 6.9rem;
+}
+@media (max-width: 600px) {
+  .mom-music {
+    top: 1rem;
+    bottom: auto;
+  }
+}
