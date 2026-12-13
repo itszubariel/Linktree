@@ -1,0 +1,40 @@
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+.notfound-hero h1 {
+  font-size: clamp(6rem, 18vw, 14rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin: 2rem 0 0;
+}
+.notfound-path {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85em;
+  color: var(--txt);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  word-break: break-all;
+}
+.notfound-suggest {
+  margin: 1rem 0 0;
+  color: var(--txt-2);
+  font-size: 0.95rem;
+}
+.notfound-suggest-link {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--txt);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+.notfound-suggest-link:hover {
+  text-decoration-color: var(--txt);
+}
