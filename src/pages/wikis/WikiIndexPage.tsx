@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Seo } from "../../components/Seo";
-import { BigHero } from "../../components/BigHero";
+import { Seo } from "../../components/layout/Seo";
+import { BigHero } from "../../components/shared/BigHero";
 import { getWiki, getWikis, wikiHref } from "./wikiContent";
 
 const CATEGORIES: { key: string; label: string }[] = [
