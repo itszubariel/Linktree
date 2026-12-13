@@ -8,7 +8,6 @@ const CONFIG: MediaConfig = {
   countField: "episodes",
   unit: "eps",
   unitLong: "Episodes",
-  ghost: "アニメ",
   statusLabels: {
     watching: "Watching",
     completed: "Completed",
