@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { themeDef, useSeason } from "../lib/season";
+import { SantaHat } from "../components/Seasons";
 import { CountUp, HScroll, Lines, Marquee } from "../lib/fx";
 import { Seo } from "../components/Seo";
 
@@ -420,6 +422,7 @@ const SOCIALS = [
 ];
 
 export function PortfolioPage() {
+  const season = useSeason();
   const half = Math.ceil(TECH.length / 2);
 
   return (
@@ -434,7 +437,10 @@ export function PortfolioPage() {
       <section id="home" className="pfx-hero">
         <div className="pfx-meta rise">
           <span className="pfx-hello mono">
-            <span className="pulse-dot" /> Hello, I'm Zubariel.
+            <span className="pulse-dot" />{" "}
+            {season
+              ? `${themeDef(season)!.hello()} Zubariel.`
+              : "Hello, I'm Zubariel."}
           </span>
           <span className="mono pfx-meta-r">portfolio — 2026</span>
         </div>
@@ -456,6 +462,7 @@ export function PortfolioPage() {
 
           <div className="pfx-avatar rise" style={{ animationDelay: "0.35s" }}>
             <div className="pf-ring-wrap" data-tilt>
+              <SantaHat className="hat-ring" />
               <span className="pf-ring-spin" aria-hidden="true" />
               <img src={`${IMG}/1pfp.jpg`} alt="Zubariel's Profile" />
             </div>
