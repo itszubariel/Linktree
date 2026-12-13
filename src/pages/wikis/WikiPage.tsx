@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Seo } from "../../components/Seo";
+import { Seo } from "../../components/layout/Seo";
 import { WikiMarkdown } from "./WikiMarkdown";
 import { WikiShell } from "./WikiShell";
 import {
