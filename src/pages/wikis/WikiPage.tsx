@@ -1,10 +1,62 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Seo } from "../../components/Seo";
 import { WikiMarkdown } from "./WikiMarkdown";
 import { WikiShell } from "./WikiShell";
-import { WIKI_HOME, getPage, getWiki, getWikis, wikiHref } from "./wikiContent";
+import {
+  WIKI_HOME,
+  getPage,
+  getWiki,
+  getWikis,
+  pageSections,
+  wikiHref,
+} from "./wikiContent";
 import { NotFoundPage } from "../NotFoundPage";
+
+function OnThisPage({ wiki, page }: { wiki: string; page: string }) {
+  const sections = pageSections(wiki, page).filter((s) => s.level <= 2);
+  const [active, setActive] = useState<string | null>(sections[0]?.id ?? null);
+
+  useEffect(() => {
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.3;
+      let current = sections[0]?.id ?? null;
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (el && el.getBoundingClientRect().top <= line) current = sec.id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(pick);
+    };
+    pick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [wiki, page]);
+
+  if (sections.length < 2) return null;
+  return (
+    <aside className="wa-toc">
+      <span className="mono wa-toc-kick">on this page</span>
+      <ol>
+        {sections.map((s, i) => (
+          <li key={s.id} className={active === s.id ? "on" : ""}>
+            <a href={`#${s.id}`}>
+              <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
 
 export function WikiPage() {
   const { wiki: wikiSlug, page: pageSlug } = useParams<{
@@ -26,6 +78,8 @@ export function WikiPage() {
   }
 
   const isMain = page.slug === "main";
+  const words = page.body.split(/\s+/).length;
+  const minutes = Math.max(1, Math.round(words / 220));
   const title = isMain ? wiki.meta.title : page.title;
 
   const navOrder = wiki.main ? [wiki.main, ...wiki.pages] : wiki.pages;
@@ -73,59 +127,63 @@ export function WikiPage() {
         keywords={isMain ? wiki.meta.title : page.tags.join(", ")}
       />
 
-      <article className="wiki-article">
-        <header className="wiki-article-head">
-          <div className="wiki-article-tags">
-            {isMain ? (
-              <span
-                className="wiki-article-wiki"
-                style={{ color: wiki.meta.accent }}
-              >
-                <i className={wiki.meta.icon} /> {wiki.meta.tagline}
+      <div className="wa">
+        <article className="wiki-article" key={page.slug}>
+          <header className="wiki-article-head wa-head">
+            <div className="wa-meta mono">
+              <span className="wa-wiki">
+                <i className={isMain ? wiki.meta.icon : "fa-solid fa-book"} />{" "}
+                {isMain ? wiki.meta.tagline : wiki.meta.title}
               </span>
-            ) : (
-              <span
-                className="wiki-article-wiki"
-                style={{ color: wiki.meta.accent }}
-              >
-                <i className="fa-solid fa-book" /> {wiki.meta.title}
-              </span>
-            )}
-            {!isMain &&
-              page.tags.map((t) => (
-                <span key={t} className="wiki-article-tag">
-                  #{t}
+              {internal && (
+                <span>
+                  page {String(navIdx + 1).padStart(2, "0")} /{" "}
+                  {String(navOrder.length).padStart(2, "0")}
                 </span>
-              ))}
-          </div>
-          <h1>{title}</h1>
-        </header>
-
-        <WikiMarkdown wiki={wiki.meta.slug} body={page.body} />
-
-        {(prevLink || nextLink) && (
-          <footer className="wiki-article-foot">
-            <nav className="wiki-page-nav" aria-label="Page navigation">
-              {prevLink && (
-                <Link to={prevLink.to} className="wiki-page-link prev">
-                  <span className="wiki-page-kicker">
-                    <i className="fa-solid fa-arrow-left" /> previous
-                  </span>
-                  <span className="wiki-page-title">{prevLink.title}</span>
-                </Link>
               )}
-              {nextLink && (
-                <Link to={nextLink.to} className="wiki-page-link next">
-                  <span className="wiki-page-kicker">
-                    next <i className="fa-solid fa-arrow-right" />
+              <span>~{minutes} min read</span>
+            </div>
+            <h1 className="wa-title">
+              <span>{title}</span>
+            </h1>
+            {!isMain && page.tags.length > 0 && (
+              <div className="wa-tags">
+                {page.tags.map((t) => (
+                  <span key={t} className="wiki-article-tag">
+                    #{t}
                   </span>
-                  <span className="wiki-page-title">{nextLink.title}</span>
-                </Link>
-              )}
-            </nav>
-          </footer>
-        )}
-      </article>
+                ))}
+              </div>
+            )}
+          </header>
+
+          <WikiMarkdown wiki={wiki.meta.slug} body={page.body} />
+
+          {(prevLink || nextLink) && (
+            <footer className="wiki-article-foot">
+              <nav className="wiki-page-nav" aria-label="Page navigation">
+                {prevLink && (
+                  <Link to={prevLink.to} className="wiki-page-link prev">
+                    <span className="wiki-page-kicker">
+                      <i className="fa-solid fa-arrow-left" /> previous
+                    </span>
+                    <span className="wiki-page-title">{prevLink.title}</span>
+                  </Link>
+                )}
+                {nextLink && (
+                  <Link to={nextLink.to} className="wiki-page-link next">
+                    <span className="wiki-page-kicker">
+                      next <i className="fa-solid fa-arrow-right" />
+                    </span>
+                    <span className="wiki-page-title">{nextLink.title}</span>
+                  </Link>
+                )}
+              </nav>
+            </footer>
+          )}
+        </article>
+        <OnThisPage wiki={wiki.meta.slug} page={page.slug} />
+      </div>
     </WikiShell>
   );
 }
