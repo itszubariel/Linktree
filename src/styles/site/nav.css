@@ -1,0 +1,74 @@
+.nav-wrap {
+  background: rgba(8, 8, 8, 0.55);
+  transition: border-color 0.3s ease;
+}
+.nav-wrap:hover {
+  border-color: var(--line-2);
+}
+.brand-mark {
+  transition:
+    border-color 0.2s ease,
+    rotate 0.5s var(--ease-spring);
+}
+.brand:hover .brand-mark {
+  border-color: #fff;
+  rotate: -12deg;
+}
+.nav-desktop a {
+  position: relative;
+}
+.nav-desktop a.active {
+  background: transparent;
+  color: var(--txt);
+}
+.nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  translate: -50% 0;
+  scale: 0;
+  transition: scale 0.3s var(--ease-spring);
+}
+.nav-desktop a.active::after {
+  scale: 1;
+}
+
+.btn,
+.nav-cta,
+.social-tile,
+.pf-social,
+.fx-magnet {
+  transition:
+    translate 0.4s var(--ease-out),
+    transform 0.12s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+.btn-primary:hover,
+.nav-cta:hover {
+  box-shadow: 0 0 40px -8px rgba(255, 255, 255, 0.6) !important;
+}
+.btn-ghost {
+  background-image: linear-gradient(#fff, #fff);
+  background-repeat: no-repeat;
+  background-size: 100% 0%;
+  background-position: 50% 100%;
+  transition:
+    translate 0.4s var(--ease-out),
+    background-size 0.4s var(--ease-out),
+    color 0.25s ease,
+    border-color 0.2s ease !important;
+}
+.btn-ghost:hover {
+  background-color: #000;
+  background-image: none;
+  color: #fff;
+  border-color: #fff;
+}
