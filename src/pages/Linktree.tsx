@@ -1,6 +1,6 @@
-import { Hero } from "../components/Hero";
-import { LinkGrid } from "../components/LinkGrid";
-import { Seo } from "../components/Seo";
+import { Hero } from "../components/home/Hero";
+import { LinkGrid } from "../components/home/LinkGrid";
+import { Seo } from "../components/layout/Seo";
 
 export function Linktree() {
   return (
