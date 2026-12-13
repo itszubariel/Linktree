@@ -1,0 +1,236 @@
+html.season-halloween {
+  --th-tint: linear-gradient(180deg, #ffd9b0 0%, #ffe6cc 50%, #ecd2ff 100%);
+  --th-lift:
+    radial-gradient(60% 50% at 85% 0%, #3b1157 0%, transparent 70%),
+    radial-gradient(70% 40% at 10% 110%, #3a1503 0%, transparent 70%), #10061a;
+}
+html.season-halloween ::selection {
+  background: #ff8a2b;
+  color: #10061a;
+}
+.wx-moon {
+  top: 92px;
+  right: 7%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 30% 35%,
+      rgba(0, 0, 0, 0.12) 0 9%,
+      transparent 10%
+    ),
+    radial-gradient(
+      circle at 62% 58%,
+      rgba(0, 0, 0, 0.1) 0 13%,
+      transparent 14%
+    ),
+    radial-gradient(
+      circle at 45% 75%,
+      rgba(0, 0, 0, 0.08) 0 6%,
+      transparent 7%
+    ),
+    radial-gradient(circle at 38% 35%, #fff8e6, #ffe2a8 60%, #f1b768);
+  box-shadow:
+    0 0 60px 20px rgba(255, 190, 110, 0.25),
+    0 0 160px 60px rgba(255, 150, 60, 0.12);
+  animation: float-y 9s ease-in-out infinite;
+}
+.wx-fog {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45vh;
+  overflow: hidden;
+}
+.wx-fog i {
+  position: absolute;
+  bottom: -10%;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background:
+    radial-gradient(
+      30% 45% at 15% 80%,
+      rgba(220, 200, 255, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      25% 40% at 40% 90%,
+      rgba(255, 220, 190, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 50% at 65% 85%,
+      rgba(220, 200, 255, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      28% 40% at 90% 90%,
+      rgba(255, 220, 190, 0.12),
+      transparent 70%
+    );
+  animation: fog-drift 38s linear infinite;
+}
+.wx-fog i + i {
+  bottom: -25%;
+  opacity: 0.8;
+  animation-duration: 55s;
+  animation-direction: reverse;
+}
+@keyframes fog-drift {
+  to {
+    translate: 50% 0;
+  }
+}
+html.season-halloween .wx-lights span {
+  background: #ff8a2b;
+  box-shadow: 0 0 12px 3px rgba(255, 138, 43, 0.85);
+}
+html.season-halloween .wx-lights span:nth-child(3n + 2) {
+  background: #b06bff;
+  box-shadow: 0 0 12px 3px rgba(176, 107, 255, 0.85);
+}
+html.season-halloween .wx-lights span:nth-child(3n + 3) {
+  background: #8dff6b;
+  box-shadow: 0 0 12px 3px rgba(141, 255, 107, 0.7);
+}
+html.season-halloween .wx-lights span {
+  animation-name: th-flicker;
+}
+@keyframes th-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.15;
+  }
+  43% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0.2;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+html.season-main.season-halloween .header .nav-wrap::before {
+  content: "🕸";
+  position: absolute;
+  left: -14px;
+  top: -16px;
+  z-index: 2;
+  font-size: 40px;
+  opacity: 0.6;
+  filter: grayscale(1) brightness(1.8);
+  pointer-events: none;
+}
+html.season-main.season-halloween .header .nav-wrap::after {
+  content: "🕸";
+  position: absolute;
+  right: -12px;
+  bottom: -18px;
+  z-index: 2;
+  font-size: 34px;
+  opacity: 0.5;
+  rotate: 180deg;
+  filter: grayscale(1) brightness(1.8);
+  pointer-events: none;
+}
+html.season-main.season-halloween
+  :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell)::after {
+  content: "🕸";
+  top: -2px;
+  right: -2px;
+  font-size: 34px;
+  opacity: 0.45;
+  filter: grayscale(1) brightness(1.9);
+}
+html.season-main.season-halloween
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfq-stage,
+    .pfx-band-cell
+  ):nth-child(even)::after {
+  right: auto;
+  left: -2px;
+  rotate: -90deg;
+}
+html.season-main.season-halloween .hx-status::after {
+  content: "🎃";
+  right: -14px;
+  top: -14px;
+  font-size: 22px;
+  animation: float-y 3s ease-in-out infinite;
+}
+html.season-main.season-halloween .wk-icon::after {
+  content: "🦇";
+  right: -12px;
+  top: -10px;
+  font-size: 16px;
+}
+html.season-main.season-halloween :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-halloween .footer.ft::before {
+  height: 30px;
+  background:
+    linear-gradient(#ff8a2b, #ff8a2b) 0 0 / 100% 3px no-repeat,
+    radial-gradient(circle at 50% 100%, #ff8a2b 3.5px, transparent 4px) 13px 0 /
+      37px 20px repeat-x,
+    linear-gradient(90deg, #ff8a2b 0 5px, transparent 5px) 15px 0 / 37px 17px
+      repeat-x,
+    radial-gradient(circle at 50% 100%, #b06bff 3px, transparent 3.5px) 3px 0 /
+      53px 27px repeat-x,
+    linear-gradient(90deg, #b06bff 0 4px, transparent 4px) 5px 0 / 53px 24px
+      repeat-x,
+    radial-gradient(circle at 50% 100%, #ff8a2b 2.5px, transparent 3px) 28px 0 /
+      29px 11px repeat-x,
+    linear-gradient(90deg, #ff8a2b 0 3px, transparent 3px) 30px 0 / 29px 9px
+      repeat-x;
+  filter: drop-shadow(0 0 6px rgba(255, 138, 43, 0.5));
+}
+html.season-halloween .ft-giant span {
+  background-image: linear-gradient(
+    180deg,
+    #ffb347 0%,
+    #ff6a1a 50%,
+    rgba(120, 40, 160, 0.2) 100%
+  );
+  animation: letter-flicker 5s steps(1) infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+@keyframes letter-flicker {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(255, 120, 30, 0.45));
+  }
+  47% {
+    filter: brightness(0.5);
+  }
+  49% {
+    filter: drop-shadow(0 0 18px rgba(255, 120, 30, 0.45));
+  }
+  83% {
+    filter: brightness(0.6);
+  }
+  84% {
+    filter: drop-shadow(0 0 18px rgba(255, 120, 30, 0.45));
+  }
+}
+html.season-halloween .hx-name .fx-char {
+  text-shadow:
+    0 0 30px rgba(255, 130, 40, 0.45),
+    0 0 80px rgba(176, 107, 255, 0.25);
+}
+html.season-halloween .fx-cursor .fx-ball {
+  box-shadow: 0 0 16px 4px rgba(255, 138, 43, 0.7);
+}
