@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { themeDef, useSeason } from "../lib/season";
+import { SantaHat } from "./Seasons";
 import { LocalTime, Marquee, SpinBadge, SplitText } from "../lib/fx";
 
 const TICKER_A = [
@@ -20,6 +22,8 @@ const TICKER_B = [
 ];
 
 export function Hero() {
+  const season = useSeason();
+  const hi = themeDef(season)?.hello() ?? "Hi, I'm";
   return (
     <>
       <section id="home" className="hx">
@@ -35,10 +39,11 @@ export function Hero() {
 
         <h1 className="hx-title">
           <span className="hx-hi">
-            <SplitText text="Hi, I'm" delay={0.05} step={0.035} />
+            <SplitText key={hi} text={hi} delay={0.05} step={0.035} />
           </span>
           <span className="hx-name fx-repel" data-cursor="big">
             <SplitText text="Zubariel" delay={0.25} step={0.06} />
+            <SantaHat className="hat-name" />
           </span>
         </h1>
 
