@@ -58,7 +58,6 @@ export function SnippetsPage() {
 
       <BigHero
         kicker="// tinkering & building"
-        ghost="</>"
         lines={["Code", <span className="pfx-dim">Snippets</span>]}
         stats={[
           { value: total, label: "snippets" },
