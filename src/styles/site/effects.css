@@ -1,0 +1,334 @@
+.app-bg::before {
+  content: "";
+  position: absolute;
+  inset: -28px 0 0 -28px;
+  will-change: transform;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.1) 1px,
+    transparent 1.2px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 60% at 50% 0%,
+    #000 15%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 60% at 50% 0%,
+    #000 15%,
+    transparent 75%
+  );
+  animation: grid-drift 30s linear infinite;
+}
+.app-bg::after {
+  content: "";
+  position: absolute;
+  width: 50rem;
+  height: 50rem;
+  left: 50%;
+  top: -26rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      closest-side at 30% 60%,
+      rgba(255, 255, 255, 0.07),
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 72% 45%,
+      rgba(255, 255, 255, 0.045),
+      transparent
+    );
+  will-change: transform;
+  animation: spin 24s linear infinite;
+}
+@keyframes grid-drift {
+  to {
+    transform: translate(28px, 28px);
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.fx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -1%);
+  }
+}
+
+.fx-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.75s var(--ease-io);
+}
+.fx-boot.out {
+  clip-path: inset(0 0 100% 0);
+}
+.fx-boot-log {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.55);
+}
+.fx-boot-arrow,
+.fx-boot-ok {
+  color: #fff;
+}
+.fx-boot-pct {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 900;
+  font-size: clamp(6rem, 24vw, 20rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.fx-boot-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #fff;
+  transform-origin: 0 50%;
+}
+.fx-boot-skip {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+.fx-booting .fx-char,
+.fx-booting .fx-line-in,
+.fx-booting .rise {
+  animation-play-state: paused !important;
+}
+.fx-booting body {
+  overflow: hidden;
+}
+
+.fx-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-100%);
+}
+.fx-wipe.go {
+  animation: wipe 0.85s var(--ease-io) forwards;
+}
+.fx-wipe-label {
+  color: #fff;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@keyframes wipe {
+  0%,
+  35% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+.fx-page.fx-enter {
+  animation: page-in 0.9s var(--ease-out);
+}
+@keyframes page-in {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 100;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.fx-ball {
+  display: none;
+}
+.fx-cursor .fx-ball {
+  display: block;
+  will-change: transform;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 160;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    opacity 0.2s ease;
+}
+.fx-cursor.fx-moved .fx-ball {
+  opacity: 1;
+}
+.fx-cursor .fx-ball.hover {
+  width: 48px;
+  height: 48px;
+}
+.fx-cursor .fx-ball.big {
+  width: 140px;
+  height: 140px;
+}
+.fx-cursor .fx-ball.press {
+  width: 8px;
+  height: 8px;
+}
+.fx-burst {
+  position: fixed;
+  z-index: 170;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.fx-burst i {
+  position: absolute;
+  left: -1px;
+  top: -5px;
+  width: 2px;
+  height: 10px;
+  background: #fff;
+  rotate: var(--a);
+  animation: burst 0.6s var(--ease-out) forwards;
+}
+@keyframes burst {
+  from {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(var(--d) * -1)) scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation-name: rise-x;
+  animation-duration: 0.9s;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: backwards;
+  animation-play-state: paused;
+}
+.rise.in {
+  opacity: 1;
+  animation-play-state: running;
+}
+@keyframes rise-x {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+.fx-reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.section-head.fx-reveal {
+  opacity: 1;
+  transform: none;
+}
+.section-head.fx-reveal h2,
+.section-head.fx-reveal .kicker,
+.section-head.fx-reveal .count {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(100%);
+  transition:
+    clip-path 1s var(--ease-out),
+    transform 1s var(--ease-out);
+}
+.section-head.fx-reveal .kicker {
+  transition-delay: 0.1s;
+}
+.section-head.fx-reveal.in h2,
+.section-head.fx-reveal.in .kicker,
+.section-head.fx-reveal.in .count {
+  clip-path: inset(-10% -5% -20% -5%);
+  transform: none;
+}
+.fx-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.fx-line-in {
+  display: inline-block;
+  animation: line-up 1.1s var(--ease-out) backwards;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+}
