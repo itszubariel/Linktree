@@ -18,7 +18,7 @@ const SECRETS: Secret[] = [
   { id: "konami", name: "Gravity", hint: "press ↑ ↑ ↓ ↓ ← → ← → B A  (or type konami below)", done: "entered the konami code" },
   { id: "poke", name: "Ow", hint: "click my little profile pic in the top-left 5 times, fast", done: "poked the nav avatar 5 times" },
   { id: "shatter", name: "Fragile", hint: "on the home page, triple-click the giant “Zubariel”", done: "triple-clicked the big name" },
-  { id: "idle", name: "Patient", hint: "on the home page, don't touch anything for 40 seconds", done: "waited 40s on the home page" },
+  { id: "idle", name: "Patient", hint: "on the home page, don't touch anything for 30 seconds", done: "waited 30s and the name fell asleep" },
 ];
 
 const STORE = "zub-secrets";
@@ -213,6 +213,123 @@ function breakName(name: HTMLElement, cx: number, cy: number) {
   }, REBUILD);
 }
 
+const motionOk = () =>
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function shake(el: Element | null, px = 12) {
+  el?.animate(
+    [0, -px, px, -px * 0.8, px * 0.6, -px * 0.3, 0].map((x) => ({
+      transform: `translateX(${x}px)`,
+    })),
+    { duration: 500, easing: "ease-out" },
+  );
+}
+
+function sudoTerm() {
+  if (document.querySelector(".sx-sudo")) return;
+  const box = document.createElement("div");
+  box.className = "sx-sudo";
+  box.innerHTML = `<div class="sx-sudo-bar"><i></i><i></i><i></i><span>visitor@zubs.me: ~</span></div><pre></pre>`;
+  const pre = box.querySelector("pre")!;
+  document.body.appendChild(box);
+  const timers: number[] = [];
+  const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+  const close = () => {
+    timers.forEach(clearTimeout);
+    box.classList.add("out");
+    setTimeout(() => box.remove(), 400);
+  };
+  box.addEventListener("click", close);
+
+  let t = 0;
+  const line = (text: string, gap = 350) => {
+    t += gap;
+    at(t, () => (pre.textContent += text));
+  };
+  const typeStars = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      t += 70;
+      at(t, () => (pre.textContent += "*"));
+    }
+  };
+  line("$ sudo make me admin\n", 200);
+  line("[sudo] password for visitor: ");
+  typeStars(8);
+  line("\nSorry, try again.\n", 450);
+  line("[sudo] password for visitor: ");
+  typeStars(14);
+  line("\nSorry, try again.\n", 450);
+  line("[sudo] password for visitor: ");
+  typeStars(3);
+  line("\n\nvisitor is not in the sudoers file.\nThis incident will be reported.\n", 500);
+  t += 400;
+  at(t, () => shake(box, 16));
+  for (let i = 1; i <= 10; i++) {
+    t += 110;
+    at(t, () => {
+      const bar = "█".repeat(i) + "░".repeat(10 - i);
+      pre.textContent = pre.textContent!.replace(/\nreporting to zub.*$/s, "") + `\nreporting to zub ${bar} ${i * 10}%`;
+    });
+  }
+  line("\n\nreported. he's very disappointed in you.", 300);
+  t += 2600;
+  at(t, close);
+}
+
+const OUCH = ["ow", "hey", "stop", "OW!!", ""];
+
+function bubble(el: HTMLElement, text: string) {
+  document.querySelectorAll(".sx-bubble").forEach((old) => old.remove());
+  const r = el.getBoundingClientRect();
+  const b = document.createElement("span");
+  b.className = "sx-bubble";
+  b.textContent = text;
+  b.style.left = `${r.right + 6}px`;
+  b.style.top = `${r.top - 6}px`;
+  document.body.appendChild(b);
+  b.animate(
+    [
+      { opacity: 0, transform: "translateY(6px) scale(0.6)" },
+      { opacity: 1, transform: "none", offset: 0.15 },
+      { opacity: 1, transform: "none", offset: 0.75 },
+      { opacity: 0, transform: "translateY(-10px)" },
+    ],
+    { duration: 1100, easing: "ease-out" },
+  ).finished.then(() => b.remove());
+}
+
+function doze(): () => void {
+  const name = document.querySelector<HTMLElement>(".hx-name");
+  if (!name || !motionOk()) return () => {};
+  const chars = Array.from(name.querySelectorAll<HTMLElement>(".fx-char"));
+  const anims = chars.map((c, i) =>
+    c.animate(
+      [
+        { transform: "none" },
+        { transform: `translateY(${10 + (i % 3) * 6}px) rotate(${(i % 2 ? 1 : -1) * (6 + i)}deg)` },
+      ],
+      { duration: 1400, delay: i * 90, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "forwards" },
+    ),
+  );
+  const zs = document.createElement("span");
+  zs.className = "sx-zzz";
+  zs.innerHTML = "<i>z</i><i>z</i><i>Z</i>";
+  name.appendChild(zs);
+  return () => {
+    zs.remove();
+    chars.forEach((c, i) => {
+      anims[i].cancel();
+      c.animate(
+        [
+          { transform: `translateY(-30px) rotate(${(i % 2 ? -1 : 1) * 12}deg)` },
+          { transform: "none" },
+        ],
+        { duration: 700, delay: i * 25, easing: "cubic-bezier(0.34, 1.6, 0.64, 1)", fill: "backwards" },
+      );
+    });
+  };
+}
+
 export function Secrets() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -256,29 +373,30 @@ export function Secrets() {
     (word: string) => {
       const root = document.documentElement;
       const page = document.querySelector<HTMLElement>(".fx-page");
-      const replay = (cls: string, ms: number) => {
-        if (!page) return;
-        page.classList.remove(cls);
-        void page.offsetWidth;
-        page.classList.add(cls);
-        setTimeout(() => page.classList.remove(cls), ms);
-      };
       switch (word) {
         case "zub":
           root.classList.toggle("fx-invert");
           unlock("zub", root.classList.contains("fx-invert") ? "lights off" : "lights back on");
           return true;
         case "spin":
-          if (page) {
+          if (page && motionOk()) {
             const top = page.getBoundingClientRect().top;
             page.style.transformOrigin = `50% ${window.innerHeight / 2 - top}px`;
-            setTimeout(() => (page.style.transformOrigin = ""), 1300);
+            page
+              .animate(
+                [
+                  { transform: "none" },
+                  { transform: "rotate(180deg) scale(0.6)" },
+                  { transform: "rotate(360deg)" },
+                ],
+                { duration: 1200, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+              )
+              .finished.then(() => (page.style.transformOrigin = ""));
           }
-          replay("fx-roll", 1300);
           unlock("spin", "wheee");
           return true;
         case "sudo":
-          replay("fx-shake", 600);
+          sudoTerm();
           unlock("sudo", "nice try. this incident will be reported.");
           return true;
         case "konami":
@@ -340,11 +458,31 @@ export function Secrets() {
       if (mark) {
         const now = Date.now();
         pokes = [...pokes.filter((p) => now - p < 2500), now];
-        if (pokes.length >= 5) {
+        if (pokes.length > 1) e.preventDefault();
+        const n = pokes.length;
+        if (n < 5) {
+          bubble(mark, OUCH[n - 1]);
+          mark.animate(
+            [
+              { transform: "none" },
+              { transform: `scale(${1 - n * 0.06}) rotate(${n % 2 ? -n * 6 : n * 6}deg)` },
+              { transform: "none" },
+            ],
+            { duration: 300, easing: "ease-out" },
+          );
+        } else {
           pokes = [];
-          mark.classList.remove("fx-poked");
-          void mark.offsetWidth;
-          mark.classList.add("fx-poked");
+          bubble(mark, "THAT'S IT");
+          mark.animate(
+            [
+              { transform: "none" },
+              { transform: "scale(2.6) rotate(-200deg)", offset: 0.35 },
+              { transform: "scale(2.2) rotate(-560deg)", offset: 0.7 },
+              { transform: "rotate(-720deg)" },
+            ],
+            { duration: 1300, easing: "cubic-bezier(0.34, 1.3, 0.64, 1)" },
+          );
+          shake(document.querySelector(".header"), 10);
           unlock("poke", "ok ok, i'm awake");
         }
       }
@@ -361,20 +499,45 @@ export function Secrets() {
   useEffect(() => {
     if (pathname !== "/" || IS_WIKI_HOST || IS_MOM_HOST) return;
     let id = 0;
-    const reset = () => {
+    let lx = -1,
+      ly = -1;
+    let wake: (() => void) | null = null;
+    const arm = () => {
       clearTimeout(id);
+      if (wake) {
+        wake();
+        wake = null;
+        say("oh! you're back", "");
+      }
       id = window.setTimeout(() => {
-        if (!document.hidden) unlock("idle", "still here? :)");
-      }, 40000);
+        if (document.hidden) return arm();
+        wake = doze();
+        unlock("idle", "the name fell asleep. move to wake it.");
+      }, 30000);
     };
-    const evs = ["pointermove", "keydown", "scroll", "pointerdown"] as const;
-    evs.forEach((ev) => window.addEventListener(ev, reset, { passive: true }));
-    reset();
+    const onMove = (e: PointerEvent) => {
+      if (Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly) < 4) return;
+      lx = e.clientX;
+      ly = e.clientY;
+      arm();
+    };
+    const evs = ["keydown", "wheel", "pointerdown", "touchstart"] as const;
+    window.addEventListener("pointermove", onMove, { passive: true });
+    evs.forEach((ev) => window.addEventListener(ev, arm, { passive: true }));
+    arm();
     return () => {
       clearTimeout(id);
-      evs.forEach((ev) => window.removeEventListener(ev, reset));
+      wake?.();
+      window.removeEventListener("pointermove", onMove);
+      evs.forEach((ev) => window.removeEventListener(ev, arm));
     };
-  }, [pathname, unlock]);
+  }, [pathname, unlock, say]);
+
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener("zub:secrets", show);
+    return () => window.removeEventListener("zub:secrets", show);
+  }, []);
 
   useEffect(() => {
     console.log(
@@ -384,8 +547,12 @@ export function Secrets() {
     );
   }, []);
 
+  const path = pathname.replace(/\/+$/, "");
+  const reading = IS_WIKI_HOST
+    ? path.split("/").filter(Boolean).length >= 2
+    : /^\/wiki\/[^/]+\/[^/]+$/.test(path) || /^\/snippet\/.+/.test(path);
   const hidden =
-    IS_MOM_HOST || (!IS_WIKI_HOST && pathname.replace(/\/+$/, "") === "/mom");
+    IS_MOM_HOST || reading || (!IS_WIKI_HOST && path === "/mom");
   const all = found.length === SECRETS.length;
 
   return (
