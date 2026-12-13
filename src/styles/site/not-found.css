@@ -1,0 +1,23 @@
+.nf-path {
+  padding: 0.15em 0.45em;
+  border: 1px solid var(--line-2);
+  border-radius: 0.4rem;
+  font-size: 0.9em;
+  color: var(--txt);
+  word-break: break-all;
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.nf-suggest {
+  font-size: 0.85rem;
+  color: var(--txt-2);
+}
+.nf-suggest a {
+  color: var(--txt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
