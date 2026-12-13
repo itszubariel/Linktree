@@ -6,7 +6,7 @@ import { useLocation } from "react-router-dom";
 const SPOT = ".card, .project-card, .glass-card, .info-card, .pf-tl-card";
 const MAGNET = ".btn, .nav-cta, .social-tile, .pf-social, .fx-magnet";
 const REVEAL =
-  ".section-head, .pf-tl-item, .info-card, .code-block, .snippet-nav, .page-hero-sub";
+  ".section-head, .pf-tl-item, .info-card, .code-block, .snippet-nav, .page-hero-sub, .wikimd h2, .wikimd figure, .wikimd blockquote";
 const SCRAMBLE_HOST =
   ".card, .idx-row, .web-tile, .sn-card, .wk-row, .ct-social, .nav-desktop a";
 const SCRAMBLE_TARGET = ".card-path, [data-scramble]";
@@ -162,16 +162,31 @@ export function Fx() {
     type Char = { el: HTMLElement; x: number; y: number; moved: boolean };
     let repelBox: HTMLElement | null = null;
     let repelChars: Char[] = [];
+    const pageOffset = (el: HTMLElement) => {
+      let x = 0,
+        y = 0;
+      let n: HTMLElement | null = el;
+      while (n) {
+        x += n.offsetLeft;
+        y += n.offsetTop;
+        n = n.offsetParent as HTMLElement | null;
+      }
+      return { x, y };
+    };
     const measureRepel = (box: HTMLElement) => {
       repelBox = box;
+      const b = pageOffset(box);
       repelChars = Array.from(
         box.querySelectorAll<HTMLElement>(".fx-char"),
-      ).map((el) => ({
-        el,
-        x: el.offsetLeft - box.offsetLeft + el.offsetWidth / 2,
-        y: el.offsetTop - box.offsetTop + el.offsetHeight / 2,
-        moved: false,
-      }));
+      ).map((el) => {
+        const o = pageOffset(el);
+        return {
+          el,
+          x: o.x - b.x + el.offsetWidth / 2,
+          y: o.y - b.y + el.offsetHeight / 2,
+          moved: false,
+        };
+      });
     };
     const onResize = () => {
       repelBox = null;
@@ -355,7 +370,7 @@ export function Fx() {
         if (sv !== lastScrollVar) {
           lastScrollVar = sv;
           document
-            .querySelectorAll<HTMLElement>(".hx-title, .pfx-title, .bh-ghost")
+            .querySelectorAll<HTMLElement>(".hx-title, .pfx-title")
             .forEach((el) => el.style.setProperty("--scroll", `${sv}`));
         }
         const prev = skew;
@@ -615,10 +630,20 @@ export function Marquee({
   );
 }
 
-export function SpinBadge({ text, onClick }: { text: string; onClick?: () => void }) {
+export function SpinBadge({
+  text,
+  onClick,
+  icon = "fa-arrow-down",
+  label = "Scroll down",
+}: {
+  text: string;
+  onClick?: () => void;
+  icon?: string;
+  label?: string;
+}) {
   const chars = text.split("");
   return (
-    <button className="fx-spin fx-magnet" onClick={onClick} aria-label="Scroll down">
+    <button className="fx-spin fx-magnet" onClick={onClick} aria-label={label}>
       <span className="fx-spin-ring" aria-hidden="true">
         {chars.map((c, i) => (
           <span
@@ -629,7 +654,7 @@ export function SpinBadge({ text, onClick }: { text: string; onClick?: () => voi
           </span>
         ))}
       </span>
-      <i className="fa-solid fa-arrow-down" />
+      <i className={`fa-solid ${icon}`} />
     </button>
   );
 }
