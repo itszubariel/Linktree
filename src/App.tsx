@@ -17,6 +17,7 @@ import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { MomPage } from "./pages/MomPage";
 import { IS_MOM_HOST } from "./lib/host";
+import { Seasons } from "./components/Seasons";
 import { Footer } from "./components/Footer";
 import { Fx } from "./lib/fx";
 import { Secrets } from "./lib/secrets";
@@ -68,6 +69,7 @@ export function App() {
       <ScrollToTop />
       <Fx />
       <Secrets />
+      <Seasons />
       {!bare && <Header />}
       <div className="fx-page">
         {IS_MOM_HOST ? (
