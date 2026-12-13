@@ -1,3 +1,5 @@
+import { redirectFor } from './src/data/redirects';
+
 export const config = {
   matcher: ['/', '/((?!api|assets|images|_next/static|_next/image|favicon.ico).*)'],
 };
@@ -34,6 +36,8 @@ export default function middleware(request: Request) {
   }
 
   const url = new URL(request.url);
+  const target = redirectFor(url.hostname);
+  if (target) return Response.redirect(target.to, 301);
   const redirectUrl = new URL('/api/meta', request.url);
   redirectUrl.searchParams.set('path', url.pathname);
 
