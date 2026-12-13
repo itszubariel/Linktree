@@ -1,0 +1,251 @@
+.section {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.section-head .kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+.section-head h2 {
+  font-family: "Unbounded", "Inter", sans-serif;
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--txt);
+}
+.section-head .count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--txt-3);
+}
+.grid-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+  gap: 0.9rem;
+}
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  text-decoration: none;
+  color: var(--txt);
+  overflow: hidden;
+  transition:
+    border-color 0.18s ease,
+    transform 0.12s ease,
+    box-shadow 0.18s ease;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.card:hover {
+  border-color: var(--line-2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.9);
+}
+.card:hover::before {
+  opacity: 1;
+}
+.card-path {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--txt);
+  white-space: nowrap;
+}
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.75rem;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.card:hover .card-icon {
+  background: var(--bg);
+}
+.card-body {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.card-title {
+  font-family: "Unbounded", "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.card-title i {
+  font-size: 0.7rem;
+  color: var(--txt-3);
+}
+.card-desc {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--txt-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-arrow {
+  color: var(--txt-3);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition:
+    color 0.15s ease,
+    transform 0.18s ease;
+}
+.card:hover .card-arrow {
+  color: var(--txt);
+  transform: translateX(3px);
+}
+.card-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--txt-2);
+  border: 1px solid var(--line);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+.social-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 30rem;
+}
+.social-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--bg-2);
+  color: var(--txt-2);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.05s ease;
+}
+.social-tile:hover {
+  color: var(--txt);
+  border-color: var(--line-2);
+  background: var(--bg-3);
+  transform: translateY(-2px);
+}
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+}
+.footer-giant {
+  position: relative;
+  overflow: hidden;
+}
+.footer-giant-text {
+  font-family: "Unbounded", "Hubot-Sans", "Inter", sans-serif;
+  font-size: clamp(3.5rem, 17vw, 13rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  text-align: center;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.5) 55%,
+    rgba(82, 82, 91, 0.45) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.35em;
+  transform: scaleY(1.35);
+  transform-origin: center;
+}
+@media (max-width: 640px) {
+  .footer-giant-text .footer-giant-full {
+    display: none;
+  }
+  .footer-giant-text {
+    font-size: clamp(8rem, 38vw, 13rem);
+    letter-spacing: -0.02em;
+  }
+}
+.footer-giant-main {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: center;
+  z-index: 1;
+}
+.footer-giant-main .brand {
+  font-size: 1.05rem;
+  justify-content: center;
+}
+.footer-copy {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--txt);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
