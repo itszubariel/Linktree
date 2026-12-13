@@ -1,5 +1,6 @@
-import { Seo } from "../components/Seo";
-import { MediaList, type MediaConfig } from "../components/MediaList";
+import { Seo } from "../components/layout/Seo";
+import { MediaList } from "../components/media/MediaList";
+import type { MediaConfig } from "../components/media/types";
 
 const CONFIG: MediaConfig = {
   kind: "manga",
