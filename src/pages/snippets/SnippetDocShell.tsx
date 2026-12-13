@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Seo } from "../../components/Seo";
+import { Seo } from "../../components/layout/Seo";
 import { highlight, type SnippetLang } from "../../lib/highlight";
 
 export interface SnippetTag {
