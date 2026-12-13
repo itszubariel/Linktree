@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { SNIPPET_CATEGORIES, type Snippet } from "../data/snippets";
-import { Seo } from "../components/Seo";
-import { BigHero } from "../components/BigHero";
+import { Seo } from "../components/layout/Seo";
+import { BigHero } from "../components/shared/BigHero";
 
 function SnippetCard({ snippet, i }: { snippet: Snippet; i: number }) {
   return (
