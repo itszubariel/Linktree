@@ -1,0 +1,55 @@
+.tok-kw {
+  color: #e4e4e7;
+  font-weight: 600;
+}
+.tok-str {
+  color: #a8e6b8;
+}
+.tok-fn {
+  color: #8ab4f8;
+}
+.tok-attr {
+  color: #e0c080;
+}
+.tok-tag {
+  color: #f0c674;
+}
+.tok-num {
+  color: #f0a070;
+}
+.tok-cm {
+  color: #4b4b55;
+  font-style: italic;
+}
+.tok-type {
+  color: #e0c0f0;
+}
+.tok-var {
+  color: #8ab4f8;
+}
+.snippet-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.snav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--txt-3);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+  text-transform: lowercase;
+}
+.snav-btn:hover {
+  color: var(--txt);
+}
+.snav-btn i {
+  font-size: 0.6rem;
+}
