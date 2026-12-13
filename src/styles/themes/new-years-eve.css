@@ -1,0 +1,153 @@
+html.season-nye {
+  --th-tint: linear-gradient(180deg, #fff4d6 0%, #f8ecff 55%, #e6f1ff 100%);
+  --th-lift:
+    radial-gradient(60% 50% at 20% -10%, #2a1458 0%, transparent 70%),
+    radial-gradient(60% 50% at 90% 110%, #0f2a55 0%, transparent 70%), #07061a;
+}
+html.season-nye ::selection {
+  background: #ffd36b;
+  color: #07061a;
+}
+html.season-nye .wx-glow,
+html.season-valentine .wx-glow,
+html.season-autumn .wx-glow {
+  inset: 0;
+}
+html.season-nye .wx-glow {
+  background:
+    radial-gradient(
+      40% 35% at 50% 0%,
+      rgba(255, 211, 107, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 30% at 0% 60%,
+      rgba(255, 95, 168, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 30% at 100% 60%,
+      rgba(127, 214, 255, 0.08),
+      transparent 70%
+    );
+}
+html.season-nye .wx-lights span {
+  width: 6px;
+  height: 6px;
+  top: 10px;
+  border-radius: 50%;
+  background: #ffd36b;
+  box-shadow: 0 0 10px 3px rgba(255, 211, 107, 0.9);
+  animation-duration: 1.2s;
+}
+html.season-nye .wx-lights span::before {
+  display: none;
+}
+html.season-nye .wx-lights span:nth-child(3n + 2) {
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.9);
+}
+html.season-nye .wx-lights span:nth-child(3n + 3) {
+  background: #ff7ac8;
+  box-shadow: 0 0 10px 3px rgba(255, 122, 200, 0.8);
+}
+html.season-main.season-nye
+  :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell)::after {
+  content: "";
+  left: 10px;
+  right: 10px;
+  top: 4px;
+  height: 16px;
+  background:
+    radial-gradient(circle, #ff7ac8 2px, transparent 2.5px) 3px 2px / 31px 16px
+      repeat-x,
+    radial-gradient(circle, #7fd6ff 2px, transparent 2.5px) 14px 9px / 23px 16px
+      repeat-x,
+    radial-gradient(circle, #ffd36b 1.7px, transparent 2.2px) 9px 5px / 17px
+      16px repeat-x,
+    linear-gradient(60deg, transparent 45%, #9dffb0 45% 55%, transparent 55%)
+      20px 1px / 9px 6px repeat-x;
+  opacity: 0.9;
+}
+html.season-main.season-nye .hx-status::after {
+  content: "🥂";
+  right: -14px;
+  top: -14px;
+  font-size: 20px;
+}
+html.season-main.season-nye .wk-icon::after {
+  content: "✨";
+  right: -10px;
+  top: -10px;
+  font-size: 14px;
+}
+html.season-main.season-nye .header .nav-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--nye-a, 0deg),
+    #ffd36b,
+    #ff7ac8,
+    #7fd6ff,
+    #b18cff,
+    #ffd36b
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: nye-spin 4s linear infinite;
+  pointer-events: none;
+}
+@property --nye-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes nye-spin {
+  to {
+    --nye-a: 360deg;
+  }
+}
+html.season-main.season-nye :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-nye .footer.ft::before {
+  height: 22px;
+  background:
+    repeating-linear-gradient(
+        45deg,
+        #ffd36b 0 6px,
+        #ff5fa8 6px 12px,
+        #7fd6ff 12px 18px,
+        #ffffff 18px 24px
+      )
+      0 0 / 100% 4px no-repeat,
+    radial-gradient(ellipse 4px 9px at 50% 0, #ffd36b 98%, transparent 100%) 6px
+      3px / 33px 16px repeat-x,
+    radial-gradient(ellipse 3px 7px at 50% 0, #ff5fa8 98%, transparent 100%)
+      20px 3px / 41px 14px repeat-x;
+}
+html.season-nye .ft-giant span {
+  background-image:
+    radial-gradient(circle, #fff 0.006em, transparent 0.008em),
+    linear-gradient(
+      110deg,
+      #b18cff 0%,
+      #ffd36b 35%,
+      #fff 50%,
+      #ffd36b 65%,
+      #ff7ac8 100%
+    );
+  background-size:
+    0.05em 0.05em,
+    250% 100%;
+  animation: gold-sheen 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+html.season-nye .hx-name .fx-char {
+  text-shadow: 0 0 40px rgba(255, 211, 107, 0.35);
+}
