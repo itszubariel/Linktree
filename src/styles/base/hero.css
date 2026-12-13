@@ -1,0 +1,80 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 9.5rem 1.5rem 4rem;
+}
+.badge-announce {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--txt-2);
+  font-size: 0.78rem;
+  text-decoration: none;
+  margin-bottom: 1.75rem;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.badge-announce:hover {
+  border-color: var(--line-2);
+  color: var(--txt);
+}
+.badge-announce strong {
+  color: var(--txt);
+  font-weight: 500;
+}
+.hero h1 {
+  font-family: "Unbounded", "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.5rem;
+  color: var(--txt);
+}
+.hero .gradient-word {
+  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.55));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.notfound-hero .gradient-word {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.55));
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: transparent;
+  vertical-align: middle;
+  margin-left: 0.1em;
+}
+.hero-sub {
+  max-width: 34rem;
+  margin: 0 auto 2.25rem;
+  color: var(--txt-2);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
