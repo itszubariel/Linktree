@@ -1,0 +1,122 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 1.25rem 1.5rem;
+}
+body:has(.wiki-layout) .header {
+  position: static;
+}
+.nav-wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem 0.55rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--txt);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-mark {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nav-desktop {
+  display: flex;
+  gap: 0.25rem;
+}
+.nav-desktop a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--txt-2);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+.nav-desktop a:hover {
+  color: var(--txt);
+  background: var(--bg-3);
+}
+.nav-desktop a.active {
+  color: var(--txt);
+  background: var(--bg-3);
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--txt);
+  color: var(--bg) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition:
+    transform 0.05s ease,
+    background 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --shine-hi: rgba(0, 0, 0, 0.28);
+  --shine-lo: rgba(0, 0, 0, 0.12);
+}
+.nav-cta:hover {
+  background: #e4e4e7 !important;
+  color: var(--bg) !important;
+}
+.nav-burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--txt-2);
+  border-radius: 999px;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.mobile-panel {
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg-2);
+  padding: 0.75rem;
+}
+.mobile-panel a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--txt-2);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.mobile-panel a:hover {
+  background: var(--bg-3);
+  color: var(--txt);
+}
