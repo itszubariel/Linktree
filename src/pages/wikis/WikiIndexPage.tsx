@@ -33,7 +33,6 @@ export function WikiIndexPage() {
 
       <BigHero
         kicker="// the archive"
-        ghost="WIKI"
         lines={["My", <span className="pfx-dim">Wikis</span>]}
         stats={[
           { value: wikis.length, label: "wikis" },
