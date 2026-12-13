@@ -1,0 +1,120 @@
+html.season-valentine {
+  --th-tint: linear-gradient(180deg, #ffd3e3 0%, #ffe4ee 55%, #ffd6e8 100%);
+  --th-lift:
+    radial-gradient(70% 55% at 50% -10%, #5a0b2c 0%, transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, #3d0720 0%, transparent 70%), #17040c;
+}
+html.season-valentine ::selection {
+  background: #ff5f8f;
+  color: #fff;
+}
+html.season-valentine .wx-glow {
+  background:
+    radial-gradient(
+      45% 40% at 0% 0%,
+      rgba(255, 95, 143, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 100% 100%,
+      rgba(255, 95, 143, 0.12),
+      transparent 70%
+    );
+  box-shadow: inset 0 0 140px rgba(255, 80, 130, 0.12);
+}
+html.season-valentine .wx-lights span {
+  width: 12px;
+  height: 11px;
+  top: 9px;
+  border-radius: 0;
+  background: #ff5f8f;
+  clip-path: path(
+    "M6 11 C6 11 0 7 0 3.5 C0 1.5 1.5 0 3.2 0 C4.6 0 5.5 0.8 6 1.8 C6.5 0.8 7.4 0 8.8 0 C10.5 0 12 1.5 12 3.5 C12 7 6 11 6 11 Z"
+  );
+  box-shadow: none;
+  filter: drop-shadow(0 0 6px rgba(255, 95, 143, 0.9));
+  animation-name: heartbeat;
+  animation-duration: 1.4s;
+}
+html.season-valentine .wx-lights span::before {
+  display: none;
+}
+html.season-valentine .wx-lights span:nth-child(3n + 2) {
+  background: #fff;
+}
+html.season-valentine .wx-lights span:nth-child(3n + 3) {
+  background: #ff2d55;
+}
+html.season-main.season-valentine
+  :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell)::after {
+  content: "♥";
+  top: 10px;
+  right: 14px;
+  font-size: 20px;
+  color: #ff5f8f;
+  text-shadow: 0 0 12px rgba(255, 95, 143, 0.8);
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+html.season-main.season-valentine .hx-status::after {
+  content: "💌";
+  right: -14px;
+  top: -14px;
+  font-size: 20px;
+  rotate: 14deg;
+}
+html.season-main.season-valentine .wk-icon::after {
+  content: "💕";
+  right: -10px;
+  top: -10px;
+  font-size: 14px;
+}
+html.season-main.season-valentine .header .nav-wrap::before {
+  content: "💘";
+  position: absolute;
+  left: -16px;
+  top: -18px;
+  z-index: 2;
+  font-size: 28px;
+  rotate: -20deg;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+html.season-main.season-valentine :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-valentine .footer.ft::before {
+  content: "♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥ ♥ ♡ ♥";
+  top: -7px;
+  height: 16px;
+  overflow: hidden;
+  font-size: 11px;
+  letter-spacing: 0.55em;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #ff5f8f;
+  text-shadow: 0 0 8px rgba(255, 95, 143, 0.8);
+}
+html.season-valentine .ft-giant span {
+  background-image: linear-gradient(
+    180deg,
+    #ffd6e5 0%,
+    #ff5f8f 55%,
+    rgba(255, 45, 85, 0.1) 100%
+  );
+  animation: love-glow 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+@keyframes love-glow {
+  0%,
+  40%,
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+  20% {
+    filter: brightness(1.3) saturate(1.35);
+  }
+}
+html.season-valentine .hx-name .fx-char {
+  text-shadow: 0 0 40px rgba(255, 95, 143, 0.45);
+}
+html.season-valentine .fx-cursor .fx-ball {
+  box-shadow: 0 0 16px 4px rgba(255, 95, 143, 0.7);
+}
