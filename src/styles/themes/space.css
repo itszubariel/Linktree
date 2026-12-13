@@ -1,0 +1,209 @@
+html.season-space {
+  --th-tint: linear-gradient(180deg, #e3dcff 0%, #eae6ff 50%, #d6efff 100%);
+  --th-lift:
+    radial-gradient(50% 40% at 15% 10%, #24104a 0%, transparent 70%),
+    radial-gradient(50% 45% at 90% 85%, #062a3d 0%, transparent 70%), #04030c;
+}
+html.season-space ::selection {
+  background: #b18cff;
+  color: #04030c;
+}
+.wx-nebula {
+  inset: -10%;
+  background:
+    radial-gradient(
+      30% 25% at 25% 30%,
+      rgba(177, 140, 255, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      25% 30% at 70% 20%,
+      rgba(255, 122, 200, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 25% at 60% 75%,
+      rgba(127, 214, 255, 0.12),
+      transparent 70%
+    );
+  animation: th-spin 240s linear infinite;
+}
+.wx-planet {
+  right: -60px;
+  bottom: -70px;
+  width: 300px;
+  height: 300px;
+  animation: float-y 12s ease-in-out infinite;
+}
+.wx-planet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.05) 0 8px,
+      transparent 8px 22px
+    ),
+    radial-gradient(
+      circle at 35% 30%,
+      #ffd1a8 0%,
+      #e2702b 35%,
+      #6b2a7a 75%,
+      #1b0b2e 100%
+    );
+  box-shadow:
+    inset -30px -20px 60px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(226, 112, 43, 0.25);
+}
+.wx-planet i {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: 42%;
+  height: 16%;
+  border: 6px solid rgba(255, 220, 190, 0.55);
+  border-radius: 50%;
+  rotate: -18deg;
+  box-shadow: 0 0 20px rgba(255, 220, 190, 0.25);
+  -webkit-mask: linear-gradient(180deg, transparent 0 40%, #000 55%);
+  mask: linear-gradient(180deg, transparent 0 40%, #000 55%);
+}
+.wx-moonlet {
+  top: 130px;
+  left: 4%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 40%,
+      rgba(0, 0, 0, 0.18) 0 12%,
+      transparent 13%
+    ),
+    radial-gradient(
+      circle at 65% 65%,
+      rgba(0, 0, 0, 0.14) 0 9%,
+      transparent 10%
+    ),
+    radial-gradient(circle at 35% 30%, #f2f2ff, #9aa0c8);
+  box-shadow: 0 0 30px rgba(200, 210, 255, 0.3);
+  animation: float-y 7s ease-in-out infinite;
+}
+html.season-main.season-space .header .nav-wrap {
+  box-shadow:
+    0 0 0 1px rgba(177, 140, 255, 0.25),
+    0 0 30px rgba(127, 214, 255, 0.12);
+}
+html.season-main.season-space
+  :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell)::after {
+  content: "✦";
+  top: 10px;
+  right: 14px;
+  font-size: 16px;
+  color: #fff;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 16px #b18cff;
+  animation: twinkle-star 2.4s ease-in-out infinite;
+}
+html.season-main.season-space
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfq-stage,
+    .pfx-band-cell
+  ):nth-child(even)::after {
+  animation-delay: -1.2s;
+}
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 0.35;
+    scale: 0.6;
+    rotate: 45deg;
+  }
+}
+html.season-main.season-space .hx-status::after {
+  content: "🚀";
+  right: -16px;
+  top: -14px;
+  font-size: 20px;
+  animation: float-y 3s ease-in-out infinite;
+}
+html.season-main.season-space .wk-icon::after {
+  content: "⭐";
+  right: -10px;
+  top: -10px;
+  font-size: 12px;
+}
+html.season-main.season-space :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-space .footer.ft::before {
+  top: -6px;
+  height: 12px;
+  background:
+    radial-gradient(circle, #fff 1.2px, transparent 1.6px) 0 5px / 14px 12px
+      repeat-x,
+    radial-gradient(circle, #b18cff 2px, transparent 2.6px) 7px 4px / 53px 12px
+      repeat-x,
+    radial-gradient(circle, #7fd6ff 1.6px, transparent 2px) 30px 6px / 37px 12px
+      repeat-x;
+  filter: drop-shadow(0 0 4px rgba(200, 200, 255, 0.9));
+  animation: star-trail 8s linear infinite;
+}
+@keyframes star-trail {
+  to {
+    background-position:
+      140px 5px,
+      53px 4px,
+      -37px 6px;
+  }
+}
+html.season-space .ft-giant span {
+  background-image:
+    radial-gradient(circle, #fff 0.005em, transparent 0.008em),
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.6) 0.004em,
+      transparent 0.006em
+    ),
+    linear-gradient(
+      160deg,
+      #b18cff 0%,
+      #7fd6ff 40%,
+      #ff7ac8 70%,
+      rgba(20, 10, 60, 0.2) 100%
+    );
+  background-size:
+    0.09em 0.11em,
+    0.05em 0.07em,
+    100% 100%;
+  background-position:
+    0 0,
+    0.02em 0.03em,
+    0 0;
+  animation: galaxy 20s linear infinite;
+}
+@keyframes galaxy {
+  to {
+    background-position:
+      0.9em 0,
+      -0.5em 0.03em,
+      0 0;
+  }
+}
+html.season-space .hx-name .fx-char {
+  text-shadow:
+    0 0 30px rgba(177, 140, 255, 0.45),
+    0 0 70px rgba(127, 214, 255, 0.25);
+}
+html.season-space .fx-cursor .fx-ball {
+  box-shadow: 0 0 16px 4px rgba(177, 140, 255, 0.7);
+}
