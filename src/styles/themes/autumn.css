@@ -1,0 +1,122 @@
+html.season-autumn {
+  --th-tint: linear-gradient(180deg, #ffd9ad 0%, #ffe3c2 55%, #ffcf9e 100%);
+  --th-lift:
+    radial-gradient(70% 55% at 30% -10%, #4a1d06 0%, transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, #3a1405 0%, transparent 70%), #130903;
+}
+html.season-autumn ::selection {
+  background: #e2702b;
+  color: #fff;
+}
+html.season-autumn .wx-glow {
+  background: radial-gradient(
+    60% 50% at 50% 110%,
+    rgba(226, 112, 43, 0.14),
+    transparent 70%
+  );
+  box-shadow: inset 0 0 160px rgba(120, 50, 10, 0.25);
+}
+html.season-autumn .wx-lights span {
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 80% 0 80%;
+  background: #e2702b;
+  box-shadow: none;
+  rotate: 45deg;
+  animation-name: leaf-sway;
+  animation-duration: 2.6s;
+}
+html.season-autumn .wx-lights span::before {
+  display: none;
+}
+html.season-autumn .wx-lights span:nth-child(3n + 2) {
+  background: #c0392b;
+}
+html.season-autumn .wx-lights span:nth-child(3n + 3) {
+  background: #f2c94c;
+}
+@keyframes leaf-sway {
+  0%,
+  100% {
+    rotate: 30deg;
+  }
+  50% {
+    rotate: 60deg;
+  }
+}
+html.season-main.season-autumn
+  :is(.pj-tile, .sn-card, .pfx-build-cell, .pfq-stage, .pfx-band-cell)::after {
+  content: "🍂🍁🍂";
+  top: -10px;
+  left: 14px;
+  font-size: 17px;
+  letter-spacing: -0.35em;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+html.season-main.season-autumn
+  :is(
+    .pj-tile,
+    .sn-card,
+    .pfx-build-cell,
+    .pfq-stage,
+    .pfx-band-cell
+  ):nth-child(even)::after {
+  content: "🍁🌰";
+  left: auto;
+  right: 14px;
+}
+html.season-main.season-autumn .hx-status::after {
+  content: "🍄";
+  right: -12px;
+  top: -12px;
+  font-size: 18px;
+}
+html.season-main.season-autumn .wk-icon::after {
+  content: "🍁";
+  right: -10px;
+  top: -10px;
+  font-size: 14px;
+  rotate: 20deg;
+}
+html.season-main.season-autumn :is(.hx-bottom, .bh-foot)::before,
+html.season-main.season-autumn .footer.ft::before {
+  content: "🍂   🍁   🍂   🍂   🍁   🍂   🍁   🍂   🍂   🍁   🍂   🍁   🍂   🍂   🍁   🍂   🍁   🍂   🍂   🍁   🍂   🍁   🍂   🍂   🍁   🍂   🍁   🍂   🍂   🍁   🍂   🍁   🍂   🍂   🍁";
+  top: -9px;
+  height: 22px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 22px;
+  white-space: pre;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}
+html.season-autumn .ft-giant span {
+  background-image: linear-gradient(
+    180deg,
+    #f2c94c 0%,
+    #e2702b 45%,
+    #9c3f12 75%,
+    rgba(80, 30, 5, 0.1) 100%
+  );
+}
+html.season-main.season-autumn .ft-giant span::before {
+  content: "";
+  top: -0.02em;
+  right: 0.1em;
+  width: 0.13em;
+  height: 0.13em;
+  border-radius: 0 80% 0 80%;
+  background: linear-gradient(135deg, #f2c94c, #e2702b 55%, #9c3f12);
+  box-shadow: inset 0.005em -0.005em 0 0.004em rgba(80, 30, 5, 0.35);
+  rotate: 20deg;
+  animation: leaf-sway 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+html.season-main.season-autumn .ft-giant span:nth-child(even)::before {
+  right: auto;
+  left: 0.14em;
+  background: linear-gradient(135deg, #e2702b, #c0392b 60%, #7a1d10);
+}
+html.season-autumn .hx-name .fx-char {
+  text-shadow: 0 0 40px rgba(226, 112, 43, 0.4);
+}
