@@ -1,0 +1,113 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.05s ease,
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --shine-hi: rgba(255, 255, 255, 0.45);
+  --shine-lo: rgba(255, 255, 255, 0.15);
+}
+.btn i,
+.nav-cta i {
+  transition: transform 0.15s ease;
+}
+.btn::after,
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    var(--shine-hi) 50%,
+    var(--shine-lo) 70%,
+    transparent 90%
+  );
+  transform: translateX(-220%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn:hover,
+.nav-cta:hover {
+  box-shadow: 0 0 18px -4px rgba(255, 255, 255, 0.35);
+}
+.btn:hover::after,
+.nav-cta:hover::after {
+  animation: btn-shine 1.2s linear infinite;
+}
+.btn:hover > i:last-child,
+.nav-cta:hover > i:last-child {
+  transform: translateX(3px);
+}
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-220%) skewX(-20deg);
+  }
+  60% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  --shine-hi: rgba(0, 0, 0, 0.28);
+  --shine-lo: rgba(0, 0, 0, 0.12);
+  background: var(--txt);
+  color: var(--bg);
+  border-color: var(--txt);
+}
+.btn-primary:hover {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+}
+.btn-primary i {
+  font-size: 0.8rem;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--txt);
+  border-color: var(--line-2);
+}
+.btn-ghost:hover {
+  border-color: var(--txt);
+  background: var(--bg-3);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--txt-2);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+}
+.chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--txt-2);
+}
