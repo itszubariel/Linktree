@@ -57,8 +57,11 @@ function ScrollToTop() {
 
 export function App() {
   const { pathname } = useLocation();
-  const bare =
-    IS_MOM_HOST || (!IS_WIKI_HOST && pathname.replace(/\/+$/, "") === "/mom");
+  const path = pathname.replace(/\/+$/, "");
+  const bare = IS_MOM_HOST || (!IS_WIKI_HOST && path === "/mom");
+  const reading = IS_WIKI_HOST
+    ? path.split("/").filter(Boolean).length >= 2
+    : /^\/wiki\/[^/]+\/[^/]+$/.test(path) || /^\/snippet\/.+/.test(path);
   return (
     <div>
       <div className="app-bg" />
@@ -77,7 +80,7 @@ export function App() {
           <MainRoutes />
         )}
       </div>
-      {!bare && <Footer />}
+      {!bare && !reading && <Footer />}
     </div>
   );
 }
