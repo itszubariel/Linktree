@@ -119,7 +119,10 @@ export function WikiShell({ wiki, activePage, children }: WikiShellProps) {
                   }}
                 />
               )}
-              {wiki.meta.navTitle ?? wiki.meta.title}
+              <span className="wn-n">00</span>
+              <span className="wn-t">
+                {wiki.meta.navTitle ?? wiki.meta.title}
+              </span>
             </NavLink>
             {treeLinks("main") && (
               <ul className="wiki-nav-sublist">{treeLinks("main")}</ul>
@@ -149,7 +152,10 @@ export function WikiShell({ wiki, activePage, children }: WikiShellProps) {
                       }}
                     />
                   )}
-                  {p.title}
+                  <span className="wn-n">
+                    {String(wiki.pages.indexOf(p) + 1).padStart(2, "0")}
+                  </span>
+                  <span className="wn-t">{p.title}</span>
                 </NavLink>
                 {treeLinks(p.slug) && (
                   <ul className="wiki-nav-sublist">{treeLinks(p.slug)}</ul>
