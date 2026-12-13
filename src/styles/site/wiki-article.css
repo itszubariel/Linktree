@@ -1,0 +1,497 @@
+.wiki-layout {
+  max-width: 86rem;
+  padding-top: 2.5rem;
+}
+@media (min-width: 901px) {
+  .wiki-body {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+.wa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+@media (min-width: 1240px) {
+  .wa {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+}
+.wiki-article {
+  max-width: 46rem;
+  animation: page-in 0.6s var(--ease-out) both;
+}
+
+@media (min-width: 769px) {
+  .wiki-sidebar {
+    top: 1.5rem;
+  }
+}
+@media (max-width: 768px) {
+  .wiki-sidebar.wiki-sidebar {
+    background: #0a0a0a;
+    backdrop-filter: none;
+    border-radius: 0 1.2rem 1.2rem 0;
+  }
+}
+.wiki-sidebar {
+  padding: 1.1rem 0.75rem;
+  border-color: rgba(255, 255, 255, 0.08);
+  border-radius: 1.2rem;
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(12px);
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a transparent;
+}
+.wiki-sidebar-head {
+  padding: 0 0.4rem;
+}
+.wiki-sidebar-title,
+.wiki-sidebar-meta {
+  font-family: "JetBrains Mono", monospace;
+}
+.wiki-sidebar-search {
+  margin: 0.9rem 0.25rem 1rem;
+  border-radius: 999px;
+  transition: background 0.3s ease;
+}
+.wiki-sidebar-search:focus-within {
+  background: #fff;
+  color: #000;
+}
+.wiki-sidebar-search:focus-within input {
+  color: #000;
+}
+.wiki-nav-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.7rem;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    padding 0.4s var(--ease-out);
+}
+.wiki-nav-link:hover {
+  padding-left: 0.9rem;
+}
+.wn-n {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--txt-3);
+}
+.wn-t {
+  line-height: 1.35;
+}
+.wiki-nav-link.active {
+  background: #fff;
+  color: #000 !important;
+}
+.wiki-nav-link.active .wn-n {
+  color: #666;
+}
+.wiki-nav-link.active .wiki-nav-caret {
+  color: #000;
+}
+.wiki-nav-sub {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  margin-left: 1rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.wiki-nav-sub:hover {
+  color: #fff;
+  border-left-color: #fff;
+}
+
+.wiki-topbar {
+  margin-bottom: 2.5rem;
+}
+.wiki-crumb {
+  color: var(--txt-3) !important;
+}
+.wiki-crumb:last-child {
+  color: #fff !important;
+}
+
+.wa-head {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.wa-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--txt-3);
+}
+.wa-meta span + span::before {
+  content: "·";
+  margin-right: 1.4rem;
+  color: #333;
+}
+.wa-wiki {
+  color: #fff;
+}
+.wa-title {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: #fff;
+}
+.wa-title span {
+  display: block;
+  padding-bottom: 0.08em;
+  animation: line-up 1s var(--ease-out) both;
+}
+.wa-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+}
+.wa-tags .wiki-article-tag {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--txt-2);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.wa-tags .wiki-article-tag:hover {
+  background: #fff;
+  color: #000;
+}
+
+.wa-toc {
+  position: sticky;
+  top: 2rem;
+  display: none;
+}
+@media (min-width: 1240px) {
+  .wa-toc {
+    display: block;
+  }
+}
+.wa-toc-kick {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+.wa-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.wa-toc li a {
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0 0.4rem 1rem;
+  color: var(--txt-3);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.wa-toc li a .mono {
+  font-size: 0.6rem;
+  padding-top: 0.15rem;
+}
+.wa-toc li a::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  transform: scaleY(0);
+  transition: transform 0.4s var(--ease-out);
+}
+.wa-toc li a:hover {
+  color: #fff;
+}
+.wa-toc li.on a {
+  color: #fff;
+}
+.wa-toc li.on a::before {
+  transform: scaleY(1);
+}
+
+.wikimd {
+  counter-reset: wh2;
+  font-size: 1.04rem;
+  line-height: 1.8;
+}
+.wikimd > p:first-child,
+.wikimd > figure:first-child + p {
+  font-size: 1.22rem;
+  line-height: 1.65;
+  color: #e6e6e6;
+}
+.wikimd strong {
+  color: #fff;
+  font-weight: 600;
+}
+.wikimd em {
+  color: #ddd;
+}
+.wikimd h2 {
+  counter-increment: wh2;
+  position: relative;
+  margin: 3.5em 0 1em;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  scroll-margin-top: 2rem;
+}
+.wikimd h2::before {
+  content: counter(wh2, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--txt-3);
+}
+.wikimd h3 {
+  position: relative;
+  margin-top: 2.4em;
+  padding-left: 1.3em;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+.wikimd h3::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--txt-3);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 400;
+}
+.wikimd a {
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(#fff, #fff) 0 100% / 100% 1px no-repeat;
+  transition:
+    background-size 0.35s var(--ease-out),
+    color 0.35s ease;
+}
+.wikimd a:hover {
+  color: #000;
+  background-size: 100% 100%;
+}
+.wikimd figure a,
+.wikimd figure a:hover {
+  background: none;
+}
+.wikimd ul {
+  padding-left: 0;
+  list-style: none;
+}
+.wikimd ul > li {
+  position: relative;
+  padding-left: 1.6em;
+  margin: 0.45em 0;
+}
+.wikimd ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.85em;
+  width: 0.7em;
+  height: 1px;
+  background: #fff;
+  transition: width 0.3s var(--ease-out);
+}
+.wikimd ul > li:hover::before {
+  width: 1.05em;
+}
+.wikimd ol {
+  padding-left: 1.4em;
+}
+.wikimd ol > li::marker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8em;
+  color: var(--txt-3);
+}
+.wikimd hr {
+  clear: both;
+  height: auto;
+  margin: 1.6em 0 0;
+  border: none;
+  background: none;
+  text-align: center;
+}
+.wikimd hr::after {
+  content: "✦  ✦  ✦";
+  font-size: 0.8rem;
+  letter-spacing: 0.6em;
+  color: #444;
+}
+.wikimd blockquote {
+  position: relative;
+  margin: 2.4em 0;
+  padding: 0.4em 0 0.4em 1.6em;
+  border-left: 2px solid #fff;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: #fff;
+}
+.wikimd figure img {
+  border-radius: 1rem;
+  transition:
+    scale 0.8s var(--ease-out),
+    filter 0.5s ease;
+}
+.wikimd figure:hover img {
+  scale: 1.02;
+}
+.wikimd figcaption {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+.wikimd figcaption::before {
+  content: "↑ ";
+}
+.wikimd table {
+  width: 100%;
+  margin: 2em 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.wikimd th {
+  text-align: left;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+.wikimd th,
+.wikimd td {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.wikimd tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+.wikimd code {
+  padding: 0.1em 0.4em;
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.86em;
+  color: #fff;
+}
+
+.wiki-article-foot {
+  margin-top: 5rem;
+}
+.wiki-page-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.wiki-page-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 9rem;
+  padding: 1.4rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  text-decoration: none;
+  isolation: isolate;
+  transition: border-color 0.3s ease;
+}
+.wiki-page-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease-out);
+}
+.wiki-page-link:hover::before {
+  transform: scaleY(1);
+}
+.wiki-page-link.next {
+  align-items: flex-end;
+  text-align: right;
+}
+.wiki-page-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--txt-3);
+  transition: color 0.3s ease;
+}
+.wiki-page-title {
+  margin-top: auto;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+.wiki-page-link:hover .wiki-page-kicker,
+.wiki-page-link:hover .wiki-page-title {
+  color: #000;
+}
+@media (max-width: 700px) {
+  .wiki-page-nav {
+    grid-template-columns: 1fr;
+  }
+  .wiki-page-link.next {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .wikimd h2 {
+    margin-top: 2.6em;
+  }
+  .wa-meta {
+    gap: 0.3rem 0.9rem;
+  }
+  .wa-meta span + span::before {
+    display: none;
+  }
+}
+
+.wikimd hr + h2 {
+  margin-top: 0.6em;
+  padding-top: 0;
+  border-top: none;
+}
