@@ -8,7 +8,6 @@ const CONFIG: MediaConfig = {
   countField: "chapters",
   unit: "ch",
   unitLong: "Chapters",
-  ghost: "マンガ",
   statusLabels: {
     reading: "Reading",
     completed: "Completed",
