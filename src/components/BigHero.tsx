@@ -10,24 +10,17 @@ export function BigHero({
   kicker,
   lines,
   sub,
-  ghost,
   stats,
   children,
 }: {
   kicker: string;
   lines: ReactNode[];
   sub?: ReactNode;
-  ghost?: string;
   stats?: Stat[];
   children?: ReactNode;
 }) {
   return (
     <section className="bh">
-      {ghost && (
-        <span className="bh-ghost" aria-hidden="true">
-          {ghost}
-        </span>
-      )}
       <div className="bh-meta rise">
         <span className="mono bh-kicker">
           <span className="pulse-dot" /> {kicker}
