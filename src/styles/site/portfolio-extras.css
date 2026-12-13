@@ -1,0 +1,298 @@
+.pfx-facts {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.pfx-fact {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.05rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+  transition: padding 0.45s var(--ease-out);
+}
+.pfx-fact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease-out);
+}
+.pfx-fact:hover {
+  padding-left: 1.3rem;
+}
+.pfx-fact:hover::before {
+  transform: scaleY(1);
+}
+.pfx-fact dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  transition: color 0.3s ease;
+}
+.pfx-fact dt span {
+  margin-right: 0.4rem;
+  color: #444;
+}
+.pfx-fact dd {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+.pfx-fact:hover dt,
+.pfx-fact:hover dt span,
+.pfx-fact:hover dd {
+  color: #000;
+}
+.pfx-fact-live {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.12em;
+  animation: blink 1.4s steps(2, start) infinite;
+}
+
+.pfq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 3rem;
+  margin-top: 3rem;
+  align-items: stretch;
+}
+.pfq-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 22rem;
+  padding: 2.6rem 2.8rem 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    #080808;
+  overflow: hidden;
+}
+.pfq-stage::before {
+  content: "\201C";
+  position: absolute;
+  right: 1.5rem;
+  bottom: -7rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: 22rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+}
+.pfq-count {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--txt-3);
+}
+.pfq-quote {
+  margin: 1.6rem 0 2rem;
+  padding: 0;
+  border: none;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.25rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.pfq-w {
+  display: inline-block;
+  white-space: pre;
+  animation: pfq-in 0.7s var(--ease-out) both;
+}
+@keyframes pfq-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+    filter: blur(4px);
+  }
+}
+.pfq-arrows {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.pfq-arrows button {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+.pfq-arrows button:hover {
+  background: #fff;
+  color: #000;
+}
+.pfq-arrows button:active {
+  transform: scale(0.9);
+}
+.pfq-people {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pfq-people li {
+  flex: 1;
+  display: flex;
+}
+.pfq-person {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s var(--ease-out);
+}
+.pfq-person:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateX(-4px);
+}
+.pfq-person.on {
+  background: #fff;
+  border-color: #fff;
+  transform: translateX(-10px);
+}
+.pfq-person .pf-cap-img {
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  filter: grayscale(1);
+  transition: filter 0.4s ease;
+}
+.pfq-person.on .pf-cap-img {
+  filter: none;
+}
+.pfq-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pfq-name {
+  font-weight: 600;
+  color: #fff;
+}
+.pfq-role {
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--txt-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pfq-person.on .pfq-name {
+  color: #000;
+}
+.pfq-person.on .pfq-role {
+  color: #555;
+}
+.pfq-link {
+  margin-left: auto;
+  padding: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--txt-3);
+  transition: color 0.2s ease;
+}
+.pfq-link:hover {
+  color: #fff;
+}
+.pfq-person.on .pfq-link {
+  color: #555;
+}
+.pfq-person.on .pfq-link:hover {
+  color: #000;
+}
+.pfq-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: #000;
+  transform-origin: left;
+  animation: pfq-bar 7s linear both;
+}
+.pfq.paused .pfq-bar {
+  animation-play-state: paused;
+}
+@keyframes pfq-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 900px) {
+  .pfq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .pfq-stage {
+    min-height: 0;
+    padding: 2rem 1.5rem 1.6rem;
+  }
+  .pfq-people {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pfq-people li {
+    flex: 0 0 auto;
+  }
+  .pfq-person:hover,
+  .pfq-person.on {
+    transform: none;
+  }
+  .pfq-role,
+  .pfq-link {
+    display: none;
+  }
+  .pfx-fact {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pfq-w {
+    animation: none;
+  }
+}
