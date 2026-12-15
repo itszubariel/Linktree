@@ -36,6 +36,12 @@ export const REDIRECTS: Record<string, RedirectTarget> = {
     icon: "fa-brands fa-instagram",
     handle: "@itszubariel",
   },
+  sponsor: {
+    name: "github sponsors",
+    to: "https://github.com/sponsors/itszubariel",
+    icon: "fa-solid fa-heart",
+    handle: "itszubariel",
+  },
   linkedin: {
     name: "linkedin",
     to: "https://www.linkedin.com/in/zubariel-no-8b4ab4366/",
