@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { useSeason } from "../store";
+import { ThemeTip } from "./ThemeTip";
+import { OffscreenPause } from "./OffscreenPause";
+import { LoveNote } from "./LoveNote";
 import type { Season } from "../types";
 import { useMainPage } from "../utils";
 import { ENGINES } from "../data/engines";
@@ -92,6 +95,11 @@ export function Seasons() {
   if (!season || pathname.replace(/\/+$/, "") === "/mom") return null;
   return (
     <>
+      <OffscreenPause />
+      <ThemeTip season={season} />
+      {(season === "feli" || season === "aera") && (
+        <LoveNote key={season} who={season} />
+      )}
       <ThemeFx season={season} main={main} />
       <div className="wx" aria-hidden="true">
         <div className="wx-back">
