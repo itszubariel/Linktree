@@ -6,29 +6,6 @@ import { Lines, LocalTime } from "../lib/fx";
 
 const EMAIL = "hi@zubs.me";
 
-const SOCIALS = [
-  {
-    label: "GitHub",
-    icon: "fa-brands fa-github",
-    href: "https://github.zubs.me",
-  },
-  {
-    label: "LinkedIn",
-    icon: "fa-brands fa-linkedin-in",
-    href: "https://linkedin.zubs.me",
-  },
-  {
-    label: "Discord",
-    icon: "fa-brands fa-discord",
-    href: "https://discord.zubs.me",
-  },
-  {
-    label: "Instagram",
-    icon: "fa-brands fa-instagram",
-    href: "https://insta.zubs.me",
-  },
-];
-
 function sydneyHour() {
   return Number(
     new Intl.DateTimeFormat("en-AU", {
@@ -111,23 +88,6 @@ export function ContactPage() {
             it's <LocalTime /> for me, so I'm probably{" "}
             {asleep ? "asleep. I'll reply in the morning" : "awake"}.
           </p>
-
-          <div className="ct-socials">
-            {SOCIALS.map((so, i) => (
-              <a
-                key={so.href}
-                href={so.href}
-                target="_blank"
-                rel="noreferrer"
-                className="ct-social rise"
-                style={{ animationDelay: `${0.55 + i * 0.05}s` }}
-              >
-                <i className={so.icon} />
-                <span data-scramble>{so.label}</span>
-                <i className="fa-solid fa-arrow-up-right ct-social-arrow" />
-              </a>
-            ))}
-          </div>
         </div>
 
         <form className="ct-form" onSubmit={handleSubmit}>
