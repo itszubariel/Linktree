@@ -152,6 +152,22 @@ export function LinkGrid() {
               <i className="fa-solid fa-arrow-up-right web-arrow" />
             </a>
           ))}
+          <a
+            href="https://sponsor.zubs.me"
+            target="_blank"
+            rel="noreferrer"
+            className="web-tile web-sponsor rise"
+            style={{ animationDelay: `${0.05 * ELSEWHERE.length}s` }}
+          >
+            <i className="fa-solid fa-heart web-icon" />
+            <span className="web-label" data-scramble>
+              Sponsor me on GitHub
+            </span>
+            <span className="web-sponsor-note mono">
+              if my stuff helped u, it helps me keep building more
+            </span>
+            <i className="fa-solid fa-arrow-up-right web-arrow" />
+          </a>
         </div>
       </section>
     </>
