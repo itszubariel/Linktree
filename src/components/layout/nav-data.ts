@@ -34,6 +34,11 @@ export const SOCIALS = [
     icon: "fa-brands fa-youtube",
     href: "https://youtube.zubs.me",
   },
+  {
+    label: "Sponsor",
+    icon: "fa-solid fa-heart",
+    href: "https://sponsor.zubs.me",
+  },
 ];
 
 export function mainHref(to: string): string {
