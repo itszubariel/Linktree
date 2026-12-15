@@ -3,44 +3,6 @@ import { DAY, LUNAR, daysUntil, greeting, plural, startOfToday } from "./dates";
 
 export const THEME_DEFS: ThemeDef[] = [
   {
-    id: "winter",
-    label: "christmas",
-    icon: "fa-solid fa-snowflake",
-    group: "holidays",
-    star: "❄",
-    hello: () => `${greeting()}, I'm`,
-    drink: "hot cocoa ☃",
-    fact: () => {
-      const n = daysUntil(11, 25);
-      return {
-        k: "christmas",
-        v:
-          n === 0
-            ? "it's today!! merry christmas ☃"
-            : `${plural(n, "sleep")} to go`,
-      };
-    },
-  },
-  {
-    id: "halloween",
-    label: "halloween",
-    icon: "fa-solid fa-ghost",
-    group: "holidays",
-    star: "☾",
-    hello: () => "Boo! I'm",
-    drink: "pumpkin spice & bad decisions 🎃",
-    fact: () => {
-      const n = daysUntil(9, 31);
-      return {
-        k: "halloween",
-        v:
-          n === 0
-            ? "it's tonight. lock your doors 👻"
-            : `${plural(n, "night")} until the haunting`,
-      };
-    },
-  },
-  {
     id: "lunar",
     label: "lunar new year",
     icon: "fa-solid fa-dragon",
@@ -59,27 +21,6 @@ export const THEME_DEFS: ThemeDef[] = [
           n === 0
             ? `year of the ${next.animal} starts today ${next.e}`
             : `${plural(n, "day")} to the year of the ${next.animal} ${next.e}`,
-      };
-    },
-  },
-  {
-    id: "nye",
-    label: "new year's eve",
-    icon: "fa-solid fa-champagne-glasses",
-    group: "holidays",
-    star: "✺",
-    hello: () => "Happy new year, I'm",
-    drink: "champagne (it's apple juice) 🥂",
-    fact: () => {
-      const now = new Date();
-      const ny = new Date(now.getFullYear() + 1, 0, 1).getTime();
-      const h = Math.floor((ny - now.getTime()) / 36e5);
-      return {
-        k: "midnight",
-        v:
-          h < 48
-            ? `${plural(h, "hour")} till ${now.getFullYear() + 1} 🎆`
-            : `${plural(Math.floor(h / 24), "day")} till ${now.getFullYear() + 1} 🎆`,
       };
     },
   },
@@ -123,6 +64,16 @@ export const THEME_DEFS: ThemeDef[] = [
     fact: () => ({ k: "uv index", v: "extreme. slip slop slap ☀" }),
   },
   {
+    id: "rain",
+    label: "monsoon",
+    icon: "fa-solid fa-cloud-rain",
+    group: "seasons",
+    star: "☂",
+    hello: () => "Monsoon season, I'm",
+    drink: "tea & lofi beats ☕",
+    fact: () => ({ k: "forecast", v: "monsoon. bring a boat ☔" }),
+  },
+  {
     id: "autumn",
     label: "autumn",
     icon: "fa-brands fa-pagelines",
@@ -133,14 +84,63 @@ export const THEME_DEFS: ThemeDef[] = [
     fact: () => ({ k: "leaves fallen", v: "too many to count 🍁" }),
   },
   {
-    id: "rain",
-    label: "monsoon",
-    icon: "fa-solid fa-cloud-rain",
-    group: "seasons",
-    star: "☂",
-    hello: () => "Monsoon season, I'm",
-    drink: "tea & lofi beats ☕",
-    fact: () => ({ k: "forecast", v: "monsoon. bring a boat ☔" }),
+    id: "halloween",
+    label: "halloween",
+    icon: "fa-solid fa-ghost",
+    group: "holidays",
+    star: "☾",
+    hello: () => "Boo! I'm",
+    drink: "pumpkin spice & bad decisions 🎃",
+    fact: () => {
+      const n = daysUntil(9, 31);
+      return {
+        k: "halloween",
+        v:
+          n === 0
+            ? "it's tonight. lock your doors 👻"
+            : `${plural(n, "night")} until the haunting`,
+      };
+    },
+  },
+  {
+    id: "winter",
+    label: "christmas",
+    icon: "fa-solid fa-snowflake",
+    group: "holidays",
+    star: "❄",
+    hello: () => `${greeting()}, I'm`,
+    drink: "hot cocoa ☃",
+    fact: () => {
+      const n = daysUntil(11, 25);
+      return {
+        k: "christmas",
+        v:
+          n === 0
+            ? "it's today!! merry christmas ☃"
+            : `${plural(n, "sleep")} to go`,
+      };
+    },
+  },
+  {
+    id: "nye",
+    label: "new year's eve",
+    icon: "fa-solid fa-champagne-glasses",
+    group: "holidays",
+    star: "✺",
+    hello: () => "Happy new year, I'm",
+    drink: "champagne (it's apple juice) 🥂",
+    fact: () => {
+      const now = new Date();
+      const ny = new Date(now.getFullYear() + 1, 0, 1).getTime();
+      const h = Math.floor((ny - now.getTime()) / 36e5);
+      return {
+        k: "midnight",
+        v:
+          h < 48
+            ? `${plural(h, "hour")} till ${now.getFullYear() + 1} 🎆`
+            : `${plural(Math.floor(h / 24), "day")} till ${now.getFullYear() + 1} 🎆`,
+      };
+    },
   },
   {
     id: "space",
@@ -164,9 +164,10 @@ const FELI_HI = once([
 ]);
 
 const AERA_HI = once([
-  "Hi Aera, it's",
+  "Hiii Aera, it's",
   "Love u Aera, it's",
-  "Hiii superstar, it's",
+  "Hi my Aera, it's",
+  "Love u superstar, it's",
 ]);
 
 THEME_DEFS.push(
@@ -177,12 +178,12 @@ THEME_DEFS.push(
     group: "hidden",
     star: "♡",
     hello: () => FELI_HI,
-    drink: "heytea matcha yochi (our fav) 🍵",
+    drink: "matcha (our fav) 🍵",
     fact: () => ({ k: "feli's favs", v: "me, then the opera house 💗" }),
     marquee: [
       "MY CUTIEE PIE",
       "SHE'S MINE",
-      "HEYTEA RUN?",
+      "MATCHA RUN?",
       "LOVE U FELI",
       "HER SWEETIE",
       "OPERA HOUSE GIRLIE",
@@ -196,14 +197,14 @@ THEME_DEFS.push(
     star: "💜",
     hello: () => AERA_HI,
     drink: "lavender haze latte 💜",
-    fact: () => ({ k: "aera", v: "superrr cute · always singing 🎤" }),
+    fact: () => ({ k: "aera's favs", v: "bts, taylor & me ofc 💜" }),
     marquee: [
       "LOVE U AERA",
+      "I LOVE HER",
+      "MY SUPERSTAR",
       "BORAHAE",
       "SUPERRR CUTE",
       "SING ME SOMETHING",
-      "ARMY × SWIFTIE",
-      "I PURPLE YOU",
     ],
   },
 );
