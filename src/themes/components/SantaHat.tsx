@@ -5,11 +5,11 @@ import { EMOJI_HATS } from "../data/decor";
 import { Beanie, PartyHat, SunHat, WinterHat, WitchHat } from "./hats";
 
 const SVG_HATS: Partial<Record<Season, () => ReactElement>> = {
-  winter: WinterHat,
-  halloween: WitchHat,
-  nye: PartyHat,
   summer: SunHat,
   autumn: Beanie,
+  halloween: WitchHat,
+  winter: WinterHat,
+  nye: PartyHat,
 };
 
 export function SantaHat({ className = "" }: { className?: string }) {
