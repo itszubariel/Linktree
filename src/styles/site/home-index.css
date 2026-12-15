@@ -178,7 +178,65 @@
   opacity: 1;
   transform: translate(3px, -3px);
 }
+.web-sponsor {
+  grid-column: 1 / -1;
+  border-color: rgba(219, 97, 162, 0.45);
+  background: linear-gradient(
+    90deg,
+    rgba(219, 97, 162, 0.12),
+    transparent 70%
+  );
+}
+.web-sponsor::before {
+  background: #db61a2;
+}
+.web-sponsor:hover {
+  color: #fff;
+  border-color: #db61a2;
+}
+.web-sponsor:hover .web-icon {
+  color: #fff;
+}
+html.fx-cursor:has(.web-sponsor:hover) .fx-ball {
+  mix-blend-mode: normal;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+.web-sponsor:hover::before {
+  width: 160rem;
+  height: 160rem;
+}
+.web-sponsor .web-icon {
+  color: #db61a2;
+  animation: sponsor-beat 1.6s ease-in-out infinite;
+}
+.web-sponsor .web-label {
+  flex: 0 0 auto;
+}
+.web-sponsor-note {
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--txt-3);
+  text-align: right;
+  transition: color 0.3s ease;
+}
+.web-sponsor:hover .web-sponsor-note {
+  color: #fff;
+}
+@keyframes sponsor-beat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.22);
+  }
+}
 @media (max-width: 640px) {
+  .web-sponsor-note {
+    display: none;
+  }
   .web-grid {
     grid-template-columns: repeat(2, 1fr);
   }
