@@ -1,5 +1,6 @@
 import { motionOk, pick, rnd } from "../utils";
-import { sprite } from "./sprites";
+import { shapeSprite, sprite } from "./sprites";
+import type { Shape } from "./sprites";
 import type { Engine, P } from "./types";
 
 export function startEngine(cv: HTMLCanvasElement, e: Engine, scale: number) {
@@ -67,7 +68,13 @@ export function startEngine(cv: HTMLCanvasElement, e: Engine, scale: number) {
       case "hearts":
         p.r = rnd(10, 24);
         p.vy = -rnd(0.35, 0.9);
-        p.g = pick(e.glyphs ?? ["💗", "💖", "💕", "🤍", "💘"]);
+        if (e.shapes) {
+          const [s, c] = pick(e.shapes);
+          p.g = s;
+          p.c = c;
+          p.r = s === "sparkle" ? rnd(8, 16) : rnd(12, 28);
+          p.a = rnd(0.8, 1);
+        } else p.g = pick(e.glyphs ?? ["💗", "💖", "💕", "🤍", "💘"]);
         p.a = rnd(0.55, 0.95);
         if (fresh) p.y = h + 30;
         break;
@@ -230,7 +237,32 @@ export function startEngine(cv: HTMLCanvasElement, e: Engine, scale: number) {
           if (p.y < -30) Object.assign(p, make(true));
           const fade = Math.min(1, p.y / (h * 0.35));
           ctx.globalAlpha = p.a * Math.max(0, fade);
-          ctx.drawImage(sprite(p.g!), p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
+          if (e.shapes) {
+            const s = p.g as Shape;
+            const beat =
+              s === "heart"
+                ? 1 + Math.max(0, Math.sin(t * 5 + p.ph)) ** 8 * 0.18
+                : s === "sparkle"
+                  ? 0.6 + Math.abs(Math.sin(t * 2.4 + p.ph)) * 0.55
+                  : 1;
+            const size = p.r * 1.9 * beat;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(
+              s === "sparkle"
+                ? t * 0.8 + p.ph
+                : Math.sin(t * 1.1 + p.ph) * 0.28,
+            );
+            ctx.drawImage(
+              shapeSprite(s, p.c),
+              -size / 2,
+              -size / 2,
+              size,
+              size,
+            );
+            ctx.restore();
+          } else
+            ctx.drawImage(sprite(p.g!), p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
           break;
         }
         case "confetti": {
