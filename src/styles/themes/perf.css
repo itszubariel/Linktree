@@ -1,0 +1,13 @@
+html.season-on .fx-off,
+html.season-on .fx-off::before,
+html.season-on .fx-off::after,
+html.season-on .fx-off *,
+html.season-on .fx-off *::before,
+html.season-on .fx-off *::after {
+  animation-play-state: paused !important;
+}
+html.season-on .wx-glow,
+html.season-valentine .ft-giant span,
+html.season-feli .ft-giant span {
+  will-change: filter;
+}
