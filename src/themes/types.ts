@@ -1,14 +1,14 @@
 export type Season =
-  | "winter"
-  | "halloween"
   | "lunar"
-  | "nye"
   | "valentine"
   | "spring"
   | "summer"
-  | "autumn"
-  | "space"
   | "rain"
+  | "autumn"
+  | "halloween"
+  | "winter"
+  | "nye"
+  | "space"
   | "feli"
   | "aera";
 
