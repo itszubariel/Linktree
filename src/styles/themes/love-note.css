@@ -1,0 +1,59 @@
+.th-love .th-tip-title {
+  color: var(--th-accent, #fff);
+}
+.th-love-q {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #fff;
+  display: block;
+}
+.th-love-row {
+  display: flex;
+  gap: 0.45rem;
+}
+.th-love-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--th-accent, #fff) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--th-accent, #fff) 10%, transparent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.th-love-row input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.th-love-row input:focus {
+  border-color: var(--th-accent, #fff);
+  background: color-mix(in srgb, var(--th-accent, #fff) 16%, transparent);
+}
+.th-love-row button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--th-accent, #fff);
+  color: #000;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-spring),
+    opacity 0.2s ease;
+}
+.th-love-row button:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+.th-love-row button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
