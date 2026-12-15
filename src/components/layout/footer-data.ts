@@ -13,6 +13,7 @@ export const ELSEWHERE = [
   { label: "LinkedIn", href: "https://linkedin.zubs.me" },
   { label: "Instagram", href: "https://insta.zubs.me" },
   { label: "YouTube", href: "https://youtube.zubs.me" },
+  { label: "Sponsor", href: "https://sponsor.zubs.me" },
 ];
 
 export const NAME = "ZUBARIEL";
