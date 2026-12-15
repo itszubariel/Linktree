@@ -91,7 +91,6 @@ html:not(.season-winter) .wx-frost {
   }
   50% {
     opacity: 0.3;
-    box-shadow: none;
   }
 }
 @media (max-width: 700px) {
