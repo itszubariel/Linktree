@@ -9,7 +9,7 @@ export function RedirectScreen({ target }: { target: RedirectTarget }) {
   const host = new URL(target.to).hostname.replace(/^www\./, "");
 
   const lines = [
-    `resolving ${target.name === "instagram" ? "insta" : target.name}.zubs.me`,
+    `resolving ${window.location.hostname.replace(/^www\./, "").split(".")[0]}.zubs.me`,
     `found ${target.handle} on ${target.name}`,
     `opening ${host}`,
     "see u there",
