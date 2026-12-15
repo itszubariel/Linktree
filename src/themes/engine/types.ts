@@ -1,3 +1,5 @@
+import type { Shape } from "./sprites";
+
 export type Kind =
   | "snow"
   | "petals"
@@ -17,6 +19,7 @@ export interface Engine {
   bats?: boolean;
   shooting?: boolean;
   glyphs?: string[];
+  shapes?: [Shape, string][];
 }
 
 export interface P {
