@@ -19,6 +19,20 @@ export function Footer() {
   const pickerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    const open = () => {
+      pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+      setPicker(true);
+    };
+    window.addEventListener("zub:themes", open);
+    return () => window.removeEventListener("zub:themes", open);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("ft-picker-on", picker);
+    return () => document.documentElement.classList.remove("ft-picker-on");
+  }, [picker]);
+
+  useEffect(() => {
     if (!picker) return;
     const onDown = (e: PointerEvent) => {
       if (!pickerRef.current?.contains(e.target as Node)) setPicker(false);
