@@ -311,7 +311,7 @@ export const oldProjects: Project[] = [
     href: "https://discord.com/application-directory/860384146778226699",
   },
   {
-    image: img("auora-bot-2.png"),
+    image: img("auora-bot.png"),
     name: "Auora's Website",
     category: "Web Development (Discontinued)",
     desc: "The official landing page for the Auora ecosystem, built with modern web technologies.",
