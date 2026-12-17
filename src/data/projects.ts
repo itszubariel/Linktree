@@ -26,7 +26,7 @@ export const featuredProjects: Project[] = [
       { icon: "fa-brands fa-discord", label: "Serenity" },
       { icon: "fa-solid fa-database", label: "SQLite" },
     ],
-    href: "https://zbrlang.tech",
+    href: "https://zbrlang.org",
     github: "https://github.com/zbrlang",
   },
   {
@@ -52,7 +52,7 @@ export const featuredProjects: Project[] = [
       { icon: "fa-solid fa-bolt", label: "Vite" },
       { icon: "fa-solid fa-database", label: "Supabase" },
     ],
-    href: "https://trackbirthdays.zubs.me",
+    href: "https://trackbirthdays.com/",
     github: "https://github.com/itszubariel/Track-Birthdays",
   },
   {
@@ -78,7 +78,7 @@ export const featuredProjects: Project[] = [
       { icon: "fa-brands fa-discord", label: "Discord.js" },
       { icon: "fa-solid fa-database", label: "Prisma & PostgreSQL" },
     ],
-    href: "https://scrobbler.is-a.bot/invite",
+    href: "https://scrobbler.top/invite",
     github: "https://github.com/itszubariel/scrobbler",
   },
   {
@@ -159,7 +159,7 @@ export const moreProjects: Project[] = [
       { icon: "fa-solid fa-code", label: "TypeScript" },
       { icon: "fa-solid fa-file-code", label: "MDX" },
     ],
-    href: "https://zbrlang.tech",
+    href: "https://zbrlang.org",
     github: "https://github.com/zbrlang/zbr-website",
   },
   {
@@ -172,7 +172,7 @@ export const moreProjects: Project[] = [
       { icon: "fa-solid fa-code", label: "C++" },
       { icon: "fa-solid fa-tree", label: "tree-sitter" },
     ],
-    href: "https://zbrlang.tech/extensions",
+    href: "https://zbrlang.org/extensions",
     github: "https://github.com/zbrlang/zbr-extensions",
   },
   {
@@ -185,7 +185,7 @@ export const moreProjects: Project[] = [
       { icon: "fa-brands fa-discord", label: "Discord" },
       { icon: "fa-solid fa-robot", label: "Bot" },
     ],
-    href: "https://zbrlang.tech/support-bot",
+    href: "https://zbrlang.org/support-bot",
     github: "https://github.com/zbrlang/zbr-bot",
   },
   {
@@ -198,7 +198,7 @@ export const moreProjects: Project[] = [
       { icon: "fa-solid fa-code", label: "TypeScript" },
       { icon: "fa-solid fa-window-maximize", label: "WebApp" },
     ],
-    href: "https://app.zbrlang.tech/",
+    href: "https://app.zbrlang.org/",
     github: "https://github.com/zbrlang/zbr-webapp",
   },
   {
@@ -212,7 +212,7 @@ export const moreProjects: Project[] = [
       { icon: "fa-solid fa-bolt", label: "Vite" },
       { icon: "fa-solid fa-database", label: "Prisma" },
     ],
-    href: "https://app.scrobbler.is-a.bot/",
+    href: "https://app.scrobbler.top/",
     github: "https://github.com/itszubariel/scrobbler-dashboard",
   },
   {
@@ -225,7 +225,7 @@ export const moreProjects: Project[] = [
       { icon: "fa-brands fa-html5", label: "HTML" },
       { icon: "fa-solid fa-wind", label: "Tailwind CSS" },
     ],
-    href: "https://scrobbler.is-a.bot/",
+    href: "https://scrobbler.top/",
     github: "https://github.com/itszubariel/scrobbler/tree/master/public",
   },
   {

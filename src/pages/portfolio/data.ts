@@ -135,7 +135,7 @@ export const PROJECTS = [
       { icon: "fa-brands fa-discord", label: "Serenity" },
       { icon: "fa-solid fa-database", label: "SQLite" },
     ],
-    href: "https://zbrlang.tech",
+    href: "https://zbrlang.org",
   },
   {
     img: "zOS.png",
@@ -161,7 +161,7 @@ export const PROJECTS = [
       { icon: "fa-solid fa-bolt", label: "Vite" },
       { icon: "fa-solid fa-database", label: "Supabase" },
     ],
-    href: "https://trackbirthdays.zubs.me",
+    href: "https://trackbirthdays.com/",
   },
   {
     img: "bdtools.png",
@@ -187,7 +187,7 @@ export const PROJECTS = [
       { icon: "fa-brands fa-discord", label: "Discord.js" },
       { icon: "fa-solid fa-database", label: "Prisma & PostgreSQL" },
     ],
-    href: "https://scrobbler.is-a.bot",
+    href: "https://scrobbler.top/invite",
   },
   {
     img: "statify.png",
