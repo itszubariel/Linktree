@@ -7,7 +7,7 @@ export function Linktree() {
     <main>
       <Seo
         title="@_zubr.l"
-        ogTitle="Linktree"
+        ogTitle="Zubariel (@_zubr.l)"
         description="Hi, I'm Zubariel. My portfolio, projects, wikis, and everywhere else you can find me."
         keywords="Zubariel, developer, portfolio, projects, links"
       />

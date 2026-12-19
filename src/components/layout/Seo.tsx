@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 const SITE_NAME = "Zubariel";
 const OG_IMAGE = "https://zubs.me/images/1pfp.jpg";
-const THEME_COLOR = "#fff";
+const THEME_COLOR = "#fffffe";
 const AUTHOR = "Zubariel";
 const DEFAULT_DESCRIPTION =
   "Hi, I'm Zubariel. My portfolio, projects, wikis, and everywhere else you can find me.";

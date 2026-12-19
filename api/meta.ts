@@ -45,7 +45,7 @@ function metaHtml(url: string, meta: RouteMeta): string {
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${description}" />
   <meta name="twitter:image" content="${DEFAULT_IMAGE}" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#fffffe" />
 </head>
 <body></body>
 </html>`;

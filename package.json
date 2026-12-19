@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "gen-meta": "node scripts/gen-meta.mjs",
-    "build": "node scripts/gen-meta.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/gen-meta.mjs && node scripts/gen-sitemap.mjs && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
