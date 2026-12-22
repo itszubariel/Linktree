@@ -13,6 +13,7 @@ export interface Project {
   tech: TechItem[];
   href: string;
   github?: string;
+  old?: boolean;
 }
 
 export const featuredProjects: Project[] = [
@@ -30,16 +31,16 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/zbrlang",
   },
   {
-    image: img("zOS.png"),
+    image: img("zos.png"),
     name: "zOS",
-    category: "Operating System Kernel",
-    desc: "A hobby x86_64 kernel in Rust featuring VGA text mode, keyboard input, and a simple command shell.",
+    category: "Operating System",
+    desc: "An operating system in Rust that draws every pixel itself: its own kernel, drivers, TCP/IP, TLS, window manager, package manager and a tiny browser.",
     tech: [
       { icon: "fa-brands fa-rust", label: "Rust" },
       { icon: "fa-solid fa-microchip", label: "Assembly" },
-      { icon: "fa-solid fa-link", label: "Linker Script" },
+      { icon: "fa-solid fa-network-wired", label: "TCP/IP & TLS" },
     ],
-    href: "https://github.com/itszubariel/zOS",
+    href: "https://zosrs.com",
     github: "https://github.com/itszubariel/zOS",
   },
   {
@@ -162,6 +163,7 @@ export const moreProjects: Project[] = [
     href: "https://zbrlang.org",
     github: "https://github.com/zbrlang/zbr-website",
   },
+
   {
     image: img("zbr-extensions.png"),
     name: "ZBR Extensions",
@@ -484,7 +486,11 @@ export interface ProjectGroup {
   items: Project[];
 }
 
-const ALL = [...featuredProjects, ...moreProjects, ...oldProjects];
+const ALL = [
+  ...featuredProjects,
+  ...moreProjects,
+  ...oldProjects.map((p) => ({ ...p, old: true })),
+];
 
 function pick(...names: string[]): Project[] {
   return names.map((name) => {

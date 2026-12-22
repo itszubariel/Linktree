@@ -24,7 +24,9 @@ function Bento({ items }: { items: Project[] }) {
         >
           <img src={p.image} alt={p.name} loading="lazy" />
           <span className="pj-tile-shade" />
-          <span className="pj-tile-n mono">{String(i + 1).padStart(2, "0")}</span>
+          <span className="pj-tile-n mono">
+            {String(i + 1).padStart(2, "0")}
+          </span>
           <span className="pj-tile-info">
             <span className="pj-tile-cat mono">{p.category}</span>
             <span className="pj-tile-name">{p.name}</span>
@@ -55,7 +57,17 @@ function Rows({ items }: { items: Project[] }) {
                 {p.name}
               </a>
             </h3>
-            <p className="pj-cat mono">{p.category}</p>
+            <p className="pj-cat mono">
+              {p.category}
+              {p.old && (
+                <span
+                  className="pj-old"
+                  title="old project, not being worked on anymore"
+                >
+                  <i className="fa-solid fa-box-archive" /> old
+                </span>
+              )}
+            </p>
           </div>
           <p className="pj-desc">{p.desc}</p>
           <div className="pj-tech">
@@ -94,7 +106,9 @@ export function ProjectsPage() {
       (entries) => {
         const hit = entries
           .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+          )[0];
         if (hit) setActive(hit.target.id.replace("g-", ""));
       },
       { rootMargin: "-30% 0px -60% 0px" },
@@ -125,8 +139,8 @@ export function ProjectsPage() {
         sub={
           <>
             {total} things I've built, contributed to, or written, from a
-            scripting language and a Rust kernel to bots, apps, mods, and a
-            few games along the way.
+            scripting language and a Rust operating system to bots, apps, mods,
+            and a few games along the way.
           </>
         }
       />

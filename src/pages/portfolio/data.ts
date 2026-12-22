@@ -138,17 +138,17 @@ export const PROJECTS = [
     href: "https://zbrlang.org",
   },
   {
-    img: "zOS.png",
+    img: "zos.png",
     alt: "zOS",
-    label: "Operating System Kernel",
+    label: "Operating System",
     title: "zOS",
-    desc: "A hobby x86_64 kernel in Rust featuring VGA text mode, keyboard input, and a simple command shell.",
+    desc: "An operating system in Rust that draws every pixel itself: its own kernel, drivers, TCP/IP, TLS, window manager, package manager and a tiny browser.",
     tags: [
       { icon: "fa-brands fa-rust", label: "Rust" },
       { icon: "fa-solid fa-microchip", label: "Assembly" },
-      { icon: "fa-solid fa-link", label: "Linker Script" },
+      { icon: "fa-solid fa-network-wired", label: "TCP/IP & TLS" },
     ],
-    href: "https://github.com/itszubariel/zOS",
+    href: "https://zosrs.com",
   },
   {
     img: "trackbirthdays.png",
