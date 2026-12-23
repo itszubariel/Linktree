@@ -7,6 +7,14 @@
   z-index: 9990;
   pointer-events: none;
 }
+.wx > :where(:not(canvas)),
+.wx-back > :where(.wx-glow) {
+  height: 100vh;
+  height: 100lvh;
+}
+.wx > canvas {
+  bottom: auto;
+}
 .wx-tint {
   background: var(--th-tint);
   mix-blend-mode: multiply;
