@@ -11,3 +11,13 @@ html.season-valentine .ft-giant span,
 html.season-feli .ft-giant span {
   will-change: filter;
 }
+html.season-on .fx-char {
+  filter: none;
+  animation-name: char-in-lite;
+}
+@keyframes char-in-lite {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
