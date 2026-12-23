@@ -128,12 +128,18 @@ export function startEngine(cv: HTMLCanvasElement, e: Engine, scale: number) {
   };
 
   const size = () => {
+    const nw = window.innerWidth;
+    const nh = window.innerHeight;
+    const widthChanged = nw !== w;
+    if (!widthChanged && nh <= h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
+    w = nw;
+    h = widthChanged ? nh : Math.max(h, nh);
     cv.width = w * dpr;
     cv.height = h * dpr;
+    cv.style.height = `${h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!widthChanged) return;
     const n = Math.round(Math.min(170, (w * h) / 9000) * e.density * scale);
     ps = Array.from({ length: n }, () => make(false));
   };
