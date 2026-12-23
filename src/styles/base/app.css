@@ -1,6 +1,8 @@
 .app-bg {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   pointer-events: none;
   background:
