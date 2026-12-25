@@ -11,6 +11,7 @@
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
 }
+.pj-zg-head .kicker,
 .section-head .kicker {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;

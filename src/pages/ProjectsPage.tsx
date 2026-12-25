@@ -164,24 +164,78 @@ export function ProjectsPage() {
         </div>
       </nav>
 
-      {projectGroups.map((g, gi) => (
-        <section key={g.id} id={`g-${g.id}`} className="section pj-section">
-          <div className="section-head">
-            <div>
+      {projectGroups.map((g, gi) =>
+        g.id === "zerogrove" ? (
+          <section
+            key={g.id}
+            id={`g-${g.id}`}
+            className="section pj-section pj-zg"
+          >
+            <div className="pj-zg-head">
               <p className="kicker">
                 <span className="pfx-n">{String(gi + 1).padStart(2, "0")}</span>{" "}
                 {g.kicker}
               </p>
-              <h2>{g.title}</h2>
+              <h2 className="pj-zg-title">
+                <a
+                  href="https://zerogrove.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {g.title}
+                </a>
+              </h2>
+              <div className="pj-zg-row">
+                <p>
+                  An independent company I founded, making bots, apps and tools
+                  built to be used. All my biggest projects live here.
+                </p>
+                <a
+                  href="https://zerogrove.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  Visit Zerogrove <i className="fa-solid fa-arrow-right" />
+                </a>
+              </div>
             </div>
-            <span className="count">
-              {String(g.items.length).padStart(2, "0")} project
-              {g.items.length !== 1 ? "s" : ""}
-            </span>
-          </div>
-          {gi === 0 ? <Bento items={g.items} /> : <Rows items={g.items} />}
-        </section>
-      ))}
+            <a
+              href="https://zerogrove.com"
+              target="_blank"
+              rel="noreferrer"
+              className="pj-zg-banner"
+              data-cursor="big"
+            >
+              <img
+                src="https://zubs.me/images/zerogrove.png"
+                alt="Zerogrove's world tree"
+                loading="lazy"
+              />
+            </a>
+            <Bento items={g.items} />
+          </section>
+        ) : (
+          <section key={g.id} id={`g-${g.id}`} className="section pj-section">
+            <div className="section-head">
+              <div>
+                <p className="kicker">
+                  <span className="pfx-n">
+                    {String(gi + 1).padStart(2, "0")}
+                  </span>{" "}
+                  {g.kicker}
+                </p>
+                <h2>{g.title}</h2>
+              </div>
+              <span className="count">
+                {String(g.items.length).padStart(2, "0")} project
+                {g.items.length !== 1 ? "s" : ""}
+              </span>
+            </div>
+            <Rows items={g.items} />
+          </section>
+        ),
+      )}
     </main>
   );
 }

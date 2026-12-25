@@ -49,8 +49,17 @@ export function Hero() {
 
         <div className="hx-bottom">
           <p className="hx-sub rise" style={{ animationDelay: "0.8s" }}>
-            Currently studying CS at uni. I make bots, web apps, tools, and
-            pretty much whatever else I get into.
+            CS student and founder of{" "}
+            <a
+              href="https://zerogrove.com"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "var(--txt)", textDecoration: "underline" }}
+            >
+              Zerogrove
+            </a>
+            . I make bots, web apps, tools, and pretty much whatever else I get
+            into.
           </p>
 
           <div className="hx-actions rise" style={{ animationDelay: "0.9s" }}>

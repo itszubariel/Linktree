@@ -16,7 +16,7 @@ export interface Project {
   old?: boolean;
 }
 
-export const featuredProjects: Project[] = [
+export const zerogroveProjects: Project[] = [
   {
     image: img("zbr-website.png"),
     name: "ZBR",
@@ -57,19 +57,6 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/itszubariel/Track-Birthdays",
   },
   {
-    image: img("bdtools.png"),
-    name: "BDTools",
-    category: "Web Application",
-    desc: "Collection of free and open source web-based tools for Bot Designer for Discord (BDFD)",
-    tech: [
-      { icon: "fa-brands fa-js", label: "JavaScript" },
-      { icon: "fa-brands fa-html5", label: "HTML" },
-      { icon: "fa-solid fa-wind", label: "Tailwind CSS" },
-    ],
-    href: "https://bdtools.xyz/",
-    github: "https://github.com/itszubariel/BDTools",
-  },
-  {
     image: img("scrobbler.png"),
     name: "scrobbler",
     category: "Verified Discord Bot",
@@ -83,6 +70,22 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/itszubariel/scrobbler",
   },
   {
+    image: img("bdtools.png"),
+    name: "BDTools",
+    category: "Web Application",
+    desc: "Collection of free and open source web-based tools for Bot Designer for Discord (BDFD)",
+    tech: [
+      { icon: "fa-brands fa-js", label: "JavaScript" },
+      { icon: "fa-brands fa-html5", label: "HTML" },
+      { icon: "fa-solid fa-wind", label: "Tailwind CSS" },
+    ],
+    href: "https://bdtools.xyz/",
+    github: "https://github.com/itszubariel/BDTools",
+  },
+];
+
+export const moreProjects: Project[] = [
+  {
     image: img("statify.png"),
     name: "Statify",
     category: "VS Code Extension",
@@ -95,9 +98,6 @@ export const featuredProjects: Project[] = [
     href: "https://marketplace.visualstudio.com/items?itemName=Statify.statify-vsc",
     github: "https://github.com/itszubariel/Statify",
   },
-];
-
-export const moreProjects: Project[] = [
   {
     image: img("hol.png"),
     name: "Heart of Life (HoL)",
@@ -150,99 +150,7 @@ export const moreProjects: Project[] = [
     href: "https://zapqr.zubs.me",
     github: "https://github.com/itszubariel/ZapQR",
   },
-  {
-    image: img("zbr-website.png"),
-    name: "ZBR Website",
-    category: "Web Development",
-    desc: "The official website for the ZBR scripting language, featuring documentation, web api, examples, and resources.",
-    tech: [
-      { icon: "fa-brands fa-react", label: "Next.js" },
-      { icon: "fa-solid fa-code", label: "TypeScript" },
-      { icon: "fa-solid fa-file-code", label: "MDX" },
-    ],
-    href: "https://zbrlang.org",
-    github: "https://github.com/zbrlang/zbr-website",
-  },
 
-  {
-    image: img("zbr-extensions.png"),
-    name: "ZBR Extensions",
-    category: "Extension Repository",
-    desc: "The official collection of IDE extensions for ZBR, a scripting language and high-performance runtime engine built in Rust for Discord bots.",
-    tech: [
-      { icon: "fa-solid fa-code", label: "C" },
-      { icon: "fa-solid fa-code", label: "C++" },
-      { icon: "fa-solid fa-tree", label: "tree-sitter" },
-    ],
-    href: "https://zbrlang.org/extensions",
-    github: "https://github.com/zbrlang/zbr-extensions",
-  },
-  {
-    image: img("zbr-support-bot.png"),
-    name: "ZBR Support Bot",
-    category: "Discord Support Bot",
-    desc: "The official Discord support bot for the ZBR scripting language, built entirely with ZBR.",
-    tech: [
-      { icon: "fa-solid fa-terminal", label: "ZBR" },
-      { icon: "fa-brands fa-discord", label: "Discord" },
-      { icon: "fa-solid fa-robot", label: "Bot" },
-    ],
-    href: "https://zbrlang.org/support-bot",
-    github: "https://github.com/zbrlang/zbr-bot",
-  },
-  {
-    image: img("zbr-webapp.png"),
-    name: "ZBR Dashboard",
-    category: "Dashboard & Web Application",
-    desc: "The official web dashboard for managing ZBR projects, bots, configurations, analytics, and ecosystem integrations through a modern browser-based interface.",
-    tech: [
-      { icon: "fa-brands fa-react", label: "Next.js" },
-      { icon: "fa-solid fa-code", label: "TypeScript" },
-      { icon: "fa-solid fa-window-maximize", label: "WebApp" },
-    ],
-    href: "https://app.zbrlang.org/",
-    github: "https://github.com/zbrlang/zbr-webapp",
-  },
-  {
-    image: img("scrobbler-dashboard.png"),
-    name: "scrobbler's dashboard",
-    category: "Web Application",
-    desc: "A web dashboard for scrobbler. view your last.fm stats, charts, and listening insights.",
-    tech: [
-      { icon: "fa-solid fa-code", label: "TypeScript" },
-      { icon: "fa-brands fa-react", label: "React" },
-      { icon: "fa-solid fa-bolt", label: "Vite" },
-      { icon: "fa-solid fa-database", label: "Prisma" },
-    ],
-    href: "https://app.scrobbler.top/",
-    github: "https://github.com/itszubariel/scrobbler-dashboard",
-  },
-  {
-    image: img("scrobbler-website.png"),
-    name: "scrobbler's website",
-    category: "Web Development",
-    desc: "The official landing page for the scrobbler ecosystem, built with modern web technologies.",
-    tech: [
-      { icon: "fa-brands fa-js", label: "JavaScript" },
-      { icon: "fa-brands fa-html5", label: "HTML" },
-      { icon: "fa-solid fa-wind", label: "Tailwind CSS" },
-    ],
-    href: "https://scrobbler.top/",
-    github: "https://github.com/itszubariel/scrobbler/tree/master/public",
-  },
-  {
-    image: img("api-bdtools.png"),
-    name: "BDTools API",
-    category: "REST API",
-    desc: "A public API for Bot Designer for Discord tools, node status monitoring, guild list management, and more.",
-    tech: [
-      { icon: "fa-brands fa-node-js", label: "Node.js" },
-      { icon: "fa-solid fa-bolt", label: "Netlify Functions" },
-      { icon: "fa-solid fa-leaf", label: "MongoDB" },
-    ],
-    href: "https://bdtools.xyz/docs",
-    github: "https://github.com/itszubariel/BDTools/tree/main/docs",
-  },
   {
     image: img("bdfd-bg.png"),
     name: "BDFD",
@@ -487,7 +395,7 @@ export interface ProjectGroup {
 }
 
 const ALL = [
-  ...featuredProjects,
+  ...zerogroveProjects,
   ...moreProjects,
   ...oldProjects.map((p) => ({ ...p, old: true })),
 ];
@@ -502,33 +410,16 @@ function pick(...names: string[]): Project[] {
 
 export const projectGroups: ProjectGroup[] = [
   {
-    id: "featured",
-    kicker: "// pinned",
-    title: "Featured",
-    items: featuredProjects,
-  },
-  {
-    id: "zbr",
-    kicker: "// the zbr ecosystem",
-    title: "ZBR",
-    items: pick(
-      "ZBR",
-      "ZBR Website",
-      "ZBR Extensions",
-      "ZBR Dashboard",
-      "ZBR Support Bot",
-    ),
+    id: "zerogrove",
+    kicker: "// my company",
+    title: "Zerogrove",
+    items: zerogroveProjects,
   },
   {
     id: "discord",
-    kicker: "// bots, apis & dashboards",
+    kicker: "// bots & communities",
     title: "Discord & Bots",
     items: pick(
-      "scrobbler",
-      "scrobbler's website",
-      "scrobbler's dashboard",
-      "BDTools",
-      "BDTools API",
       "BDFD",
       "Auora Bot",
       "Auora's Website",
@@ -539,10 +430,8 @@ export const projectGroups: ProjectGroup[] = [
     kicker: "// clis, apps & mods",
     title: "Tools, Apps & Mods",
     items: pick(
-      "zOS",
       "znet",
       "zhron",
-      "Track Birthdays",
       "ZapQR",
       "Statify",
       "Heart of Life (HoL)",

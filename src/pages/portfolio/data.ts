@@ -2,7 +2,7 @@ export const IMG = "https://zubs.me/images";
 
 export const QUALIFICATIONS = [
   "Studying Computer Science at Western Sydney University",
-  "Founder and developer of ZBR, a scripting language for Discord bots",
+  "Founder and developer of Zerogrove, the company behind ZBR, zOS, Track Birthdays and more",
   "Wiki contributor, translator and staff member at BDFD",
   "Shipped web apps, extensions, and mods used by real people",
   "Built and maintain verified Discord bots and public APIs",
@@ -65,7 +65,13 @@ export const SKILLS = [
   { area: "Bots & APIs", desc: "Verified Discord bots and public APIs" },
 ];
 
-export const EXPERIENCE = [
+export const EXPERIENCE: {
+  when: string;
+  role: string;
+  org: string;
+  desc: string;
+  href?: string;
+}[] = [
   {
     when: "Current",
     role: "Computer Science Student",
@@ -73,10 +79,11 @@ export const EXPERIENCE = [
     desc: "Studying computer science alongside building and shipping my own projects.",
   },
   {
-    when: "2025 – now",
-    role: "Founder & Lead Developer",
-    org: "ZBR",
-    desc: "Designing and building a Rust-powered scripting language for Discord bots, plus its website, editor extensions, dashboard, and support bot.",
+    when: "2026 – now",
+    role: "Founder & Developer",
+    org: "Zerogrove",
+    href: "https://zerogrove.com",
+    desc: "An independent company making bots, apps and tools. It's home to ZBR (a Rust-powered scripting language for Discord bots, started in 2025), zOS, Track Birthdays, scrobbler and BDTools.",
   },
   {
     when: "2025 – now",
@@ -127,7 +134,7 @@ export const PROJECTS = [
   {
     img: "zbr-website.png",
     alt: "ZBR",
-    label: "Custom Scripting Language",
+    label: "Custom Scripting Language · Zerogrove",
     title: "ZBR",
     desc: "The scripting language for Discord bots. Write commands as plain .zbr files, no boilerplate, no event handlers, no framework knowledge required.",
     tags: [
@@ -140,7 +147,7 @@ export const PROJECTS = [
   {
     img: "zos.png",
     alt: "zOS",
-    label: "Operating System",
+    label: "Operating System · Zerogrove",
     title: "zOS",
     desc: "An operating system in Rust that draws every pixel itself: its own kernel, drivers, TCP/IP, TLS, window manager, package manager and a tiny browser.",
     tags: [
@@ -153,7 +160,7 @@ export const PROJECTS = [
   {
     img: "trackbirthdays.png",
     alt: "Track Birthdays",
-    label: "PWA & Android App",
+    label: "PWA & Android App · Zerogrove",
     title: "Track Birthdays",
     desc: "Never miss a birthday again. Track birthdays with push notifications, group organisation, AI gift ideas, and a clean dark UI.",
     tags: [
@@ -166,7 +173,7 @@ export const PROJECTS = [
   {
     img: "bdtools.png",
     alt: "BDTools",
-    label: "Web Application",
+    label: "Web Application · Zerogrove",
     title: "BDTools",
     desc: "Collection of free and open source web-based tools for Bot Designer for Discord (BDFD).",
     tags: [
@@ -179,7 +186,7 @@ export const PROJECTS = [
   {
     img: "scrobbler.png",
     alt: "scrobbler",
-    label: "Verified Discord Bot",
+    label: "Verified Discord Bot · Zerogrove",
     title: "scrobbler",
     desc: "A Last.fm-powered Discord bot for tracking music activity, stats, and listening history.",
     tags: [

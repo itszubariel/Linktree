@@ -236,7 +236,21 @@ export function PortfolioPage() {
               </span>
               <div className="pfx-xp-main">
                 <h3 className="pfx-xp-role">{e.role}</h3>
-                <p className="pfx-xp-org mono">@ {e.org}</p>
+                <p className="pfx-xp-org mono">
+                  @{" "}
+                  {e.href ? (
+                    <a
+                      href={e.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "inherit", textDecoration: "underline" }}
+                    >
+                      {e.org}
+                    </a>
+                  ) : (
+                    e.org
+                  )}
+                </p>
               </div>
               <p className="pfx-xp-desc">{e.desc}</p>
             </li>

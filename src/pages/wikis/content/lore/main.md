@@ -12,7 +12,11 @@ i build discord bots, scripting languages, web tools, mods and apps. no set stac
 
 ## the work
 
-**zbr** is the main thing. a scripting language for discord bots where you write commands as plain .zbr files, no boilerplate, no event handlers. built in rust, i founded it and still maintain it.
+**[zerogrove](https://zerogrove.com)** is my company, and the home of all my bigger projects: zbr, zos, track birthdays, scrobbler and bdtools. i'm the founder and a developer there.
+
+**zbr** is one of the two big ones. a scripting language for discord bots where you write commands as plain .zbr files, no boilerplate, no event handlers. built in rust, i founded it and still maintain it.
+
+**[zos](https://zosrs.com)** is the other, right up there with zbr and lowkey my biggest project. an operating system written from scratch in rust that draws every pixel itself: its own kernel, drivers, tcp/ip, tls, window manager, package manager and a tiny browser.
 
 **other shipped stuff:** [track birthdays](https://trackbirthdays.com/), a pwa and android app; [bdtools](https://bdtools.xyz), web tools for bot designer for discord; [scrobbler](https://scrobbler.top/), a last.fm bot; [heart of life](https://modrinth.com/mod/hol), a minecraft fabric mod; and [statify](https://marketplace.visualstudio.com/items?itemName=Statify.statify-vsc), a vs code extension. most of the rest lives on [github](https://github.com/itszubariel).
 
@@ -24,4 +28,4 @@ also a member of the typesnippet and zbrlang orgs, contributed to rustlings and 
 
 **anime and manga**, tracked since 2015. favorites usually end up being code geass, bleach, vinland saga. **japan folklore** is one rabbit hole, and the [ancient japan](/wiki/ancient-japan) wiki is where all that went. **greek mythology** is the other, same format, and it lives at [greek mythology](/wiki/greek-mythology).
 
-**right now** uni and a full-time-ish job take most of my time, so new projects move slow. not dead, just slow.
+**right now** it's uni, a full-time-ish job and zerogrove. things went slow for a while, but i'm properly building again.

@@ -6,6 +6,6 @@ tags: [index]
 
 ## life rn
 
-**main focus.** uni + an actual full-time-ish job now, so coding's taken a real back seat. still poke at my projects here and there when i get the itch, but it's rare these days. not dead, just slow.
+**main focus.** uni, a full-time-ish job, and [zerogrove](https://zerogrove.com), the company all my bigger projects live under now. coding took a back seat for a while, but it's very much back.
 
 everything else i've built: [projects](/projects)
