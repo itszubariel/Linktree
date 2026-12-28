@@ -204,14 +204,24 @@ export function ProjectsPage() {
               href="https://zerogrove.com"
               target="_blank"
               rel="noreferrer"
-              className="pj-zg-banner"
+              className="pj-tile pj-zg-banner rise"
               data-cursor="big"
+              data-tilt
             >
               <img
                 src="https://zubs.me/images/zerogrove.png"
-                alt="Zerogrove's world tree"
+                alt="Zerogrove"
                 loading="lazy"
               />
+              <span className="pj-tile-shade" />
+              <span className="pj-tile-info">
+                <span className="pj-tile-cat mono">Independent Company</span>
+                <span className="pj-tile-name">Zerogrove</span>
+                <span className="pj-tile-desc">
+                  One world tree, with every project growing as a branch.
+                </span>
+              </span>
+              <i className="fa-solid fa-arrow-up-right pj-tile-arrow" />
             </a>
             <Bento items={g.items} />
           </section>
