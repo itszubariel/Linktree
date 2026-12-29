@@ -86,6 +86,19 @@ export const zerogroveProjects: Project[] = [
 
 export const moreProjects: Project[] = [
   {
+    image: img("bdfillion.png"),
+    name: "BDFillion",
+    category: "Browser Game",
+    desc: "A daily trivia game about Bot Designer for Discord functions, part of BDTools. The rarer your answer, the deeper your bot falls.",
+    tech: [
+      { icon: "fa-solid fa-code", label: "TypeScript" },
+      { icon: "fa-brands fa-react", label: "Next.js" },
+      { icon: "fa-solid fa-database", label: "Redis" },
+    ],
+    href: "https://bdfillion.bdtools.xyz",
+    github: "https://github.com/itszubariel/bdfillion",
+  },
+  {
     image: img("statify.png"),
     name: "Statify",
     category: "VS Code Extension",
@@ -443,6 +456,7 @@ export const projectGroups: ProjectGroup[] = [
     kicker: "// just for fun",
     title: "Games & Fun",
     items: pick(
+      "BDFillion",
       "Stickman",
       "Toasty Game",
       "Cookie Clicking Game",
