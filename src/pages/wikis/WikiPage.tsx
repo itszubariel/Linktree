@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Seo } from "../../components/layout/Seo";
+import { scrollToElement } from "../../lib/scroll";
 import { WikiMarkdown } from "./WikiMarkdown";
 import { WikiShell } from "./WikiShell";
 import {
@@ -47,10 +48,13 @@ function OnThisPage({ wiki, page }: { wiki: string; page: string }) {
       <ol>
         {sections.map((s, i) => (
           <li key={s.id} className={active === s.id ? "on" : ""}>
-            <a href={`#${s.id}`}>
+            <Link
+              to={`#${s.id}`}
+              onClick={() => scrollToElement(document.getElementById(s.id))}
+            >
               <span className="mono">{String(i + 1).padStart(2, "0")}</span>
               {s.title}
-            </a>
+            </Link>
           </li>
         ))}
       </ol>
@@ -69,8 +73,7 @@ export function WikiPage() {
 
   useEffect(() => {
     if (!location.hash || !page) return;
-    const el = document.getElementById(location.hash.slice(1));
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToElement(document.getElementById(location.hash.slice(1)));
   }, [location.hash, page]);
 
   if (!wiki || !page) {
