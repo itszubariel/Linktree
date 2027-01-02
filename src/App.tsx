@@ -19,7 +19,8 @@ import { MomPage } from "./pages/MomPage";
 import { IS_MOM_HOST } from "./lib/host";
 import { Seasons } from "./themes";
 import { Footer } from "./components/layout/Footer";
-import { Fx } from "./lib/fx";
+import { Fx, SmoothScroll } from "./lib/fx";
+import { jumpToTop } from "./lib/scroll";
 import { Secrets } from "./lib/secrets";
 import { WikiIndexPage, WikiPage } from "./pages/wikis";
 import { IS_WIKI_HOST, wikiHref, WIKI_HOME } from "./pages/wikis/wikiContent";
@@ -51,7 +52,7 @@ import {
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    jumpToTop();
   }, [pathname]);
   return null;
 }
@@ -66,6 +67,7 @@ export function App() {
   return (
     <div>
       <div className="app-bg" />
+      <SmoothScroll />
       <ScrollToTop />
       <Fx />
       <Secrets />

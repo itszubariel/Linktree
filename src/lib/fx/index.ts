@@ -4,3 +4,4 @@ export { Marquee } from "./Marquee";
 export { SpinBadge } from "./SpinBadge";
 export { LocalTime } from "./LocalTime";
 export { HScroll } from "./HScroll";
+export { SmoothScroll } from "./SmoothScroll";

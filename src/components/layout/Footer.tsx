@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { THEMES, setSeason, themeDef, useSeason } from "../../themes";
 import { IS_WIKI_HOST } from "../../pages/wikis/wikiContent";
 import { LocalTime, SpinBadge } from "../../lib/fx";
+import { scrollToElement, scrollToTop } from "../../lib/scroll";
 import { ELSEWHERE, MORE, NAME, UPDATED } from "./footer-data";
 import { HOURLY, useSydneyHour } from "./sydney";
 import { Numbers, PageLink } from "./FooterParts";
@@ -20,7 +21,7 @@ export function Footer() {
 
   useEffect(() => {
     const open = () => {
-      pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+      scrollToElement(pickerRef.current, "end");
       setPicker(true);
     };
     window.addEventListener("zub:themes", open);
@@ -139,7 +140,7 @@ export function Footer() {
               text="BACK TO TOP · BACK TO TOP · "
               icon="fa-arrow-up"
               label="Back to top"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              onClick={scrollToTop}
             />
           </div>
         </div>
@@ -188,7 +189,7 @@ export function Footer() {
                       className={season === t.id ? "on" : ""}
                       onClick={() => {
                         setSeason(t.id);
-                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        scrollToTop();
                         setPicker(false);
                       }}
                     >

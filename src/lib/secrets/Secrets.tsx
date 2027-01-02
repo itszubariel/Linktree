@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { IS_WIKI_HOST } from "../../pages/wikis/wikiContent";
+import { scrollToTop } from "../scroll";
 import { IS_MOM_HOST } from "../host";
 import { getSeason, setSeason } from "../../themes";
 import { KONAMI, SECRETS, STORE, loadFound } from "./data";
@@ -105,7 +106,7 @@ export function Secrets() {
         case "aera": {
           const on = getSeason() === word;
           setSeason(on ? null : word);
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          scrollToTop();
           if (on) say("back to normal", "see u next time");
           else if (word === "feli")
             say("hiii feli 🎀", "everything's pink now, just for u");
